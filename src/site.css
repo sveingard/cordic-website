@@ -1,0 +1,56 @@
+/* Shared base styles. Each page also carries the styles its canvas design declared, inline in <head>. */
+
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url(/assets/fonts/plus-jakarta-sans-latin-ext-wght-normal.woff2) format('woff2-variations');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url(/assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2) format('woff2-variations');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { font-family: 'Plus Jakarta Sans', sans-serif; }
+img { max-width: 100%; }
+[hidden] { display: none !important; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Anchor targets clear the sticky chip bar on /why-cordic */
+.has-sticky-bar section[id] { scroll-margin-top: 72px; }
+
+/* Demo forms */
+[data-lead-form] input:focus, [data-lead-form] select:focus { border-color: #07E994 !important; outline: none; }
+[data-lead-form] button[disabled] { opacity: .6; cursor: progress !important; }
+.lead-status { margin: 0; padding: 28px; border-radius: 20px; background: #0B2A1E; border: 1.5px solid #07E994; font-size: 18px; line-height: 1.5; }
+.lead-status strong { display: block; font-size: clamp(24px, 2.4vw, 30px); letter-spacing: -0.02em; margin-bottom: 6px; color: #fff; }
+.lead-status:focus { outline: none; }
+.lead-status small { display: block; margin-top: 10px; font-size: 14px; color: #A3A3A3; }
+@media (max-width: 540px) {
+  [data-lead-form] { grid-template-columns: minmax(0, 1fr) !important; }
+}
+
+/* Phone-width fixes for parts of the design that don't fit narrow screens (tagged in tools/build.mjs) */
+@media (max-width: 560px) {
+  .m-hero-word { font-size: calc((100vw - 40px) / 6.6) !important; }
+  .m-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .m-jobs { overflow-x: auto !important; }
+  .m-jobs > div { min-width: 520px; }
+  .m-shrink { min-width: 0 !important; flex-basis: 100% !important; }
+  .m-bignum { font-size: calc((100vw - 104px) / 5.6) !important; }
+  .m-pill { font-size: 12px !important; white-space: nowrap; width: max-content !important; max-width: calc(100% - 32px); }
+  .m-recap-row { grid-template-columns: 32px minmax(0, 1fr) !important; row-gap: 6px !important; }
+  .m-recap-row > span:last-child { grid-column: 2; text-align: left !important; }
+  #night [role="tablist"] button > span:nth-child(2) { font-size: 13px !important; }
+  ul[aria-label="Miles and his AI agents"] > li[aria-hidden="true"] { display: none !important; }
+}
+
+/* Sign-off: give the green "Superhuman." block room so it doesn't overlap the lines above and below */
+.signoff-highlight { display: inline-block; line-height: 1.04; padding: 0.02em 0.14em 0.08em !important; margin: 0.12em 0 0.14em; border-radius: 0.16em !important; }
