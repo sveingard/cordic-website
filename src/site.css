@@ -67,26 +67,27 @@ img { max-width: 100%; }
 /* Slide-over: a section holds at the bottom of the screen while the next sheet slides up over it.
    overflow-x: clip keeps glows from widening the page without breaking position: sticky. */
 @supports (overflow: clip) {
+  :root { --pin-lift: 33vh; } /* a held section keeps rising this far before it holds */
   .pin-root { overflow-x: clip !important; overflow-y: visible !important; }
   [data-pin] { position: sticky !important; }
-  [data-pin="a"] { top: calc(100vh - var(--pin-a-h, 100vh)); }
-  [data-pin="b"] { top: calc(100vh - var(--pin-b-h, 100vh)); }
-  [data-pin="c"] { top: calc(100vh - var(--pin-c-h, 100vh)); }
+  [data-pin="a"] { top: calc(100vh - var(--pin-a-h, 100vh) - var(--pin-lift, 0px)); }
+  [data-pin="b"] { top: calc(100vh - var(--pin-b-h, 100vh) - var(--pin-lift, 0px)); }
+  [data-pin="c"] { top: calc(100vh - var(--pin-c-h, 100vh) - var(--pin-lift, 0px)); }
   [data-pin]:has([role="dialog"]) { z-index: 1000 !important; }
   .pin-off [data-pin] { position: relative !important; top: auto !important; }
-  [data-pin="d"] { top: calc(100vh - var(--pin-d-h, 100vh)); }
+  [data-pin="d"] { top: calc(100vh - var(--pin-d-h, 100vh) - var(--pin-lift, 0px)); }
   [data-pin="d"]::after { opacity: var(--pin-d-d, 0); }
-  [data-pin="e"] { top: calc(100vh - var(--pin-e-h, 100vh)); }
+  [data-pin="e"] { top: calc(100vh - var(--pin-e-h, 100vh) - var(--pin-lift, 0px)); }
   [data-pin="e"]::after { opacity: var(--pin-e-d, 0); }
-  [data-pin="f"] { top: calc(100vh - var(--pin-f-h, 100vh)); }
+  [data-pin="f"] { top: calc(100vh - var(--pin-f-h, 100vh) - var(--pin-lift, 0px)); }
   [data-pin="f"]::after { opacity: var(--pin-f-d, 0); }
-  [data-pin="g"] { top: calc(100vh - var(--pin-g-h, 100vh)); }
+  [data-pin="g"] { top: calc(100vh - var(--pin-g-h, 100vh) - var(--pin-lift, 0px)); }
   [data-pin="g"]::after { opacity: var(--pin-g-d, 0); }
-  [data-pin="h"] { top: calc(100vh - var(--pin-h-h, 100vh)); }
+  [data-pin="h"] { top: calc(100vh - var(--pin-h-h, 100vh) - var(--pin-lift, 0px)); }
   [data-pin="h"]::after { opacity: var(--pin-h-d, 0); }
-  [data-pin="i"] { top: calc(100vh - var(--pin-i-h, 100vh)); }
+  [data-pin="i"] { top: calc(100vh - var(--pin-i-h, 100vh) - var(--pin-lift, 0px)); }
   [data-pin="i"]::after { opacity: var(--pin-i-d, 0); }
-  [data-pin="j"] { top: calc(100vh - var(--pin-j-h, 100vh)); }
+  [data-pin="j"] { top: calc(100vh - var(--pin-j-h, 100vh) - var(--pin-lift, 0px)); }
   [data-pin="j"]::after { opacity: var(--pin-j-d, 0); }
   [data-pin]::after { content: ""; position: absolute; inset: 0; background: #000; pointer-events: none; opacity: 0; }
   [data-pin="a"]::after { opacity: var(--pin-a-d, 0); }
