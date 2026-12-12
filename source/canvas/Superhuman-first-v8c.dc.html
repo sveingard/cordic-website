@@ -47,15 +47,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
   </div>
 </section>
 
-<!-- ============ DUSK: back into night ============ -->
-<div aria-hidden="true" style="margin-top: clamp(96px, 11vw, 160px); height: clamp(240px, 26vw, 380px); background: linear-gradient(180deg, #FFFFFF 0%, #EEF8F3 12%, #BFE6D4 26%, #3E7A61 52%, #0A2A1D 78%, #04130D 100%)"></div>
-</div>
-<div style="background: linear-gradient(180deg, #04130D 0, #000 clamp(200px, 22vw, 320px)); color: #fff">
+<!-- ============ NIGHT: a black sheet rises over the day ============ -->
+<div style="margin-top: clamp(96px, 11vw, 160px); background: #000; color: #fff; border-radius: clamp(28px, 4vw, 56px) clamp(28px, 4vw, 56px) 0 0; position: relative; overflow: hidden">
+<div aria-hidden="true" style="position: absolute; left: 50%; top: -360px; width: 1400px; height: 720px; margin-left: -700px; border-radius: 50%; background: radial-gradient(closest-side, rgba(7,233,148,0.16), rgba(7,233,148,0)); pointer-events: none"></div>
 
 <!-- ============ SWITCHING + CTA ============ -->
-<section id="demo" style="max-width: 1240px; margin: 0 auto; padding: clamp(24px, 3vw, 48px) clamp(20px, 4vw, 40px) 0">
-  <div style="background: #0B0B0B; border: 1px solid #1F2A25; color: #fff; border-radius: 36px; padding: clamp(32px, 6vw, 80px); display: flex; flex-wrap: wrap; gap: 48px 64px; position: relative; overflow: hidden">
-    <div aria-hidden="true" style="position: absolute; left: -200px; top: -300px; width: 900px; height: 700px; border-radius: 50%; background: radial-gradient(closest-side, rgba(7,233,148,0.28), rgba(7,233,148,0)); pointer-events: none"></div>
+<section id="demo" style="position: relative; max-width: 1240px; margin: 0 auto; padding: clamp(72px, 8vw, 120px) clamp(20px, 4vw, 40px) 0">
+  <div style="color: #fff; padding: 0; display: flex; flex-wrap: wrap; gap: 48px 64px; position: relative">
     <div style="position: relative; flex: 1 1 400px">
       <h2 style="margin: 0; font-size: clamp(44px, 5.6vw, 80px); line-height: 0.95; font-weight: 800; letter-spacing: -0.045em">Switching is easier than you think.</h2>
       <div style="margin-top: 32px; display: flex; align-items: center; gap: 20px; flex-wrap: wrap"><span style="font-size: clamp(64px, 7vw, 96px); line-height: 0.9; font-weight: 800; letter-spacing: -0.05em; color: #07E994">100%</span><span style="flex: 1 1 260px; font-size: 18px; line-height: 1.45; color: #CFCFCF">of fleets that joined us in the last two years are live. <strong style="color: #fff">On other systems, many never make it.</strong></span></div>
@@ -93,6 +91,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
     <span>Miles AI · Dispatch · SuperYes · Careers · Contact</span>
   </div>
 </footer>
+</div>
 </div>
 </div>
 </x-dc>
