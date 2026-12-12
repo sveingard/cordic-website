@@ -324,6 +324,16 @@ function buildPage(page) {
   const scripts = [
     live.length ? '<script src="/assets/js/dc-lite.js" defer></script>' : '',
     body.includes('data-lead-form') ? '<script src="/assets/js/forms.js" defer></script>' : '',
+    body.includes('class="bg"') ? `<script>
+document.querySelectorAll('header .bg').forEach(function (b) {
+  var h = b.closest('header');
+  function set(o) { h.classList.toggle('menu-open', o); b.setAttribute('aria-expanded', o ? 'true' : 'false'); b.setAttribute('aria-label', o ? 'Close menu' : 'Open menu'); }
+  set(false);
+  b.addEventListener('click', function () { set(!h.classList.contains('menu-open')); });
+  h.querySelectorAll('.nv a').forEach(function (a) { a.addEventListener('click', function () { set(false); }); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+});
+</script>` : '',
     live.length ? `<script>\ndocument.addEventListener('DOMContentLoaded', function () {\n${live.map((p) =>
       `DCLite.mount(${JSON.stringify(p.id)}, function (DCLogic) {\n${p.script.trim()}\nreturn Component;\n});`).join('\n')}\n});\n</script>` : '',
   ].filter(Boolean).join('\n');
