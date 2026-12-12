@@ -42,9 +42,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 </helmet>
 <div class="pin-root" style="background: #000; color: #fff; font-family: 'Plus Jakarta Sans', sans-serif; min-width: 320px; overflow: hidden">
 <!-- ============ PACE ============ -->
-<section data-pin="a" style="margin-top: clamp(40px, 5vw, 80px); background: linear-gradient(180deg, #000000 0, #04130D clamp(200px, 22vw, 320px)); position: relative; overflow: hidden">
+<section data-pin="a" style="margin-top: clamp(40px, 5vw, 80px); background: linear-gradient(180deg, #000000 0, #04130D clamp(200px, 22vw, 320px)); position: relative; overflow: hidden; padding-bottom: calc(clamp(96px, 10vw, 144px) + clamp(28px, 4vw, 56px))">
   <div aria-hidden="true" style="position: absolute; left: 50%; top: 40px; width: 1200px; height: 700px; margin-left: -600px; border-radius: 50%; background: radial-gradient(closest-side, rgba(7,233,148,0.20), rgba(7,233,148,0)); pointer-events: none"></div>
-  <div style="position: relative; max-width: 1240px; margin: 0 auto; padding: clamp(176px, 19vw, 280px) clamp(20px, 4vw, 40px) clamp(48px, 5vw, 72px)">
+  <div style="position: relative; max-width: 1240px; margin: 0 auto; padding: clamp(176px, 19vw, 280px) clamp(20px, 4vw, 40px) 0">
   <h2 style="margin: 0; text-align: center; font-size: clamp(44px, 6.4vw, 96px); line-height: 0.95; font-weight: 800; letter-spacing: -0.045em">Building at a pace this<br>industry has never seen.</h2>
   <p style="margin: 22px auto 0; text-align: center; font-size: clamp(18px, 1.6vw, 21px); color: #A3A3A3; max-width: 560px; line-height: 1.5">Others talk about the next generation. We're shipping it.</p>
   <div style="margin-top: 56px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 16px">
@@ -57,7 +57,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 </section>
 
 <!-- ============ DAY: a white sheet slides up over the night ============ -->
-<div style="position: relative; z-index: 1; background: #fff; color: #000; border-radius: clamp(28px, 4vw, 56px) clamp(28px, 4vw, 56px) 0 0; box-shadow: 0 -30px 90px rgba(7,233,148,0.10)">
+<div style="margin-top: calc(-1 * clamp(28px, 4vw, 56px)); position: relative; z-index: 1; background: #fff; color: #000; border-radius: clamp(28px, 4vw, 56px) clamp(28px, 4vw, 56px) 0 0; box-shadow: 0 -30px 90px rgba(7,233,148,0.10)">
 
 <!-- ============ POWERFUL (day) ============ -->
 <section id="dispatch" style="max-width: 1240px; margin: 0 auto; padding: clamp(72px, 8vw, 120px) clamp(20px, 4vw, 40px) 0">
@@ -221,8 +221,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 </div>
 
 <!-- ============ STRONGER TOGETHER (held while the corner sheet slides over) ============ -->
-<div data-pin="c" style="position: relative; z-index: 2; background: #fff; color: #000">
-<section id="together" style="max-width: 1240px; margin: 0 auto; padding: clamp(120px, 14vw, 200px) clamp(20px, 4vw, 40px) clamp(64px, 7vw, 96px)">
+<div data-pin="c" style="position: relative; z-index: 2; background: #fff; color: #000; padding-bottom: calc(clamp(96px, 10vw, 144px) + clamp(28px, 4vw, 56px))">
+<section id="together" style="max-width: 1240px; margin: 0 auto; padding: clamp(120px, 14vw, 200px) clamp(20px, 4vw, 40px) 0">
   <div style="text-align: center">
     <h2 style="margin: 0 auto; font-size: clamp(48px, 7vw, 104px); line-height: 0.95; font-weight: 800; letter-spacing: -0.045em">Stronger together.</h2>
     <p style="margin: 24px auto 0; font-size: clamp(18px, 1.6vw, 21px); color: #4A4A4A; max-width: 560px; line-height: 1.5">Independent fleets sharing work and local call centre staff, to deliver the best service at the lowest cost.</p>
