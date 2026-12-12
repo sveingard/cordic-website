@@ -63,3 +63,20 @@ img { max-width: 100%; }
 
 /* Hero outcome cards: wait until the product shot is on screen, then play one after another */
 .ocs:not(.ocs-in) .oc { animation-play-state: paused; }
+
+/* Slide-over: a section holds at the bottom of the screen while the next sheet slides up over it.
+   overflow-x: clip keeps glows from widening the page without breaking position: sticky. */
+@supports (overflow: clip) {
+  .pin-root { overflow-x: clip !important; overflow-y: visible !important; }
+  [data-pin] { position: sticky !important; }
+  [data-pin="a"] { top: calc(100vh - var(--pin-a-h, 100vh)); }
+  [data-pin="b"] { top: calc(100vh - var(--pin-b-h, 100vh)); }
+  [data-pin="c"] { top: calc(100vh - var(--pin-c-h, 100vh)); }
+  [data-pin]:has([role="dialog"]) { z-index: 1000 !important; }
+  [data-pin]::after { content: ""; position: absolute; inset: 0; background: #000; pointer-events: none; opacity: 0; }
+  [data-pin="a"]::after { opacity: var(--pin-a-d, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-pin] { position: relative !important; top: auto !important; }
+  [data-pin]::after { opacity: 0 !important; }
+}
