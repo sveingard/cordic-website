@@ -324,6 +324,17 @@ function buildPage(page) {
   const scripts = [
     live.length ? '<script src="/assets/js/dc-lite.js" defer></script>' : '',
     body.includes('data-lead-form') ? '<script src="/assets/js/forms.js" defer></script>' : '',
+    body.includes('class="ocs"') ? `<script>
+(function () {
+  var box = document.querySelector('.ocs');
+  if (!box) return;
+  if (!('IntersectionObserver' in window)) { box.classList.add('ocs-in'); return; }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { box.classList.add('ocs-in'); io.disconnect(); } });
+  }, { threshold: 0.2 });
+  io.observe(box);
+})();
+</script>` : '',
     body.includes('class="bg"') ? `<script>
 document.querySelectorAll('header .bg').forEach(function (b) {
   var h = b.closest('header');
