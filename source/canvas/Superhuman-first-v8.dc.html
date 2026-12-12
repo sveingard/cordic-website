@@ -234,7 +234,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
             <button role="radio" aria-checked="{{l.active}}" onClick="{{l.pick}}" style="font: inherit; font-size: 15px; font-weight: 700; min-height: 48px; border-radius: 12px; border: 2px solid #000; cursor: pointer; background: {{l.bg}}; color: {{l.fg}}">{{l.label}}</button>
           </sc-for>
         </div>
-        <p aria-live="polite" style="margin: 16px 0 0; font-size: 16px; line-height: 1.45; font-weight: 600; min-height: 70px">{{levelText}}</p>
+        <p aria-live="polite" style="margin: 16px 0 0; font-size: 16px; line-height: 1.45; font-weight: 600; min-height: 48px">{{levelText}}</p>
+        <div aria-live="polite" style="margin-top: 4px; background: #fff; border-radius: 16px; padding: 14px 16px; min-height: 148px; box-sizing: border-box; box-shadow: 0 14px 34px rgba(0,0,0,0.12)">
+          <div style="display: flex; align-items: center; gap: 10px"><img src="/_blob/644c1dfedef63d4d72a3866014a53713" alt="" style="width: 34px; height: 34px; border-radius: 50%"><span style="font-size: 13px; line-height: 1.25"><strong>Callum</strong><br><span style="color: #5A5A5A">Dispatch · 21:02</span></span></div>
+          <p style="margin: 10px 0 0; font-size: 15px; line-height: 1.45">{{lvl.m}}</p>
+          <sc-if value="{{lvl.yn}}" hint-placeholder-val="{{ true }}"><div style="margin-top: 12px; display: flex; gap: 8px; font-size: 14px; font-weight: 800"><span style="flex: 1; text-align: center; background: #000; color: #fff; border-radius: 999px; padding: 9px">Yes</span><span style="flex: 1; text-align: center; border: 2px solid #000; border-radius: 999px; padding: 7px">No</span></div></sc-if>
+          <sc-if value="{{lvl.undo}}" hint-placeholder-val="{{ false }}"><div style="margin-top: 10px; display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700"><span style="color: #03704A">✓ Done</span><span style="color: #5A5A5A">·</span><span style="text-decoration: underline">Undo</span></div></sc-if>
+        </div>
       </div>
     </li>
   </ol>
@@ -360,10 +366,14 @@ class Component extends DCLogic {
     const prompts = Q.map((x, i) => { const sel = this.state.q === i; return { label: x.label, active: sel ? 'true' : 'false', bg: sel ? G : 'transparent', fg: sel ? '#000' : '#fff', border: sel ? G : '#3A3A3A', pick: () => this.setState({ q: i }) }; });
 
     const L = [
-      { label: 'Tell me', t: 'Callum spots a late booking and tells you. You decide what to do.' },
-      { label: 'Suggest', t: 'Callum tells you, and suggests the fix.' },
-      { label: 'Ask me first', t: 'Callum lines up the fix and acts when you say yes.' },
-      { label: 'Just do it', t: 'Callum sorts it himself, and logs everything he did.' }
+      { label: 'Tell me', t: 'Callum spots a late booking and tells you. You decide what to do.',
+        m: 'The 21:10 to Heathrow is running 12 minutes late.', yn: false, undo: false },
+      { label: 'Suggest', t: 'Callum tells you, and suggests the fix.',
+        m: 'The 21:10 to Heathrow is running 12 minutes late. I’d move it to Ali, he’s 4 minutes away.', yn: false, undo: false },
+      { label: 'Ask me first', t: 'Callum lines up the fix and acts when you say yes.',
+        m: 'The 21:10 to Heathrow is running 12 minutes late. Shall I move it to Ali? He’s 4 minutes away.', yn: true, undo: false },
+      { label: 'Just do it', t: 'Callum sorts it himself, and logs everything he did.',
+        m: 'The 21:10 to Heathrow was running late, so I moved it to Ali, 4 minutes away, and texted the passenger.', yn: false, undo: true }
     ];
     const levels = L.map((x, i) => { const sel = this.state.l === i; return { label: x.label, active: sel ? 'true' : 'false', bg: sel ? '#000' : 'transparent', fg: sel ? '#fff' : '#000', pick: () => this.setState({ l: i }) }; });
 
@@ -390,7 +400,7 @@ class Component extends DCLogic {
       scene, cur, moments, playing: this.state.playing, paused: !this.state.playing,
       playLabel: this.state.playing ? 'Pause the night shift' : 'Play the night shift',
       togglePlay: () => this.setState({ playing: !this.state.playing }),
-      agents, prompts, ask: Q[this.state.q], levels, levelText: L[this.state.l].t, steps, step: S[this.state.v]
+      agents, prompts, ask: Q[this.state.q], levels, levelText: L[this.state.l].t, lvl: L[this.state.l], steps, step: S[this.state.v]
     };
   }
 }
