@@ -52,6 +52,6 @@ STAGING=0 SITE_URL=https://www.cordic.com npm run build
   should go (a Cloudflare Pages Function, the CRM's form endpoint, or email).
 - **Placeholders still in the design**: `[Name], [Fleet, town]` on the "Such a joy to use" quote,
   `[fleet, town]`, `[X] hours`, and the bracketed beta and operator quotes on Why Cordic.
-- **"+15 / See all" partners link** points to `#partners`, which doesn't exist yet.
+- **Top menu**: Miles AI, Dispatch and Apps are plain text (no pages yet); only Why Cordic links.
 - **Footer links** (Miles AI · Dispatch · SuperYes · Careers · Contact) are plain text in the design.
 - **Hero screenshot** (`miles-agents-screen.jpg`) still shows the old six agents; swap it for a current one.
