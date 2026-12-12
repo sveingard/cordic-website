@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cordic homepage C8, part 3</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0;background:#fff}
+a{color:inherit}a:hover{color:#07E994}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #07E994;outline-offset:3px}
+.u{animation:un 9s infinite}.al{animation:al 9s infinite}
+@keyframes un{0%,35%{opacity:1}42%,92%{opacity:0}100%{opacity:1}}@keyframes al{0%,35%{opacity:0}42%,92%{opacity:1}100%{opacity:0}}
+.w{transform-origin:center;animation:wv 1.1s ease-in-out infinite}@keyframes wv{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+.pop{animation:pop 8s infinite}@keyframes pop{0%,5%{opacity:0;transform:translateY(16px) scale(.98)}12%,88%{opacity:1;transform:none}95%,100%{opacity:0}}
+.mq{animation:mq 40s linear infinite}@keyframes mq{to{transform:translateX(-50%)}}
+.rain{background:repeating-linear-gradient(105deg,rgba(190,220,255,.16) 0 1px,transparent 1px 13px);animation:rn .5s linear infinite}@keyframes rn{to{background-position:-26px 120px}}
+.ring{transform-box:fill-box;transform-origin:center;animation:rg 1.8s ease-out infinite}@keyframes rg{from{transform:scale(.4);opacity:.9}to{transform:scale(2.6);opacity:0}}
+.c1{animation:c1 14s linear infinite}@keyframes c1{0%{transform:translate(0,330px)}33%{transform:translate(160px,290px)}66%{transform:translate(330px,300px)}100%{transform:translate(520px,230px)}}
+.c2{animation:c2 12s linear infinite}@keyframes c2{0%{transform:translate(800px,60px)}50%{transform:translate(560px,110px)}100%{transform:translate(380px,120px)}}
+.hop{animation:hop 6s ease-in-out infinite}@keyframes hop{0%,15%{transform:translate(200px,130px)}45%,60%{transform:translate(335px,55px)}90%,100%{transform:translate(200px,130px)}}
+.fade{transition:opacity .8s ease}
+@media (max-width:720px){.sb,.ph{display:none !important}}
+@media (prefers-reduced-motion: reduce){.u,.al,.w,.pop,.mq,.rain,.ring,.c1,.c2,.hop{animation:none}.al{opacity:0}}
+</style>
+</helmet>
+<div style="background: #000; color: #fff; font-family: 'Plus Jakarta Sans', sans-serif; min-width: 320px; overflow: hidden">
+<div style="background: #fff; color: #000">
+<!-- ============ CORNER ============ -->
+<section id="corner" style="max-width: 1240px; margin: 0 auto; padding: clamp(80px, 9vw, 120px) clamp(20px, 4vw, 40px) 0">
+  <div style="text-align: center">
+    <h2 style="margin: 0 auto; font-size: clamp(48px, 7vw, 104px); line-height: 0.95; font-weight: 800; letter-spacing: -0.045em; max-width: 1000px">The only one in your corner.</h2>
+    <p style="margin: 26px auto 0; font-size: clamp(22px, 2.2vw, 30px); line-height: 1.3; font-weight: 700; letter-spacing: -0.02em; max-width: 760px">Other dispatch systems answer to their owners. <span style="color: #006B45">We answer to you.</span></p>
+  </div>
+  <div style="margin-top: 64px; display: flex; flex-wrap: wrap; gap: 16px; align-items: stretch">
+    <div style="flex: 1 1 380px; background: #E4EAE7; border-radius: 28px; padding: clamp(24px, 3vw, 36px); box-sizing: border-box; display: flex; flex-direction: column"><h3 style="margin: 0; font-size: clamp(24px, 2.2vw, 30px); letter-spacing: -0.025em; font-weight: 800">The people you’ll call.</h3><p style="margin: 8px 0 0; font-size: 16px; color: #3D3D3D">Ex-operators who understand your business.</p><div style="margin-top: auto; padding-top: 24px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px"><div style="background: #fff; border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 12px"><div data-picture-slot aria-label="Photo of Neil Gibbs" style="width: 64px; height: 64px; border-radius: 50%; background: #DCE3DF; display: flex; align-items: center; justify-content: center; font-weight: 800; color: #4A4A4A">NG</div><div style="font-size: 15px; line-height: 1.3"><strong>Neil Gibbs</strong><br><span style="color: #4A4A4A; font-size: 14px">Product Manager</span></div></div><div style="background: #fff; border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 12px"><div data-picture-slot aria-label="Photo of James Carmody" style="width: 64px; height: 64px; border-radius: 50%; background: #DCE3DF; display: flex; align-items: center; justify-content: center; font-weight: 800; color: #4A4A4A">JC</div><div style="font-size: 15px; line-height: 1.3"><strong>James Carmody</strong><br><span style="color: #4A4A4A; font-size: 14px">Support Team Manager</span></div></div><div style="background: #fff; border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 12px"><div data-picture-slot aria-label="Photo of Tina Pilkington" style="width: 64px; height: 64px; border-radius: 50%; background: #DCE3DF; display: flex; align-items: center; justify-content: center; font-weight: 800; color: #4A4A4A">TP</div><div style="font-size: 15px; line-height: 1.3"><strong>Tina Pilkington</strong><br><span style="color: #4A4A4A; font-size: 14px">Training Manager, ex-Premier Cabs</span></div></div><div style="background: #fff; border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 12px"><div data-picture-slot aria-label="Photo of James Baldwyn" style="width: 64px; height: 64px; border-radius: 50%; background: #DCE3DF; display: flex; align-items: center; justify-content: center; font-weight: 800; color: #4A4A4A">JB</div><div style="font-size: 15px; line-height: 1.3"><strong>James Baldwyn</strong><br><span style="color: #4A4A4A; font-size: 14px">Customer Success</span></div></div></div></div>
+    <div style="flex: 1.3 1 480px; display: flex; flex-direction: column; gap: 16px">
+      <div style="background: #F3F5F4; border-radius: 28px; padding: clamp(24px, 3vw, 36px); flex: 1"><h3 style="margin: 0; font-size: clamp(28px, 2.6vw, 36px); letter-spacing: -0.03em; font-weight: 800">Operator owned.</h3><p style="margin: 10px 0 0; font-size: 17px; line-height: 1.5; color: #3D3D3D">30 operators like you own Cordic. We have no priorities but yours.</p></div>
+      <div style="background: #F3F5F4; border-radius: 28px; padding: clamp(24px, 3vw, 36px); flex: 1"><h3 style="margin: 0; font-size: clamp(28px, 2.6vw, 36px); letter-spacing: -0.03em; font-weight: 800">Operator built.</h3><p style="margin: 10px 0 0; font-size: 17px; line-height: 1.5; color: #3D3D3D">24 years in dispatch, and we've been in your shoes. Ex-operators on the team, led by the founder who built Hailo, London's biggest challenger to Uber.</p></div>
+      <div style="background: #07E994; border-radius: 28px; padding: clamp(24px, 3vw, 36px); flex: 1"><h3 style="margin: 0; font-size: clamp(28px, 2.6vw, 36px); letter-spacing: -0.03em; font-weight: 800">Operator obsessed.</h3><p style="margin: 10px 0 0; font-size: 17px; line-height: 1.5">Local support operators love, from people who know what a Friday night feels like.</p><div style="margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px 28px"><div><strong style="display: block; font-size: 30px; letter-spacing: -0.03em">96%</strong><span style="font-size: 14px">of calls answered</span></div><div><strong style="display: block; font-size: 30px; letter-spacing: -0.03em">Same day</strong><span style="font-size: 14px">most tickets fixed</span></div><div><strong style="display: block; font-size: 30px; letter-spacing: -0.03em">24/7</strong><span style="font-size: 14px">emergency cover</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SWITCHING + CTA ============ -->
+<section id="demo" style="max-width: 1240px; margin: clamp(120px, 14vw, 200px) auto 0; padding: 0 clamp(20px, 4vw, 40px)">
+  <div style="background: #000; color: #fff; border-radius: 36px; padding: clamp(32px, 6vw, 80px); display: flex; flex-wrap: wrap; gap: 48px 64px; position: relative; overflow: hidden">
+    <div aria-hidden="true" style="position: absolute; left: -200px; top: -300px; width: 900px; height: 700px; border-radius: 50%; background: radial-gradient(closest-side, rgba(7,233,148,0.28), rgba(7,233,148,0)); pointer-events: none"></div>
+    <div style="position: relative; flex: 1 1 400px">
+      <h2 style="margin: 0; font-size: clamp(44px, 5.6vw, 80px); line-height: 0.95; font-weight: 800; letter-spacing: -0.045em">Switching is easier than you think.</h2>
+      <div style="margin-top: 32px; display: flex; align-items: center; gap: 20px; flex-wrap: wrap"><span style="font-size: clamp(64px, 7vw, 96px); line-height: 0.9; font-weight: 800; letter-spacing: -0.05em; color: #07E994">100%</span><span style="flex: 1 1 260px; font-size: 18px; line-height: 1.45; color: #CFCFCF">of fleets that joined us in the last two years are live. <strong style="color: #fff">On other systems, many never make it.</strong></span></div>
+      <ul style="list-style: none; margin: 32px 0 0; padding: 0; display: flex; flex-direction: column; gap: 14px; font-size: 18px; line-height: 1.45">
+        <li style="display: flex; gap: 12px"><span aria-hidden="true" style="flex: 0 0 24px; height: 24px; border-radius: 50%; background: #07E994; color: #000; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px">✓</span>We move your data across for you.</li>
+        <li style="display: flex; gap: 12px"><span aria-hidden="true" style="flex: 0 0 24px; height: 24px; border-radius: 50%; background: #07E994; color: #000; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px">✓</span>A cut-over planned around your quietest night.</li>
+        <li style="display: flex; gap: 12px"><span aria-hidden="true" style="flex: 0 0 24px; height: 24px; border-radius: 50%; background: #07E994; color: #000; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px">✓</span>We train your team and your drivers.</li>
+      </ul>
+      <figure style="margin: 40px 0 0; padding-top: 28px; border-top: 1px solid #2A2A2A">
+        <blockquote style="margin: 0; font-size: clamp(24px, 2.4vw, 32px); line-height: 1.2; font-weight: 800; letter-spacing: -0.025em">“Easier than I thought, best move I ever made.”</blockquote>
+        <figcaption style="margin-top: 12px; font-size: 15px; color: #A3A3A3">Ryan Gelade, Owner, Arc Taxis, Epping</figcaption>
+      </figure>
+    </div>
+    <div style="position: relative; flex: 1 1 420px">
+      <h3 style="margin: 0 0 20px; font-size: clamp(26px, 2.4vw, 32px); letter-spacing: -0.025em; font-weight: 800">See Miles run your Friday night.</h3>
+      <form aria-label="Book a demo" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Your name<input type="text" autocomplete="name" style="font: inherit; font-weight: 500; height: 50px; border-radius: 12px; border: 1px solid #333; background: #141414; color: #fff; padding: 0 14px"></label>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Fleet name<input type="text" autocomplete="organization" style="font: inherit; font-weight: 500; height: 50px; border-radius: 12px; border: 1px solid #333; background: #141414; color: #fff; padding: 0 14px"></label>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Cars on your fleet<select style="font: inherit; font-weight: 500; height: 50px; border-radius: 12px; border: 1px solid #333; background: #141414; color: #fff; padding: 0 12px"><option>Under 30</option><option>30 to 100</option><option>100 to 250</option><option>250 to 500</option><option>500+</option></select></label>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Current system<select style="font: inherit; font-weight: 500; height: 50px; border-radius: 12px; border: 1px solid #333; background: #141414; color: #fff; padding: 0 12px"><option>Autocab</option><option>iCabbi</option><option>Cab9</option><option>Cordic</option><option>Something else</option></select></label>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Contract renews<select style="font: inherit; font-weight: 500; height: 50px; border-radius: 12px; border: 1px solid #333; background: #141414; color: #fff; padding: 0 12px"><option>Within 6 months</option><option>6 to 12 months</option><option>Over a year</option><option>Not sure</option></select></label>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Mobile<input type="tel" autocomplete="tel" style="font: inherit; font-weight: 500; height: 50px; border-radius: 12px; border: 1px solid #333; background: #141414; color: #fff; padding: 0 14px"></label>
+        <button type="button" style="grid-column: 1 / -1; font: inherit; font-size: 17px; font-weight: 800; height: 56px; border-radius: 999px; border: 0; cursor: pointer; background: #07E994; color: #000">Book my demo</button>
+      </form>
+      <p style="margin: 18px 0 0; font-size: 16px; color: #CFCFCF">Or call <a href="tel:01954233232" style="color: #fff; font-weight: 700">01954 233 232</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER: sign-off ============ -->
+<footer style="max-width: 1240px; margin: 0 auto; padding: clamp(96px, 11vw, 160px) clamp(20px, 4vw, 40px) 40px">
+  <p style="margin: 0; font-size: clamp(40px, 6.4vw, 96px); line-height: 0.95; font-weight: 800; letter-spacing: -0.045em">Powerful. Beautiful.<br><span style="background: #07E994; padding: 0 12px; border-radius: 14px">Superhuman.</span><br><span style="color: #4A4A4A">And on your side.</span></p>
+  <div style="margin-top: 56px; padding-top: 24px; border-top: 1px solid #E4E4E4; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 14px; color: #4A4A4A">
+    <span><strong style="color: #000; letter-spacing: 0.05em">CORDIC</strong> · © 2027 · LDH House, Parsons Green, St Ives</span>
+    <span>Miles AI · Dispatch · SuperYes · Careers · Contact</span>
+  </div>
+</footer>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":6100}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { n: 0, playing: true, q: 0, l: 2, v: 0, on: { Callum: true, Ruby: true, Priya: true, Kofi: false, Hamish: false, Penny: true } }; }
+  componentDidMount() {
+    const reduce = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) { this.setState({ playing: false }); }
+    this.timer = setInterval(() => { if (this.state.playing) this.setState({ n: (this.state.n + 1) % 6 }); }, 4800);
+  }
+  componentWillUnmount() { clearInterval(this.timer); }
+  renderVals() {
+    const G = '#07E994', A = '#FFB547';
+    const IMG = { Callum: '/_blob/1aaad46e611a56eeb69da69886106c22', Ruby: '/_blob/7e0ab59ee00659703fd36a8f2811bc13', Priya: '/_blob/80193b8b148fc090e4d51ea108ecc18d', Kofi: '/_blob/e715d9fb43e51bd89e639d7890663797', Hamish: '/_blob/7ae937b653482add7c4d60f83575745d', Penny: '/_blob/fb97a59edd6779f55890a59b2011f828' };
+    const N = [
+      { time: '19:00', short: 'Airport runs', weather: 'Clear · busy evening', agent: 'Callum', role: 'Dispatch agent', spot: '4 of tomorrow’s 05:00 airport runs have no driver.', did: 'Offered them to 6 drivers who like early starts.', result: 'All covered by 19:20.', s: { rain: 0, extra: 0, queue: 0, flight: 0, calls: 0, dawn: 0 } },
+      { time: '21:40', short: 'Rain coming', weather: 'Rain from 22:15', agent: 'Callum', role: 'Dispatch agent', spot: 'Rain due at 22:15. Wet Fridays used to cost you 1 in 8 bookings.', did: 'Messaged 9 off-shift drivers nearby.', result: '6 drivers logging on before the first drops.', s: { rain: 0.5, extra: 1, queue: 0, flight: 0, calls: 0, dawn: 0 } },
+      { time: '22:30', short: 'Queue building', weather: 'Heavy rain', agent: 'Callum', role: 'Dispatch agent', spot: 'Jobs stacking up in East Finchley. Pickups heading past 15 minutes.', did: 'Moved 5 jobs to closer drivers and sent 2 more into the area.', result: 'Pickups back under 8 minutes.', s: { rain: 1, extra: 1, queue: 1, flight: 0, calls: 0, dawn: 0 } },
+      { time: '23:20', short: 'Flight delayed', weather: 'Rain easing', agent: 'Priya', role: 'Passenger care agent', spot: 'BA2491 is landing 50 minutes late. 3 of your pickups are on it.', did: 'Moved all 3 pickups and texted each passenger their new time.', result: 'No wasted trips. No angry calls.', s: { rain: 0.4, extra: 1, queue: 0, flight: 1, calls: 0, dawn: 0 } },
+      { time: '01:05', short: 'Phones go mad', weather: 'Dry · bars closing', agent: 'Ruby', role: 'Booking agent', spot: '22 calls in 10 minutes. 9 callers waiting.', did: 'Answered 14 by voice and took 11 bookings. Passed 3 to your team.', result: 'Nobody rang off to book a ride-hail app.', s: { rain: 0, extra: 1, queue: 0, flight: 0, calls: 1, dawn: 0 } },
+      { time: '07:30', short: 'Morning summary', weather: 'Sunrise', agent: 'Penny', role: 'Owner’s PA agent', spot: 'The night’s done. You’re just waking up.', did: 'Pulled together jobs, cover, complaints and what needs you.', result: 'A wet Friday, fully covered. Two decisions waiting on your phone.', s: { rain: 0, extra: 0, queue: 0, flight: 0, calls: 0, dawn: 1 } }
+    ];
+    const n = this.state.n, c = N[n], s = c.s;
+    const day = s.dawn === 1;
+    const scene = {
+      rain: String(s.rain), extra: String(s.extra), queue: String(s.queue), calls: String(s.calls), dawn: String(s.dawn), night: day ? '0' : '1',
+      road: day ? '#FFFFFF' : '#1C2530', label2: day ? '#5A6B63' : '#4E5D6C',
+      airportFill: s.flight ? A : (day ? '#D9E3DE' : '#26313C'),
+      clock: day ? '#000' : '#fff', clockSub: day ? '#3D3D3D' : '#A3A3A3',
+      label: 'Map of a fleet’s area at ' + c.time + '. ' + c.weather + '.'
+    };
+    const moments = N.map((x, i) => ({ time: x.time, short: x.short, active: i === n ? 'true' : 'false', bar: i < n ? '#3A3A3A' : (i === n ? G : '#222'), fg: i === n ? G : '#fff', pick: () => this.setState({ n: i, playing: false }) }));
+    const cur = { ...c, img: IMG[c.agent] };
+
+    const AG = [
+      { name: 'Callum', role: 'Dispatch agent', job: 'Keeps tonight’s work and tomorrow’s early runs covered.' },
+      { name: 'Ruby', role: 'Booking agent', job: 'Answers the phone and turns emails and lists into bookings.' },
+      { name: 'Priya', role: 'Passenger care agent', job: 'Warns passengers about delays and closes complaints.' },
+      { name: 'Kofi', role: 'Driver management agent', job: 'Chases shift cover and flags expiring documents.' },
+      { name: 'Hamish', role: 'Office admin agent', job: 'Takes accounts, invoices and reports off your desk.' },
+      { name: 'Penny', role: 'Owner’s PA agent', job: 'Sends your morning summary and only what needs you.' }
+    ];
+    const on = this.state.on;
+    const agents = AG.map((a) => ({ ...a, img: IMG[a.name], checked: on[a.name] ? 'true' : 'false', switchLabel: 'Switch ' + a.name + ' on or off', track: on[a.name] ? G : '#3A3A3A', side: on[a.name] ? 'flex-end' : 'flex-start', dim: on[a.name] ? '1' : '0.45', border: on[a.name] ? '#1F5C44' : '#1F1F1F', toggle: () => this.setState({ on: { ...on, [a.name]: !on[a.name] } }) }));
+
+    const Q = [
+      { label: 'Which jobs are late?', q: 'Which jobs are running late?', a: '3 are late, all around Finchley. I’ve texted each passenger an update.', rows: [{ l: '21:52 · High Rd, N2', r: '9 min', c: A }, { l: '21:55 · East End Rd', r: '6 min', c: A }, { l: '21:58 · Church Ln', r: '4 min', c: A }] },
+      { label: 'Cover tomorrow’s airport runs', q: 'Cover tomorrow’s airport runs', a: '4 of 11 had no driver. I’ve offered them to drivers who like early starts.', rows: [{ l: '05:00 · Heathrow T5', r: 'Covered', c: G }, { l: '05:30 · Stansted', r: 'Covered', c: G }, { l: '06:15 · Gatwick N', r: 'Offered', c: A }] },
+      { label: 'Book Mrs Patel every Tuesday', q: 'Book Mrs Patel every Tuesday at 9, for three weeks', a: 'Done. Home to Barnet Hospital, same driver where possible.', rows: [{ l: 'Tue 5 Jan · 09:00', r: 'Booked', c: G }, { l: 'Tue 12 Jan · 09:00', r: 'Booked', c: G }, { l: 'Tue 19 Jan · 09:00', r: 'Booked', c: G }] }
+    ];
+    const prompts = Q.map((x, i) => { const sel = this.state.q === i; return { label: x.label, active: sel ? 'true' : 'false', bg: sel ? G : 'transparent', fg: sel ? '#000' : '#fff', border: sel ? G : '#3A3A3A', pick: () => this.setState({ q: i }) }; });
+
+    const L = [
+      { label: 'Tell me', t: 'Miles tells you rain is coming. You decide what to do.' },
+      { label: 'Suggest', t: 'Miles tells you, and suggests which drivers to message.' },
+      { label: 'Ask me first', t: 'Miles lines up the messages and sends them when you say yes.' },
+      { label: 'Just do it', t: 'Miles messages the drivers itself, and logs everything it did.' }
+    ];
+    const levels = L.map((x, i) => { const sel = this.state.l === i; return { label: x.label, active: sel ? 'true' : 'false', bg: sel ? '#000' : 'transparent', fg: sel ? '#fff' : '#000', pick: () => this.setState({ l: i }) }; });
+
+    const S = [
+      { label: 'Answer', meta: 'Inbound · 01:06 · Ruby', who: 'Ruby:', whoColor: G, line: 'Hi, you’re through to Your Fleet. Where are you heading tonight?' },
+      { label: 'Understand', meta: 'Caller · 01:06', who: 'Caller:', whoColor: '#fff', line: 'The Spires to King’s Cross, about half eleven, two of us.' },
+      { label: 'Book', meta: 'Booking made · 41s', who: 'Ruby:', whoColor: G, line: 'Booked for 23:30 from The Spires. That’s £24. I’ll text you when your driver’s close.' },
+      { label: 'Call back', meta: 'Outbound · 23:22 · Priya', who: 'Priya:', whoColor: G, line: 'Your driver is running 5 minutes late. Ali will be with you at 23:35.' }
+    ];
+    const steps = S.map((x, i) => { const sel = this.state.v === i; return { label: x.label, active: sel ? 'true' : 'false', bg: sel ? G : 'transparent', fg: sel ? '#000' : '#fff', border: sel ? G : '#3A3A3A', pick: () => this.setState({ v: i }) }; });
+
+    return {
+      scene, cur, moments, playing: this.state.playing, paused: !this.state.playing,
+      playLabel: this.state.playing ? 'Pause the night shift' : 'Play the night shift',
+      togglePlay: () => this.setState({ playing: !this.state.playing }),
+      agents, prompts, ask: Q[this.state.q], levels, levelText: L[this.state.l].t, steps, step: S[this.state.v]
+    };
+  }
+}
+</script>
+</body>
+</html>

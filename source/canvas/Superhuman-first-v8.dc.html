@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cordic homepage C8, part 1</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0;background:#04130D}
+a{color:inherit}a:hover{color:#07E994}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #07E994;outline-offset:3px}
+.u{animation:un 9s infinite}.al{animation:al 9s infinite}
+@keyframes un{0%,35%{opacity:1}42%,92%{opacity:0}100%{opacity:1}}@keyframes al{0%,35%{opacity:0}42%,92%{opacity:1}100%{opacity:0}}
+.w{transform-origin:center;animation:wv 1.1s ease-in-out infinite}@keyframes wv{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+.pop{animation:pop 8s infinite}@keyframes pop{0%,5%{opacity:0;transform:translateY(16px) scale(.98)}12%,88%{opacity:1;transform:none}95%,100%{opacity:0}}
+.mq{animation:mq 40s linear infinite}@keyframes mq{to{transform:translateX(-50%)}}
+.rain{background:repeating-linear-gradient(105deg,rgba(190,220,255,.16) 0 1px,transparent 1px 13px);animation:rn .5s linear infinite}@keyframes rn{to{background-position:-26px 120px}}
+.ring{transform-box:fill-box;transform-origin:center;animation:rg 1.8s ease-out infinite}@keyframes rg{from{transform:scale(.4);opacity:.9}to{transform:scale(2.6);opacity:0}}
+.c1{animation:c1 14s linear infinite}@keyframes c1{0%{transform:translate(0,330px)}33%{transform:translate(160px,290px)}66%{transform:translate(330px,300px)}100%{transform:translate(520px,230px)}}
+.c2{animation:c2 12s linear infinite}@keyframes c2{0%{transform:translate(800px,60px)}50%{transform:translate(560px,110px)}100%{transform:translate(380px,120px)}}
+.hop{animation:hop 6s ease-in-out infinite}@keyframes hop{0%,15%{transform:translate(200px,130px)}45%,60%{transform:translate(335px,55px)}90%,100%{transform:translate(200px,130px)}}
+.fade{transition:opacity .8s ease}
+@media (max-width:720px){.sb,.ph{display:none !important}}
+@media (prefers-reduced-motion: reduce){.u,.al,.w,.pop,.mq,.rain,.ring,.c1,.c2,.hop{animation:none}.al{opacity:0}}
+</style>
+</helmet>
+<div style="background: #000; color: #fff; font-family: 'Plus Jakarta Sans', sans-serif; min-width: 320px; overflow: hidden">
+
+<!-- ============ HERO (night) ============ -->
+<section id="top" style="position: relative; overflow: hidden">
+  <div aria-hidden="true" style="position: absolute; left: 50%; top: -420px; width: 1400px; height: 900px; margin-left: -700px; border-radius: 50%; background: radial-gradient(closest-side, rgba(7,233,148,0.34), rgba(7,233,148,0.10) 55%, rgba(7,233,148,0) 100%); pointer-events: none"></div>
+  <header style="position: relative; max-width: 1240px; margin: 0 auto; padding: 22px clamp(20px, 4vw, 40px); display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap">
+    <a href="#top" style="text-decoration: none; font-weight: 800; font-size: 21px; letter-spacing: 0.05em">CORDIC</a>
+    <nav aria-label="Main" style="display: flex; gap: 28px; flex-wrap: wrap; font-size: 15px; font-weight: 500">
+      <a href="#miles" style="text-decoration: none; color: #CFCFCF">Miles AI</a>
+      <a href="Superhuman-first-v8b.dc.html" style="text-decoration: none; color: #CFCFCF">Dispatch</a>
+      <a href="Superhuman-first-v8b.dc.html" style="text-decoration: none; color: #CFCFCF">Apps</a>
+      <a href="Why-cordic-1.dc.html" style="text-decoration: none; color: #CFCFCF">Why Cordic</a>
+    </nav>
+    <a href="Superhuman-first-v8c.dc.html" style="background: #fff; color: #000; text-decoration: none; font-weight: 700; font-size: 15px; padding: 12px 20px; border-radius: 999px">Book a demo</a>
+  </header>
+
+  <div style="position: relative; max-width: 1240px; margin: 0 auto; padding: clamp(48px, 7vw, 104px) clamp(20px, 4vw, 40px) 0; text-align: center">
+    <h1 style="margin: 0; font-weight: 800; letter-spacing: -0.05em">
+      <span style="display: block; font-size: clamp(22px, 2.4vw, 34px); letter-spacing: -0.02em; color: #8F8F8F; font-weight: 700">Powerful. Beautiful.</span>
+      <span style="display: block; margin-top: 6px; font-size: clamp(76px, 13vw, 200px); line-height: 0.88; color: #07E994">Superhuman.</span>
+    </h1>
+    <p style="margin: 32px auto 0; font-size: clamp(22px, 2.2vw, 30px); line-height: 1.25; font-weight: 700; letter-spacing: -0.02em">The future of taxi dispatch. Running fleets today.</p>
+    <p style="margin: 14px auto 0; max-width: 600px; font-size: clamp(18px, 1.5vw, 20px); line-height: 1.5; color: #BDBDBD">Miles is your AI wingman, with a team of AI agents built into Cordic Dispatch.</p>
+    <ul aria-label="What Miles delivers" style="list-style: none; margin: 22px auto 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 26px"><li style="display: inline-flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 700; color: #E6E6E6"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#07E994" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3.2L13 4.5"></path></svg>Fewer crises</li><li style="display: inline-flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 700; color: #E6E6E6"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#07E994" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3.2L13 4.5"></path></svg>Better service</li><li style="display: inline-flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 700; color: #E6E6E6"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#07E994" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3.2L13 4.5"></path></svg>More revenue</li><li style="display: inline-flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 700; color: #E6E6E6"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#07E994" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3.2L13 4.5"></path></svg>Lower costs</li></ul>
+    <div style="margin-top: 36px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap">
+      <a href="Superhuman-first-v8c.dc.html" style="background: #07E994; color: #000; text-decoration: none; font-weight: 800; font-size: 17px; padding: 17px 28px; border-radius: 999px">See Miles run your Friday night</a>
+      <a href="#night" style="border: 1px solid #3A3A3A; text-decoration: none; font-weight: 600; font-size: 17px; padding: 16px 26px; border-radius: 999px">Watch a night shift</a>
+    </div>
+  </div>
+
+  <!-- product window with real screenshot -->
+  <div style="position: relative; max-width: 1240px; margin: clamp(56px, 7vw, 96px) auto 0; padding: 0 clamp(20px, 4vw, 40px)">
+    <div style="border-radius: 18px 18px 0 0; border: 1px solid #2A2A2A; border-bottom: 0; background: #121212; overflow: hidden; box-shadow: 0 -20px 120px rgba(7,233,148,0.18)">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 16px; border-bottom: 1px solid #222; font-size: 13px; flex-wrap: wrap">
+        <span style="display: flex; align-items: center; gap: 8px; font-weight: 700"><span style="width: 22px; height: 22px; border-radius: 6px; background: #fff; color: #000; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800">C</span>Your Fleet</span>
+        <span style="background: #0B3B2A; color: #07E994; border: 1px solid #0F5C40; padding: 5px 12px; border-radius: 8px; font-weight: 600">Miles: all airport runs covered for tomorrow</span>
+        <span style="color: #8F8F8F">19:21</span>
+      </div>
+      <div style="display: flex">
+        <div class="sb" style="flex: 0 0 186px; border-right: 1px solid #222; padding: 16px 12px; font-size: 13px; display: flex; flex-direction: column; gap: 4px; color: #BDBDBD">
+          <span style="font-weight: 700; color: #fff; padding: 6px 8px">Dispatch</span>
+          <span style="font-weight: 700; color: #fff; padding: 6px 8px">Miles</span>
+          <span style="padding: 6px 8px 6px 20px">Assistant</span>
+          <span style="padding: 6px 8px 6px 20px; background: #0E2B20; color: #fff; border-radius: 8px">Agents</span>
+          <span style="padding: 6px 8px 6px 20px">Skills</span>
+          <span style="font-weight: 700; color: #fff; padding: 6px 8px">Fleet</span>
+          <span style="font-weight: 700; color: #fff; padding: 6px 8px">Customers</span>
+          <span style="font-weight: 700; color: #fff; padding: 6px 8px">SuperYes</span>
+          <span style="font-weight: 700; color: #fff; padding: 6px 8px">Billing</span>
+          <span style="font-weight: 700; color: #fff; padding: 6px 8px">Insights</span>
+        </div>
+        <img src="/_blob/deb19cc53dbe2a79e17861fe82d09a3c" alt="The Miles Agents screen in Cordic Dispatch, showing six AI agents and Callum, the Dispatch agent, switched on" style="flex: 1 1 auto; min-width: 0; width: 100%; height: auto; display: block">
+      </div>
+    </div>
+    <!-- floating Miles alert -->
+    <div class="pop" style="position: absolute; left: clamp(4px, 1vw, 16px); bottom: 56px; width: min(340px, 80%); background: #fff; color: #000; border-radius: 18px; padding: 16px 18px; box-shadow: 0 30px 70px rgba(0,0,0,0.6)">
+      <div style="display: flex; align-items: center; gap: 10px"><img src="/_blob/1aaad46e611a56eeb69da69886106c22" alt="" style="width: 34px; height: 34px; border-radius: 50%"><span style="font-size: 14px; line-height: 1.25"><strong>Callum</strong><br><span style="color: #4A4A4A">Dispatch specialist · just now</span></span></div>
+      <p style="margin: 10px 0 0; font-size: 15px; line-height: 1.45">4 airport runs had no driver. I offered them to early starters and they're all covered.</p>
+    </div>
+    <!-- owner phone -->
+    <div aria-hidden="true" class="ph" style="position: absolute; right: clamp(8px, 3vw, 40px); bottom: 0; width: 200px; height: 360px; background: #0E0E0E; border: 6px solid #262626; border-bottom: 0; border-radius: 34px 34px 0 0; padding: 18px 12px 0; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 30px 70px rgba(0,0,0,0.6)">
+      <div style="font-size: 11px; color: #A3A3A3">Miles · Today</div>
+      <div style="background: #1A1A1A; border-radius: 14px; padding: 12px; font-size: 12px; line-height: 1.45"><span style="display: flex; align-items: center; gap: 6px; color: #07E994; font-weight: 700"><img src="/_blob/a5fe410cdee33565d6d9c6754f1c6776" alt="" style="width: 20px; height: 20px; object-fit: contain">Miles · 07:30</span>Morning. A quiet night, all handled. Two things need you.</div>
+      <div style="background: #1A1A1A; border-radius: 14px; padding: 12px; font-size: 12px; line-height: 1.45"><span style="display: flex; align-items: center; gap: 6px; color: #07E994; font-weight: 700"><img src="/_blob/1aaad46e611a56eeb69da69886106c22" alt="" style="width: 20px; height: 20px; border-radius: 50%">Callum</span>Short 3 drivers Saturday night. Offer a bonus?</div>
+      <div style="display: flex; gap: 6px; font-size: 11px; font-weight: 800"><span style="flex: 1; text-align: center; background: #07E994; color: #000; border-radius: 999px; padding: 8px">Yes</span><span style="flex: 1; text-align: center; border: 1px solid #3A3A3A; border-radius: 999px; padding: 7px">Not now</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- customers -->
+<section aria-label="Some of the fleets on Cordic" style="border-top: 1px solid #1F1F1F; border-bottom: 1px solid #1F1F1F; overflow: hidden; background: #000">
+  <div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px 48px; padding: 28px clamp(20px, 4vw, 40px); box-sizing: border-box">
+    <img src="/_blob/b89a6805f9bba978b73fa403b901ce14" alt="HATS Group" style="height: 42px; width: auto; flex: none; opacity: 0.62"><img src="/_blob/a1f130802ac8027a7e6b49a6acc9db73" alt="Happicabs" style="height: 46px; width: auto; flex: none; opacity: 0.62"><img src="/_blob/667ceb1852c9812d97a03b1295bb30cb" alt="Herts Cars" style="height: 32px; width: auto; flex: none; opacity: 0.62"><img src="/_blob/b0a0bf83ad22514bec3f70311bd24621" alt="Central Taxis" style="height: 54px; width: auto; flex: none; opacity: 0.62"><img src="/_blob/2f66f32fb51783e311a180511bebcf7b" alt="AAA Taxis" style="height: 44px; width: auto; flex: none; opacity: 0.62"><img src="/_blob/d8b439817255ef9a0b4420156e23a299" alt="Vale Cars" style="height: 54px; width: auto; flex: none; opacity: 0.62">
+  </div>
+</section>
+
+<!-- ============ THE NIGHT SHIFT (centrepiece) ============ -->
+
+
+<!-- ============ OUTCOMES ============ -->
+<section id="night" style="max-width: 1240px; margin: 0 auto; padding: clamp(112px, 13vw, 184px) clamp(20px, 4vw, 40px) 0">
+  <div style="text-align: center">
+    <h2 style="margin: 0; font-size: clamp(44px, 6.4vw, 96px); line-height: 0.95; font-weight: 800; letter-spacing: -0.045em">Meet Miles<br><span style="color: #07E994">and his team.</span></h2>
+    <p style="margin: 24px auto 0; font-size: clamp(18px, 1.6vw, 21px); color: #BDBDBD; max-width: 700px; line-height: 1.5">Three specialists on shift today, three more on the way. Each with a job to do, watching your operation and handling the routine so your people don't have to.</p>
+    <ul aria-label="Miles and his AI agents" style="list-style: none; margin: 48px auto 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: 20px 12px; max-width: 1100px"><li style="display: flex; flex-direction: column; align-items: center; gap: 10px; width: 132px"><img src="/_blob/a5fe410cdee33565d6d9c6754f1c6776" alt="" style="width: 112px; height: auto; display: block; filter: drop-shadow(0 0 28px rgba(7,233,148,0.55))"><span style="font-size: 18px; font-weight: 800; color: #07E994">Miles</span><span style="margin-top: -8px; font-size: 13px; color: #A3A3A3; text-align: center; white-space: nowrap">Team lead</span></li><li aria-hidden="true" style="width: 1px; height: 96px; background: #2A2A2A; margin: 0 12px 34px"></li><li style="display: flex; flex-direction: column; align-items: center; gap: 10px; min-width: 104px"><img src="/_blob/1aaad46e611a56eeb69da69886106c22" alt="" style="width: 72px; height: 72px; border-radius: 50%; border: 2px solid #1F1F1F"><span style="font-size: 16px; font-weight: 800">Callum</span><span style="margin-top: -8px; font-size: 13px; color: #A3A3A3; text-align: center; white-space: nowrap">Dispatch</span></li><li style="display: flex; flex-direction: column; align-items: center; gap: 10px; min-width: 104px"><img src="/_blob/80193b8b148fc090e4d51ea108ecc18d" alt="" style="width: 72px; height: 72px; border-radius: 50%; border: 2px solid #1F1F1F"><span style="font-size: 16px; font-weight: 800">Priya</span><span style="margin-top: -8px; font-size: 13px; color: #A3A3A3; text-align: center; white-space: nowrap">Passenger care</span></li><li style="display: flex; flex-direction: column; align-items: center; gap: 10px; min-width: 104px"><img src="/_blob/e715d9fb43e51bd89e639d7890663797" alt="" style="width: 72px; height: 72px; border-radius: 50%; border: 2px solid #1F1F1F"><span style="font-size: 16px; font-weight: 800">Kofi</span><span style="margin-top: -8px; font-size: 13px; color: #A3A3A3; text-align: center; white-space: nowrap">Driver management</span></li><li aria-hidden="true" style="width: 1px; height: 96px; background: #2A2A2A; margin: 0 12px 34px"></li><li style="display: flex; flex-direction: column; align-items: center; gap: 10px; min-width: 104px"><span style="position: relative; display: block; width: 76px; height: 76px"><img src="/_blob/7e0ab59ee00659703fd36a8f2811bc13" alt="" style="width: 72px; height: 72px; border-radius: 50%; border: 2px solid #1F1F1F; opacity: 0.45; filter: grayscale(1)"><span style="position: absolute; left: 50%; bottom: -6px; transform: translateX(-50%); white-space: nowrap; font-size: 10px; font-weight: 800; letter-spacing: 0.02em; color: #000; background: #FFB547; border-radius: 999px; padding: 3px 8px">Coming soon</span></span><span style="font-size: 16px; font-weight: 800; color: #8F8F8F">Kimberley</span><span style="margin-top: -8px; font-size: 13px; color: #6E6E6E; text-align: center; white-space: nowrap">Forecasting operations</span></li><li style="display: flex; flex-direction: column; align-items: center; gap: 10px; min-width: 104px"><span style="position: relative; display: block; width: 76px; height: 76px"><img src="/_blob/7ae937b653482add7c4d60f83575745d" alt="" style="width: 72px; height: 72px; border-radius: 50%; border: 2px solid #1F1F1F; opacity: 0.45; filter: grayscale(1)"><span style="position: absolute; left: 50%; bottom: -6px; transform: translateX(-50%); white-space: nowrap; font-size: 10px; font-weight: 800; letter-spacing: 0.02em; color: #000; background: #FFB547; border-radius: 999px; padding: 3px 8px">Coming soon</span></span><span style="font-size: 16px; font-weight: 800; color: #8F8F8F">Chris</span><span style="margin-top: -8px; font-size: 13px; color: #6E6E6E; text-align: center; white-space: nowrap">Analysis and growth</span></li><li style="display: flex; flex-direction: column; align-items: center; gap: 10px; min-width: 104px"><span style="position: relative; display: block; width: 76px; height: 76px"><img src="/_blob/fb97a59edd6779f55890a59b2011f828" alt="" style="width: 72px; height: 72px; border-radius: 50%; border: 2px solid #1F1F1F; opacity: 0.45; filter: grayscale(1)"><span style="position: absolute; left: 50%; bottom: -6px; transform: translateX(-50%); white-space: nowrap; font-size: 10px; font-weight: 800; letter-spacing: 0.02em; color: #000; background: #FFB547; border-radius: 999px; padding: 3px 8px">Coming soon</span></span><span style="font-size: 16px; font-weight: 800; color: #8F8F8F">Emma</span><span style="margin-top: -8px; font-size: 13px; color: #6E6E6E; text-align: center; white-space: nowrap">Office admin</span></li></ul>
+    <p style="margin: clamp(64px, 7vw, 96px) auto 0; max-width: 820px; font-size: clamp(22px, 2.2vw, 30px); line-height: 1.3; font-weight: 700; letter-spacing: -0.02em; color: #6E6E6E">Other systems tell you once it’s gone wrong.<br><span style="color: #07E994; font-weight: 800">Miles sees it coming, and sorts it.</span></p>
+    <p style="margin: clamp(40px, 4.5vw, 56px) 0 0; font-size: clamp(26px, 2.6vw, 36px); font-weight: 800; letter-spacing: -0.025em">One Friday night, with them on shift.</p>
+  </div>
+
+  <div style="margin-top: clamp(40px, 5vw, 64px); border-radius: 28px; overflow: hidden; border: 1px solid #222; display: flex; flex-wrap: wrap; background: #0A0A0A">
+    <!-- scene -->
+    <div style="flex: 1.7 1 520px; min-width: 0; position: relative; aspect-ratio: 800 / 520; min-height: 320px">
+      <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, #06121F 0%, #050A10 100%)"></div>
+      <div aria-hidden="true" class="fade" style="position: absolute; inset: 0; background: linear-gradient(180deg, #F7C98B 0%, #FBE3C2 35%, #EAF2EE 100%); opacity: {{scene.dawn}}"></div>
+      <svg role="img" aria-label="{{scene.label}}" viewBox="0 0 800 520" preserveAspectRatio="xMidYMid slice" style="position: absolute; inset: 0; width: 100%; height: 100%">
+        <path d="M0 440 C 200 400, 380 470, 560 420 S 760 370, 800 380" stroke="#0E2236" stroke-width="22" fill="none" style="opacity: {{scene.night}}"></path>
+        <g fill="none" stroke-linejoin="round" stroke="{{scene.road}}">
+          <polyline points="0,330 160,290 330,300 520,230 800,170" stroke-width="14"></polyline>
+          <polyline points="250,0 280,140 300,300 290,520" stroke-width="11"></polyline>
+          <polyline points="800,60 560,110 380,120 0,150" stroke-width="9"></polyline>
+          <polyline points="600,0 590,200 660,520" stroke-width="9"></polyline>
+          <polyline points="0,470 300,300" stroke-width="7"></polyline>
+        </g>
+        <g font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="600" fill="{{scene.label2}}">
+          <text x="398" y="100">East Finchley</text><text x="120" y="270">Barnet</text><text x="672" y="132">Airport</text><text x="470" y="370">Muswell Hill</text>
+        </g>
+        <!-- airport -->
+        <circle cx="700" cy="90" r="22" fill="{{scene.airportFill}}" class="fade"></circle>
+        <path d="M690 92 L710 86 M700 80 L703 100" stroke="#000" stroke-width="3" stroke-linecap="round"></path>
+        <!-- base drivers -->
+        <g fill="#07E994"><circle cx="160" cy="290" r="6"></circle><circle cx="420" cy="270" r="6"></circle><circle cx="560" cy="150" r="6"></circle><circle cx="285" cy="90" r="6"></circle><circle cx="640" cy="300" r="6"></circle><circle cx="120" cy="170" r="6"></circle><circle cx="480" cy="390" r="6"></circle><circle cx="720" cy="250" r="6"></circle></g>
+        <g class="c1"><circle r="7" fill="#07E994"></circle></g>
+        <g class="c2"><circle r="7" fill="#07E994"></circle></g>
+        <!-- extra drivers (rain call-out) -->
+        <g fill="#07E994" class="fade" style="opacity: {{scene.extra}}"><circle cx="220" cy="220" r="7"></circle><circle cx="360" cy="340" r="7"></circle><circle cx="520" cy="200" r="7"></circle><circle cx="330" cy="200" r="7"></circle><circle cx="440" cy="170" r="7"></circle><circle cx="250" cy="380" r="7"></circle>
+          <circle cx="220" cy="220" r="15" fill="none" stroke="#07E994" stroke-width="2" opacity=".5"></circle><circle cx="520" cy="200" r="15" fill="none" stroke="#07E994" stroke-width="2" opacity=".5"></circle><circle cx="440" cy="170" r="15" fill="none" stroke="#07E994" stroke-width="2" opacity=".5"></circle></g>
+        <!-- queue -->
+        <g fill="#FFB547" class="fade" style="opacity: {{scene.queue}}"><circle cx="405" cy="118" r="7"></circle><circle cx="428" cy="128" r="7"></circle><circle cx="414" cy="140" r="7"></circle><circle cx="440" cy="112" r="7"></circle></g>
+        <!-- base -->
+        <circle cx="330" cy="250" r="26" fill="#fff"></circle><text x="330" y="255" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="800" fill="#000">You</text>
+        <g class="fade" style="opacity: {{scene.calls}}"><circle class="ring" cx="330" cy="250" r="26" fill="none" stroke="#07E994" stroke-width="3"></circle><circle class="ring" cx="330" cy="250" r="26" fill="none" stroke="#07E994" stroke-width="3" style="animation-delay: .6s"></circle><circle class="ring" cx="330" cy="250" r="26" fill="none" stroke="#07E994" stroke-width="3" style="animation-delay: 1.2s"></circle></g>
+      </svg>
+      <div aria-hidden="true" class="rain fade" style="position: absolute; inset: 0; opacity: {{scene.rain}}"></div>
+      <div style="position: absolute; left: 20px; top: 18px; font-size: clamp(40px, 5vw, 68px); font-weight: 800; letter-spacing: -0.04em; color: {{scene.clock}}">{{cur.time}}</div>
+      <div style="position: absolute; left: 22px; top: clamp(70px, 8vw, 96px); font-size: 14px; font-weight: 600; color: {{scene.clockSub}}">{{cur.weather}}</div>
+    </div>
+    <!-- Miles feed -->
+    <div style="flex: 1 1 320px; min-width: 0; padding: clamp(24px, 3vw, 36px); display: flex; flex-direction: column; gap: 18px; border-left: 1px solid #1F1F1F">
+      <div style="display: flex; align-items: center; gap: 14px">
+        <img src="{{cur.img}}" alt="" style="width: 56px; height: 56px; border-radius: 50%">
+        <div><div style="font-size: 19px; font-weight: 800">{{cur.agent}}</div><div style="font-size: 14px; color: #A3A3A3">{{cur.role}}</div></div>
+      </div>
+      <div aria-live="polite" style="display: flex; flex-direction: column; gap: 10px">
+        <div style="background: #161616; border-radius: 14px; padding: 16px"><div style="font-size: 13px; font-weight: 700; color: #A3A3A3">Spotted</div><p style="margin: 6px 0 0; font-size: 17px; line-height: 1.45">{{cur.spot}}</p></div>
+        <div style="background: #161616; border-radius: 14px; padding: 16px"><div style="display: flex; justify-content: space-between; align-items: center; gap: 10px"><span style="font-size: 13px; font-weight: 700; color: #A3A3A3">Sorted</span><span style="font-size: 12px; font-weight: 700; color: #07E994; border: 1px solid #2E5C48; background: #0B2A1E; border-radius: 999px; padding: 3px 10px">{{cur.via}}</span></div><p style="margin: 6px 0 0; font-size: 17px; line-height: 1.45">{{cur.did}}</p></div>
+        <div style="background: #07E994; color: #000; border-radius: 14px; padding: 16px; font-size: 17px; font-weight: 700; line-height: 1.4">{{cur.result}}</div>
+      </div>
+      <p style="margin: auto 0 0; font-size: 13px; color: #8F8F8F">An example shift.</p>
+    </div>
+  </div>
+  <!-- timeline -->
+  <div style="margin-top: 18px; display: flex; align-items: center; gap: 14px">
+    <button onClick="{{togglePlay}}" aria-label="{{playLabel}}" style="flex: 0 0 48px; height: 48px; border-radius: 50%; border: 0; cursor: pointer; background: #fff; display: inline-flex; align-items: center; justify-content: center">
+      <sc-if value="{{playing}}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><rect x="3" y="2" width="3.5" height="12" fill="#000"></rect><rect x="9.5" y="2" width="3.5" height="12" fill="#000"></rect></svg></sc-if>
+      <sc-if value="{{paused}}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M4 2 L14 8 L4 14 Z" fill="#000"></path></svg></sc-if>
+    </button>
+    <div role="tablist" aria-label="Moments in the night" style="flex: 1; min-width: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px">
+      <sc-for list="{{moments}}" as="m" hint-placeholder-count="6">
+        <button role="tab" aria-selected="{{m.active}}" onClick="{{m.pick}}" style="font: inherit; cursor: pointer; text-align: left; background: transparent; border: 0; padding: 0; color: #fff; min-height: 48px">
+          <span style="display: block; height: 4px; border-radius: 2px; background: {{m.bar}}"></span>
+          <span style="display: block; margin-top: 10px; font-size: 15px; font-weight: 800; color: {{m.fg}}">{{m.time}}</span>
+          <span style="display: block; font-size: 12px; color: #8F8F8F; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{m.short}}</span>
+        </button>
+      </sc-for>
+    </div>
+  </div>
+  <div style="margin-top: 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 16px; text-align: left">
+    <p style="margin: 0; background: #0E0E0E; border: 1px solid #1F1F1F; border-radius: 20px; padding: clamp(20px, 2.4vw, 28px); font-size: 17px; line-height: 1.5; color: #BDBDBD"><strong style="display: block; margin-bottom: 6px; font-size: clamp(20px, 1.8vw, 24px); letter-spacing: -0.02em; color: #fff">They act</strong>right inside Cordic: moving jobs, finding cars, updating bookings.</p>
+    <p style="margin: 0; background: #0E0E0E; border: 1px solid #1F1F1F; border-radius: 20px; padding: clamp(20px, 2.4vw, 28px); font-size: 17px; line-height: 1.5; color: #BDBDBD"><strong style="display: block; margin-bottom: 6px; font-size: clamp(20px, 1.8vw, 24px); letter-spacing: -0.02em; color: #fff">They talk</strong>to drivers and passengers by <span style="color: #07E994; font-weight: 700">SMS, WhatsApp, email or voice</span>. Answering, and reaching out.</p>
+  </div>
+</section><section style="max-width: 1240px; margin: 0 auto; padding: clamp(112px, 13vw, 184px) clamp(20px, 4vw, 40px) 0">
+  <div style="border: 2px dashed #3A3A3A; border-radius: 28px; padding: clamp(24px, 3vw, 36px); display: flex; justify-content: center">
+    <div data-picture-slot="" style="flex: 0 1 560px; aspect-ratio: 16 / 9; background: #1A1A1A; border-radius: 18px; display: flex; align-items: center; justify-content: center; font-size: 14px; color: #A3A3A3">20-second film: a pilot owner on Miles</div>
+  </div>
+</section>
+
+<!-- ============ YOU STAY IN CHARGE ============ -->
+<section id="miles" style="max-width: 1240px; margin: 0 auto; padding: clamp(120px, 14vw, 200px) clamp(20px, 4vw, 40px) 0">
+  <div style="text-align: center">
+    <h2 style="margin: 0; font-size: clamp(44px, 6.4vw, 96px); line-height: 0.95; font-weight: 800; letter-spacing: -0.045em">You stay<br>in charge.</h2>
+    <p style="margin: 22px auto 0; font-size: clamp(18px, 1.6vw, 21px); color: #BDBDBD; max-width: 620px; line-height: 1.5">Every agent comes ready to work. You choose what they do, and how much they do on their own.</p>
+  </div>
+
+  <ol style="list-style: none; margin: 56px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 16px">
+    <li style="background: #111; border-radius: 28px; padding: clamp(24px, 3vw, 32px); display: flex; flex-direction: column; gap: 22px">
+      <div><span style="display: inline-flex; width: 32px; height: 32px; border-radius: 50%; background: #07E994; color: #000; align-items: center; justify-content: center; font-weight: 800">1</span><h3 style="margin: 14px 0 0; font-size: 24px; line-height: 1.15; letter-spacing: -0.02em">Each agent comes with skills for their role.</h3></div>
+      <div style="background: #0B2A1E; border: 1.5px solid #07E994; border-radius: 20px; padding: 20px">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px"><span style="font-size: 13px; font-weight: 700; color: #07E994">IN YOUR TEAM</span><span style="font-size: 13px; font-weight: 700; color: #07E994; background: #0F4A33; border-radius: 999px; padding: 4px 12px">Active</span></div>
+        <div style="margin-top: 16px; display: flex; align-items: center; gap: 14px"><img src="/_blob/1aaad46e611a56eeb69da69886106c22" alt="" style="width: 60px; height: 60px; border-radius: 14px"><div><div style="font-size: 24px; font-weight: 800">Callum</div><div style="font-size: 15px; color: #A3A3A3">Dispatch specialist</div></div></div>
+        <p style="margin: 14px 0 0; font-size: 15px; line-height: 1.5; color: #CFCFCF">Keeps your bookings and operations running smoothly.</p>
+        <div style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 6px; font-size: 13px"><span style="border: 1px solid #2E5C48; border-radius: 999px; padding: 5px 10px">Late bookings</span><span style="border: 1px solid #2E5C48; border-radius: 999px; padding: 5px 10px">Unconfirmed jobs</span><span style="border: 1px solid #2E5C48; border-radius: 999px; padding: 5px 10px">Airport cover</span><span style="border: 1px solid #2E5C48; border-radius: 999px; padding: 5px 10px">+3 more</span></div>
+      </div>
+    </li>
+    <li style="background: #111; border-radius: 28px; padding: clamp(24px, 3vw, 32px); display: flex; flex-direction: column; gap: 22px">
+      <div><span style="display: inline-flex; width: 32px; height: 32px; border-radius: 50%; background: #07E994; color: #000; align-items: center; justify-content: center; font-weight: 800">2</span><h3 style="margin: 14px 0 0; font-size: 24px; line-height: 1.15; letter-spacing: -0.02em">Switch on the skills you want. Edit them, or build your own.</h3></div>
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <div style="display: flex; justify-content: space-between; font-size: 14px; color: #A3A3A3; padding: 0 4px"><span style="color: #fff; font-weight: 700">Callum’s skills</span><span>{{skillCount}}</span></div>
+        <sc-for list="{{skills}}" as="k" hint-placeholder-count="4">
+          <div style="background: {{k.bg}}; border: 1.5px solid {{k.border}}; border-radius: 16px; padding: 14px 16px; display: flex; align-items: center; gap: 12px; transition: background .3s, border-color .3s">
+            <div style="flex: 1; min-width: 0"><div style="font-size: 15px; font-weight: 700">{{k.name}}</div><div style="font-size: 13px; color: #A3A3A3; margin-top: 2px">{{k.desc}}</div></div>
+            <span style="font-size: 13px; font-weight: 700; color: {{k.labelColor}}">{{k.label}}</span>
+            <button role="switch" aria-checked="{{k.checked}}" aria-label="{{k.switchLabel}}" onClick="{{k.toggle}}" style="flex: 0 0 auto; width: 52px; height: 30px; border-radius: 999px; border: 0; cursor: pointer; padding: 3px; background: {{k.track}}; display: flex; justify-content: {{k.side}}"><span style="width: 24px; height: 24px; border-radius: 50%; background: #fff"></span></button>
+          </div>
+        </sc-for>
+        <p style="margin: 6px 4px 0; font-size: 14px; color: #A3A3A3">Switch it on once. It runs every time.</p>
+      </div>
+    </li>
+    <li style="background: #07E994; color: #000; border-radius: 28px; padding: clamp(24px, 3vw, 32px); display: flex; flex-direction: column; gap: 22px">
+      <div><span style="display: inline-flex; width: 32px; height: 32px; border-radius: 50%; background: #000; color: #07E994; align-items: center; justify-content: center; font-weight: 800">3</span><h3 style="margin: 14px 0 0; font-size: 24px; line-height: 1.15; letter-spacing: -0.02em">Choose how much they do on their own.</h3></div>
+      <div>
+        <div role="radiogroup" aria-label="How much should the agent do on its own?" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px">
+          <sc-for list="{{levels}}" as="l" hint-placeholder-count="4">
+            <button role="radio" aria-checked="{{l.active}}" onClick="{{l.pick}}" style="font: inherit; font-size: 15px; font-weight: 700; min-height: 48px; border-radius: 12px; border: 2px solid #000; cursor: pointer; background: {{l.bg}}; color: {{l.fg}}">{{l.label}}</button>
+          </sc-for>
+        </div>
+        <p aria-live="polite" style="margin: 16px 0 0; font-size: 16px; line-height: 1.45; font-weight: 600; min-height: 70px">{{levelText}}</p>
+      </div>
+    </li>
+  </ol>
+
+  <div style="margin-top: 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 16px">
+    <div style="background: #111; border-radius: 22px; padding: 20px 24px; display: flex; align-items: center; gap: 16px">
+      <span aria-hidden="true" style="flex: 0 0 44px; height: 44px; border-radius: 12px; background: #0B2A1E; display: inline-flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#07E994" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"></path><path d="M9 12l2 2 4-4"></path></svg></span>
+      <div><div style="font-size: 17px; font-weight: 800">Your team, your permissions.</div><div style="margin-top: 2px; font-size: 15px; line-height: 1.45; color: #BDBDBD">Decide who on your team can ask agents to do what.</div></div>
+    </div>
+    <div style="border: 1px dashed #3A3A3A; border-radius: 22px; padding: 20px 24px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap">
+      <span style="font-size: 13px; font-weight: 800; color: #000; background: #FFB547; border-radius: 999px; padding: 5px 12px">Coming soon</span>
+      <div><div style="font-size: 17px; font-weight: 800">Skills shared by other fleets.</div><div style="margin-top: 2px; font-size: 15px; line-height: 1.45; color: #BDBDBD">Use what the best fleets have built.</div></div>
+    </div>
+  </div>
+
+  <h3 style="margin: clamp(64px, 7vw, 96px) 0 0; text-align: center; font-size: clamp(28px, 2.8vw, 40px); letter-spacing: -0.03em; font-weight: 800">And talk to them any time.</h3>
+
+  <div style="margin-top: 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 16px">
+    <!-- Ask Miles -->
+    <div style="background: #111; border-radius: 28px; padding: clamp(24px, 3vw, 36px); display: flex; flex-direction: column">
+      <h3 style="margin: 0; font-size: 26px; letter-spacing: -0.025em">Skip the clicks. Just ask.</h3>
+      <div style="margin-top: 24px; display: flex; justify-content: flex-end"><span style="background: #262626; padding: 10px 14px; border-radius: 14px 14px 4px 14px; font-size: 15px">{{ask.q}}</span></div>
+      <div aria-live="polite" style="margin-top: 12px; background: #1A1A1A; border-radius: 14px; padding: 16px; font-size: 15px; line-height: 1.5; min-height: 156px">
+        <div style="font-weight: 700; font-size: 13px; color: #07E994; margin-bottom: 6px">{{ask.who}}</div>
+        {{ask.a}}
+        <div style="margin-top: 10px; display: flex; flex-direction: column; gap: 6px">
+          <sc-for list="{{ask.rows}}" as="r" hint-placeholder-count="3">
+            <div style="display: flex; justify-content: space-between; gap: 10px; background: #262626; border-radius: 8px; padding: 8px 10px; font-size: 13px"><span>{{r.l}}</span><span style="color: {{r.c}}; font-weight: 700">{{r.r}}</span></div>
+          </sc-for>
+        </div>
+      </div>
+      <div style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px">
+        <sc-for list="{{prompts}}" as="p" hint-placeholder-count="3">
+          <button onClick="{{p.pick}}" aria-pressed="{{p.active}}" style="font: inherit; font-size: 14px; font-weight: 600; min-height: 44px; padding: 10px 14px; border-radius: 999px; cursor: pointer; border: 1px solid {{p.border}}; background: {{p.bg}}; color: {{p.fg}}">{{p.label}}</button>
+        </sc-for>
+      </div>
+    </div>
+    <!-- Voice -->
+    <div style="background: #111; border-radius: 28px; padding: clamp(24px, 3vw, 36px); display: flex; flex-direction: column">
+      <h3 style="margin: 0; font-size: 26px; letter-spacing: -0.025em">Every call answered. In and out.</h3>
+      <div style="margin-top: 24px; display: flex; gap: 6px" role="tablist" aria-label="Call steps">
+        <sc-for list="{{steps}}" as="s" hint-placeholder-count="4">
+          <button role="tab" aria-selected="{{s.active}}" onClick="{{s.pick}}" style="flex: 1; font: inherit; font-size: 13px; font-weight: 700; min-height: 44px; border-radius: 12px; cursor: pointer; border: 1px solid {{s.border}}; background: {{s.bg}}; color: {{s.fg}}">{{s.label}}</button>
+        </sc-for>
+      </div>
+      <div style="margin-top: 12px; background: #1A1A1A; border-radius: 16px; padding: 18px; flex: 1; min-height: 156px">
+        <div aria-hidden="true" style="display: flex; align-items: center; gap: 4px; height: 36px">
+          <span class="w" style="width: 4px; height: 30px; background: #07E994; border-radius: 2px"></span><span class="w" style="width: 4px; height: 30px; background: #07E994; border-radius: 2px; animation-delay: .2s"></span><span class="w" style="width: 4px; height: 30px; background: #07E994; border-radius: 2px; animation-delay: .4s"></span><span class="w" style="width: 4px; height: 30px; background: #07E994; border-radius: 2px; animation-delay: .6s"></span><span class="w" style="width: 4px; height: 30px; background: #07E994; border-radius: 2px; animation-delay: .8s"></span><span class="w" style="width: 4px; height: 30px; background: #07E994; border-radius: 2px; animation-delay: .3s"></span>
+          <span style="margin-left: 10px; font-size: 13px; color: #A3A3A3">{{step.meta}}</span>
+        </div>
+        <p aria-live="polite" style="margin: 12px 0 0; font-size: 17px; line-height: 1.5"><strong style="color: {{step.whoColor}}">{{step.who}}</strong> {{step.line}}</p>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ============ PACE ============ -->
+<section style="margin-top: clamp(120px, 14vw, 200px); background: #04130D; position: relative; overflow: hidden">
+  <div aria-hidden="true" style="position: absolute; left: 50%; top: -360px; width: 1200px; height: 700px; margin-left: -600px; border-radius: 50%; background: radial-gradient(closest-side, rgba(7,233,148,0.20), rgba(7,233,148,0)); pointer-events: none"></div>
+  <div style="position: relative; max-width: 1240px; margin: 0 auto; padding: clamp(96px, 11vw, 160px) clamp(20px, 4vw, 40px) clamp(96px, 11vw, 160px)">
+  <h2 style="margin: 0; text-align: center; font-size: clamp(44px, 6.4vw, 96px); line-height: 0.95; font-weight: 800; letter-spacing: -0.045em">Building at a pace this<br>industry has never seen.</h2>
+  <p style="margin: 22px auto 0; text-align: center; font-size: clamp(18px, 1.6vw, 21px); color: #A3A3A3; max-width: 560px; line-height: 1.5">Others talk about the next generation. We're shipping it.</p>
+  <div style="margin-top: 56px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 16px">
+    <div style="background: #0A2219; border-radius: 28px; padding: clamp(24px, 3vw, 36px)"><div style="font-size: clamp(56px, 6vw, 88px); line-height: 1; font-weight: 800; letter-spacing: -0.05em; color: #07E994">Every week</div><p style="margin: 12px 0 0; font-size: 17px; line-height: 1.5; color: #CFCFCF">a new release. No waiting years for the things you need.</p></div>
+    <div style="background: #0A2219; border-radius: 28px; padding: clamp(24px, 3vw, 36px)"><div style="font-size: clamp(56px, 6vw, 88px); line-height: 1; font-weight: 800; letter-spacing: -0.05em; color: #07E994">25× faster</div><p style="margin: 12px 0 0; font-size: 17px; line-height: 1.5; color: #CFCFCF">at shipping new capability than a year ago.</p></div>
+    <div style="background: #0A2219; border-radius: 28px; padding: clamp(24px, 3vw, 36px)"><h3 style="margin: 0; font-size: 26px; letter-spacing: -0.025em">Shaped by fleets like yours.</h3><p style="margin: 10px 0 0; font-size: 17px; line-height: 1.5; color: #CFCFCF">We build with our customers, so what lands makes a real difference on shift.</p></div>
+    <div style="background: #0A2219; border-radius: 28px; padding: clamp(24px, 3vw, 36px)"><h3 style="margin: 0; font-size: 26px; letter-spacing: -0.025em">And things you hadn't thought of yet.</h3><p style="margin: 10px 0 0; font-size: 17px; line-height: 1.5; color: #CFCFCF">Like Miles: an AI team running parts of your operation, today.</p></div>
+  </div>
+  </div>
+</section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":6950}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { sk: { late: true, unconf: true, airport: false, rain: false }, n: 0, playing: true, q: 0, l: 2, v: 0, on: { Callum: true, Ruby: true, Priya: true, Kofi: false, Hamish: false, Penny: true } }; }
+  componentDidMount() {
+    const reduce = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) { this.setState({ playing: false }); }
+    this.timer = setInterval(() => { if (this.state.playing) this.setState({ n: (this.state.n + 1) % 6 }); }, 4800);
+  }
+  componentWillUnmount() { clearInterval(this.timer); }
+  renderVals() {
+    const G = '#07E994', A = '#FFB547';
+    const IMG = { Callum: '/_blob/1aaad46e611a56eeb69da69886106c22', Ruby: '/_blob/7e0ab59ee00659703fd36a8f2811bc13', Priya: '/_blob/80193b8b148fc090e4d51ea108ecc18d', Kofi: '/_blob/e715d9fb43e51bd89e639d7890663797', Hamish: '/_blob/7ae937b653482add7c4d60f83575745d', Penny: '/_blob/fb97a59edd6779f55890a59b2011f828', Miles: '/_blob/a5fe410cdee33565d6d9c6754f1c6776' };
+    const N = [
+      { time: '19:00', via: 'via WhatsApp', short: 'Airport runs', weather: 'Clear · busy evening', agent: 'Callum', role: 'Dispatch specialist', spot: '4 of tomorrow’s 05:00 airport runs have no driver.', did: 'Offered them to 6 drivers who like early starts.', result: 'All covered by 19:20.', s: { rain: 0, extra: 0, queue: 0, flight: 0, calls: 0, dawn: 0 } },
+      { time: '21:40', via: 'by SMS', short: 'Rain coming', weather: 'Rain from 22:15', agent: 'Callum', role: 'Dispatch specialist', spot: 'Rain due at 22:15. Wet Fridays used to cost you 1 in 8 bookings.', did: 'Messaged 9 off-shift drivers nearby.', result: '6 drivers logging on before the first drops.', s: { rain: 0.5, extra: 1, queue: 0, flight: 0, calls: 0, dawn: 0 } },
+      { time: '22:30', via: 'in Cordic', short: 'Queue building', weather: 'Heavy rain', agent: 'Callum', role: 'Dispatch specialist', spot: 'Jobs stacking up in East Finchley. Pickups heading past 15 minutes.', did: 'Moved 5 jobs to closer drivers and sent 2 more into the area.', result: 'Pickups back under 8 minutes.', s: { rain: 1, extra: 1, queue: 1, flight: 0, calls: 0, dawn: 0 } },
+      { time: '23:20', via: 'in Cordic + SMS', short: 'Flight delayed', weather: 'Rain easing', agent: 'Priya', role: 'Passenger care specialist', spot: 'BA2491 is landing 50 minutes late. 3 of your pickups are on it.', did: 'Moved all 3 pickups and texted each passenger their new time.', result: 'No wasted trips. No angry calls.', s: { rain: 0.4, extra: 1, queue: 0, flight: 1, calls: 0, dawn: 0 } },
+      { time: '01:05', via: 'by voice', short: 'Phones go mad', weather: 'Dry · bars closing', agent: 'Priya', role: 'Passenger care specialist', spot: '22 calls in 10 minutes. 9 callers waiting.', did: 'Answered 14 by voice and took 11 bookings. Passed 3 to your team.', result: 'Nobody rang off to book a ride-hail app.', s: { rain: 0, extra: 1, queue: 0, flight: 0, calls: 1, dawn: 0 } },
+      { time: '07:30', via: 'by email', short: 'Morning summary', weather: 'Sunrise', agent: 'Miles', role: 'Team lead', spot: 'The night’s done. You’re just waking up.', did: 'Pulled together jobs, cover, complaints and what needs you.', result: 'A wet Friday, fully covered. Two decisions waiting on your phone.', s: { rain: 0, extra: 0, queue: 0, flight: 0, calls: 0, dawn: 1 } }
+    ];
+    const n = this.state.n, c = N[n], s = c.s;
+    const day = s.dawn === 1;
+    const scene = {
+      rain: String(s.rain), extra: String(s.extra), queue: String(s.queue), calls: String(s.calls), dawn: String(s.dawn), night: day ? '0' : '1',
+      road: day ? '#FFFFFF' : '#1C2530', label2: day ? '#5A6B63' : '#4E5D6C',
+      airportFill: s.flight ? A : (day ? '#D9E3DE' : '#26313C'),
+      clock: day ? '#000' : '#fff', clockSub: day ? '#3D3D3D' : '#A3A3A3',
+      label: 'Map of a fleet’s area at ' + c.time + '. ' + c.weather + '.'
+    };
+    const moments = N.map((x, i) => ({ time: x.time, short: x.short, active: i === n ? 'true' : 'false', bar: i < n ? '#3A3A3A' : (i === n ? G : '#222'), fg: i === n ? G : '#fff', pick: () => this.setState({ n: i, playing: false }) }));
+    const cur = { ...c, img: IMG[c.agent] };
+
+    const AG = [
+      { name: 'Callum', role: 'Dispatch specialist', job: 'Keeps tonight’s work and tomorrow’s early runs covered.' },
+      { name: 'Ruby', role: 'Booking specialist', job: 'Answers the phone and turns emails and lists into bookings.' },
+      { name: 'Priya', role: 'Passenger care specialist', job: 'Warns passengers about delays and closes complaints.' },
+      { name: 'Kofi', role: 'Driver management specialist', job: 'Chases shift cover and flags expiring documents.' },
+      { name: 'Hamish', role: 'Office admin specialist', job: 'Takes accounts, invoices and reports off your desk.' },
+      { name: 'Penny', role: 'Owner’s PA', job: 'Sends your morning summary and only what needs you.' }
+    ];
+    const on = this.state.on;
+    const agents = AG.map((a) => ({ ...a, img: IMG[a.name], checked: on[a.name] ? 'true' : 'false', switchLabel: 'Switch ' + a.name + ' on or off', track: on[a.name] ? G : '#3A3A3A', side: on[a.name] ? 'flex-end' : 'flex-start', dim: on[a.name] ? '1' : '0.45', border: on[a.name] ? '#1F5C44' : '#1F1F1F', toggle: () => this.setState({ on: { ...on, [a.name]: !on[a.name] } }) }));
+
+    const Q = [
+      { label: '@Callum, what’s running late?', who: 'Callum · Dispatch specialist', q: '@Callum tell me what bookings are running late', a: '3 are late, all around Finchley. I’ve texted each passenger an update.', rows: [{ l: '21:52 · High Rd, N2', r: '9 min', c: A }, { l: '21:55 · East End Rd', r: '6 min', c: A }, { l: '21:58 · Church Ln', r: '4 min', c: A }] },
+      { label: 'Cover tomorrow’s airport runs', who: 'Miles', q: 'Cover tomorrow’s airport runs', a: '4 of 11 had no driver. I’ve offered them to drivers who like early starts.', rows: [{ l: '05:00 · Heathrow T5', r: 'Covered', c: G }, { l: '05:30 · Stansted', r: 'Covered', c: G }, { l: '06:15 · Gatwick N', r: 'Offered', c: A }] },
+      { label: 'Book Mrs Patel every Tuesday', who: 'Miles', q: 'Book Mrs Patel every Tuesday at 9, for three weeks', a: 'Done. Home to Barnet Hospital, same driver where possible.', rows: [{ l: 'Tue 5 Jan · 09:00', r: 'Booked', c: G }, { l: 'Tue 12 Jan · 09:00', r: 'Booked', c: G }, { l: 'Tue 19 Jan · 09:00', r: 'Booked', c: G }] }
+    ];
+    const prompts = Q.map((x, i) => { const sel = this.state.q === i; return { label: x.label, active: sel ? 'true' : 'false', bg: sel ? G : 'transparent', fg: sel ? '#000' : '#fff', border: sel ? G : '#3A3A3A', pick: () => this.setState({ q: i }) }; });
+
+    const L = [
+      { label: 'Tell me', t: 'Callum spots a late booking and tells you. You decide what to do.' },
+      { label: 'Suggest', t: 'Callum tells you, and suggests the fix.' },
+      { label: 'Ask me first', t: 'Callum lines up the fix and acts when you say yes.' },
+      { label: 'Just do it', t: 'Callum sorts it himself, and logs everything he did.' }
+    ];
+    const levels = L.map((x, i) => { const sel = this.state.l === i; return { label: x.label, active: sel ? 'true' : 'false', bg: sel ? '#000' : 'transparent', fg: sel ? '#fff' : '#000', pick: () => this.setState({ l: i }) }; });
+
+    const S = [
+      { label: 'Answer', meta: 'Inbound · 01:06 · Priya', who: 'Priya:', whoColor: G, line: 'Hi, you’re through to Your Fleet. Where are you heading tonight?' },
+      { label: 'Understand', meta: 'Caller · 01:06', who: 'Caller:', whoColor: '#fff', line: 'The Spires to King’s Cross, about half eleven, two of us.' },
+      { label: 'Book', meta: 'Booking made · 41s', who: 'Priya:', whoColor: G, line: 'Booked for 23:30 from The Spires. That’s £24. I’ll text you when your driver’s close.' },
+      { label: 'Call back', meta: 'Outbound · 23:22 · Priya', who: 'Priya:', whoColor: G, line: 'Your driver is running 5 minutes late. Ali will be with you at 23:35.' }
+    ];
+    const steps = S.map((x, i) => { const sel = this.state.v === i; return { label: x.label, active: sel ? 'true' : 'false', bg: sel ? G : 'transparent', fg: sel ? '#000' : '#fff', border: sel ? G : '#3A3A3A', pick: () => this.setState({ v: i }) }; });
+
+    const SK = [
+      { id: 'late', name: 'Late Booking Monitor', desc: 'Spots bookings at risk of running late.' },
+      { id: 'unconf', name: 'Unconfirmed Booking Check', desc: 'Flags tomorrow’s jobs still to confirm.' },
+      { id: 'airport', name: 'Airport Run Cover', desc: 'Finds drivers for early airport runs.' },
+      { id: 'rain', name: 'Rain Cover Call-out', desc: 'Gets off-shift drivers out when rain’s due.' }
+    ];
+    const sk = this.state.sk;
+    const skills = SK.map((k) => ({ ...k, checked: sk[k.id] ? 'true' : 'false', switchLabel: 'Switch ' + k.name + ' on or off', track: sk[k.id] ? G : '#3A3A3A', side: sk[k.id] ? 'flex-end' : 'flex-start', bg: sk[k.id] ? '#0B2A1E' : '#1A1A1A', border: sk[k.id] ? '#07E994' : '#262626', label: sk[k.id] ? 'On' : 'Off', labelColor: sk[k.id] ? G : '#8F8F8F', toggle: () => this.setState({ sk: { ...sk, [k.id]: !sk[k.id] } }) }));
+    const nOn = SK.filter((k) => sk[k.id]).length;
+    const skillCount = nOn + ' on · ' + (6 - nOn) + ' off';
+    return {
+      skills, skillCount,
+      scene, cur, moments, playing: this.state.playing, paused: !this.state.playing,
+      playLabel: this.state.playing ? 'Pause the night shift' : 'Play the night shift',
+      togglePlay: () => this.setState({ playing: !this.state.playing }),
+      agents, prompts, ask: Q[this.state.q], levels, levelText: L[this.state.l].t, steps, step: S[this.state.v]
+    };
+  }
+}
+</script>
+</body>
+</html>

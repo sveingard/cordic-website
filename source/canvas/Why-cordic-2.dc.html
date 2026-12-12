@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Why Cordic, part 2</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0;background:#000}
+a{color:inherit}a:hover{color:#07E994}
+html{scroll-behavior:smooth}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #07E994;outline-offset:3px}
+.pop{animation:pop 8s infinite}@keyframes pop{0%,5%{opacity:0;transform:translateY(16px) scale(.98)}12%,88%{opacity:1;transform:none}95%,100%{opacity:0}}
+.chips{scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+@media (prefers-reduced-motion: reduce){.pop{animation:none}html{scroll-behavior:auto}}
+</style>
+</helmet>
+<div style="background: #000; color: #fff; font-family: 'Plus Jakarta Sans', sans-serif; min-width: 320px; overflow-x: clip">
+<!-- ============ STICKY CHIP BAR: sticks to the top of the window on the live site ============ -->
+<nav aria-label="Reasons to choose Cordic" style="position: sticky; top: 0; z-index: 30; background: rgba(0,0,0,0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-top: 1px solid #1F1F1F; border-bottom: 1px solid #1F1F1F">
+  <div style="max-width: 1240px; margin: 0 auto; padding: 12px clamp(20px, 4vw, 40px); display: flex; align-items: center; gap: 16px">
+    <div class="chips" style="flex: 1 1 auto; min-width: 0; display: flex; gap: 8px; overflow-x: auto; white-space: nowrap">
+      <sc-for list="{{chips}}" as="c" hint-placeholder-count="8">
+        <a href="{{c.href}}" aria-current="{{c.cur}}" style="flex: none; display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid {{c.border}}; background: {{c.bg}}; color: {{c.fg}}; text-decoration: none; font-size: 14px; font-weight: 700"><span style="color: {{c.numFg}}; font-weight: 800">{{c.num}}</span>{{c.label}}</a>
+      </sc-for>
+    </div>
+    <a href="Why-cordic-3.dc.html" style="flex: none; background: #07E994; color: #000; text-decoration: none; font-weight: 800; font-size: 14px; height: 40px; display: inline-flex; align-items: center; padding: 0 18px; border-radius: 999px">Book a demo</a>
+  </div>
+</nav>
+<div style="background: #fff; color: #000">
+<section id="drivers" aria-labelledby="drivers-h" style="scroll-margin-top: 72px; max-width: 1240px; margin: 0 auto; padding: clamp(104px, 11vw, 160px) clamp(20px, 4vw, 40px) 0">
+  <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 15px; font-weight: 800"><span style="background: #000; color: #07E994; border-radius: 999px; padding: 6px 12px">04</span><span style="color: #006B45">Fleet Grow Pro · Self-allocation</span></div>
+  <h2 id="drivers-h" style="margin: 20px 0 0; font-size: clamp(48px, 7vw, 104px); line-height: 0.95; font-weight: 800; letter-spacing: -0.045em; max-width: 1100px">More drivers. More jobs covered.</h2>
+  <p style="margin: 22px 0 0; font-size: clamp(18px, 1.6vw, 21px); line-height: 1.5; color: #4A4A4A; max-width: 680px">Driver supply stops holding you back. Build a brand drivers know, sign them up from their phone, and let them claim tomorrow’s work before the shift starts.</p>
+  <p style="margin: 28px 0 0; display: inline-flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; background: #F3F5F4; border-radius: 18px; padding: 14px 20px; font-size: 17px; line-height: 1.4; max-width: 100%; box-sizing: border-box"><strong style="color: #006B45">10pm:</strong><span>tomorrow’s airport runs are still unallocated.</span></p>
+  <div style="margin-top: 56px; display: flex; flex-direction: column; gap: 16px">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 16px"><div style="background: #F3F5F4; color: #000; border: 1px solid #F3F5F4; border-radius: 24px; padding: clamp(22px, 2.6vw, 32px); display: flex; flex-direction: column; box-sizing: border-box">
+      <div style="display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #6B6B6B"><span aria-hidden="true" style="width: 26px; height: 26px; border-radius: 50%; border: 1px solid #6B6B6B; color: #6B6B6B; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800">✕</span>Other systems</div>
+      <h3 style="margin: 16px 0 0; font-size: clamp(22px, 2vw, 26px); line-height: 1.15; letter-spacing: -0.025em; font-weight: 800">Signing up a driver takes a day out of the office.</h3><div style="margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px"><span style="background: #fff; color: #3D3D3D; border: 1px solid #DCE3DF; border-radius: 999px; padding: 7px 14px; font-size: 14px; font-weight: 700; white-space: nowrap">Phone call</span><span aria-hidden="true" style="color: #6B6B6B; font-weight: 700">→</span><span style="background: #fff; color: #3D3D3D; border: 1px solid #DCE3DF; border-radius: 999px; padding: 7px 14px; font-size: 14px; font-weight: 700; white-space: nowrap">Office visit</span><span aria-hidden="true" style="color: #6B6B6B; font-weight: 700">→</span><span style="background: #fff; color: #3D3D3D; border: 1px solid #DCE3DF; border-radius: 999px; padding: 7px 14px; font-size: 14px; font-weight: 700; white-space: nowrap">Paperwork</span><span aria-hidden="true" style="color: #6B6B6B; font-weight: 700">→</span><span style="background: #fff; color: #3D3D3D; border: 1px solid #DCE3DF; border-radius: 999px; padding: 7px 14px; font-size: 14px; font-weight: 700; white-space: nowrap">Chase up</span><span aria-hidden="true" style="color: #6B6B6B; font-weight: 700">→</span><span style="background: #fff; color: #3D3D3D; border: 1px solid #DCE3DF; border-radius: 999px; padding: 7px 14px; font-size: 14px; font-weight: 700; white-space: nowrap">Visit again</span></div><p style="margin: auto 0 0; padding-top: 20px; font-size: 17px; line-height: 1.35; font-weight: 800; color: #9A5B00">Hours of staff time per driver.</p>
+    </div>
+    <div style="background: #000; color: #fff; border: 1px solid #000; border-radius: 24px; padding: clamp(22px, 2.6vw, 32px); display: flex; flex-direction: column; box-sizing: border-box">
+      <div style="display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #07E994"><span aria-hidden="true" style="width: 26px; height: 26px; border-radius: 50%; background: #07E994; color: #000; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 800">✓</span>Cordic</div>
+      <h3 style="margin: 16px 0 0; font-size: clamp(22px, 2vw, 26px); line-height: 1.15; letter-spacing: -0.025em; font-weight: 800">Drivers find you, and sign up from their phone.</h3><div style="margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px"><span style="background: #07E994; color: #000; border: 1px solid #07E994; border-radius: 999px; padding: 7px 14px; font-size: 14px; font-weight: 700; white-space: nowrap">Find your app</span><span aria-hidden="true" style="color: #07E994; font-weight: 700">→</span><span style="background: #07E994; color: #000; border: 1px solid #07E994; border-radius: 999px; padding: 7px 14px; font-size: 14px; font-weight: 700; white-space: nowrap">Upload docs</span><span aria-hidden="true" style="color: #07E994; font-weight: 700">→</span><span style="background: #07E994; color: #000; border: 1px solid #07E994; border-radius: 999px; padding: 7px 14px; font-size: 14px; font-weight: 700; white-space: nowrap">Approved</span></div><p style="margin: auto 0 0; padding-top: 20px; font-size: 17px; line-height: 1.35; font-weight: 800; color: #07E994">Done remotely. Tracked in one portal.</p>
+    </div></div>
+  </div>
+  <div style="margin-top: 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr)); gap: 16px">
+    <div style="background: #F3F5F4; border-radius: 28px; padding: clamp(24px, 3vw, 40px); display: flex; flex-direction: column; justify-content: center; overflow: hidden; position: relative">
+      <div style="width: 100%; display: flex; flex-direction: column; gap: 16px">
+        <div style="background: #fff; border-radius: 20px; padding: 18px; box-shadow: 0 1px 2px rgba(0,0,0,0.06)">
+          <div style="display: flex; align-items: center; gap: 12px; font-size: 14px">
+            <div style="width: 48px; height: 48px; border-radius: 12px; background: #000; color: #07E994; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px">YF</div>
+            <div style="flex: 1; min-width: 0"><div style="font-weight: 800">Your Fleet Driver</div><div style="font-size: 12px; color: #6B6B6B">In the app store, under your name</div></div>
+            <span style="background: #07E994; border-radius: 999px; padding: 6px 14px; font-size: 12px; font-weight: 800">Get</span>
+          </div>
+          <div style="margin-top: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px; font-weight: 700">
+            <span style="background: #F3F5F4; border-radius: 999px; padding: 7px 12px">Find your app</span><span aria-hidden="true" style="color: #006B45">→</span>
+            <span style="background: #F3F5F4; border-radius: 999px; padding: 7px 12px">Upload docs</span><span aria-hidden="true" style="color: #006B45">→</span>
+            <span style="background: #000; color: #07E994; border-radius: 999px; padding: 7px 12px">Approved</span>
+          </div>
+        </div>
+        <div style="background: #fff; border-radius: 20px; padding: 18px; box-shadow: 0 1px 2px rgba(0,0,0,0.06)">
+          <p style="margin: 0 0 14px; font-size: 14px; font-weight: 800">Tomorrow's pre-books, claimed by drivers</p>
+          <div style="display: flex; flex-direction: column; gap: 12px"><div style="display: grid; grid-template-columns: 76px 1fr 64px; gap: 12px; align-items: center; font-size: 14px"><strong>6pm</strong><div style="height: 14px; border-radius: 999px; background: #E4EAE7; overflow: hidden"><div style="width: 19%; height: 100%; background: #000; border-radius: 999px"></div></div><span style="font-weight: 800; text-align: right">3 of 16</span></div><div style="display: grid; grid-template-columns: 76px 1fr 64px; gap: 12px; align-items: center; font-size: 14px"><strong>9pm</strong><div style="height: 14px; border-radius: 999px; background: #E4EAE7; overflow: hidden"><div style="width: 56%; height: 100%; background: #000; border-radius: 999px"></div></div><span style="font-weight: 800; text-align: right">9 of 16</span></div><div style="display: grid; grid-template-columns: 76px 1fr 64px; gap: 12px; align-items: center; font-size: 14px"><strong>Midnight</strong><div style="height: 14px; border-radius: 999px; background: #E4EAE7; overflow: hidden"><div style="width: 100%; height: 100%; background: #07E994; border-radius: 999px"></div></div><span style="font-weight: 800; text-align: right">16 of 16</span></div></div>
+          <p style="margin: 14px 0 0; font-size: 13px; color: #4A4A4A">Put them out at teatime. Drivers claim them through the evening.</p>
+        </div>
+      </div></div>
+    <div style="display: flex; flex-direction: column; gap: 16px"><div style="background: #F3F5F4; border-radius: 24px; padding: clamp(22px, 2.6vw, 30px); flex: 1">
+        <h3 style="margin: 0; font-size: 22px; line-height: 1.2; letter-spacing: -0.02em; font-weight: 800">Your app, your brand.</h3>
+        <p style="margin: 8px 0 0; font-size: 16px; line-height: 1.5; color: #4A4A4A">Drivers find you in the app store under your name, so what you spend attracting drivers builds your brand, not your supplier’s.</p>
+      </div><div style="background: #F3F5F4; border-radius: 24px; padding: clamp(22px, 2.6vw, 30px); flex: 1">
+        <h3 style="margin: 0; font-size: 22px; line-height: 1.2; letter-spacing: -0.02em; font-weight: 800">A flexible bench.</h3>
+        <p style="margin: 8px 0 0; font-size: 16px; line-height: 1.5; color: #4A4A4A">Flexible pricing makes occasional drivers worth taking on. Cover the peaks, and let the best step up to regular work.</p>
+      </div><div style="background: #F3F5F4; border-radius: 24px; padding: clamp(22px, 2.6vw, 30px); flex: 1">
+        <h3 style="margin: 0; font-size: 22px; line-height: 1.2; letter-spacing: -0.02em; font-weight: 800">Drivers claim the pre-books.</h3>
+        <p style="margin: 8px 0 0; font-size: 16px; line-height: 1.5; color: #4A4A4A">Put tomorrow’s work out to your drivers. They pick the jobs they want and they’re committed before the shift starts.</p>
+      </div></div>
+  </div>
+  <div style="margin-top: 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 16px">
+    <div style="background: #000; color: #fff; border-radius: 28px; padding: clamp(24px, 3vw, 36px); display: flex; flex-direction: column; justify-content: flex-end; min-height: 220px; box-sizing: border-box">
+      <div style="font-size: clamp(56px, 6vw, 88px); line-height: 0.9; font-weight: 800; letter-spacing: -0.05em; color: #07E994">70</div>
+      <p style="margin: 12px 0 0; font-size: 16px; line-height: 1.45; color: #CFCFCF">drivers signed up in six weeks at Falcon Taxis, Aylesbury.</p>
+    </div>
+    <figure style="margin: 0; background: #F3F5F4; border-radius: 28px; padding: clamp(24px, 3vw, 36px); display: flex; flex-direction: column; justify-content: space-between; gap: 20px">
+      <blockquote style="margin: 0; font-size: clamp(20px, 1.8vw, 24px); line-height: 1.3; font-weight: 800; letter-spacing: -0.02em">“Since the introduction of self-allocation, night-time work has tripled.”</blockquote>
+      <figcaption style="font-size: 14px; color: #4A4A4A">Esti Grosskopf, Emess Cars, London</figcaption>
+    </figure>
+    <div style="background: #07E994; color: #000; border-radius: 28px; padding: clamp(24px, 3vw, 36px); display: flex; flex-direction: column; justify-content: center; gap: 22px"><div><strong style="display: block; font-size: 22px; letter-spacing: -0.02em">Room to grow.</strong><p style="margin: 6px 0 0; font-size: 16px; line-height: 1.45; color: #1A1A1A">Take on more work, win contracts, expand.</p></div><div><strong style="display: block; font-size: 22px; letter-spacing: -0.02em">A ton less effort.</strong><p style="margin: 6px 0 0; font-size: 16px; line-height: 1.45; color: #1A1A1A">No ringing round or twisting arms. Controllers focus on the ASAP work.</p></div></div>
+  </div>
+</section>
+</div>
+<div style="background: #fff; color: #000">
+<section id="pricing" aria-labelledby="pricing-h" style="scroll-margin-top: 72px; max-width: 1240px; margin: 0 auto; padding: clamp(104px, 11vw, 160px) clamp(20px, 4vw, 40px) 0">
+  <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 15px; font-weight: 800"><span style="background: #000; color: #07E994; border-radius: 999px; padding: 6px 12px">05</span><span style="color: #006B45">Route-based pricing</span></div>
+  <h2 id="pricing-h" style="margin: 20px 0 0; font-size: clamp(48px, 7vw, 104px); line-height: 0.95; font-weight: 800; letter-spacing: -0.045em; max-width: 1100px">Every route priced right.</h2>
+  <p style="margin: 22px 0 0; font-size: clamp(18px, 1.6vw, 21px); line-height: 1.5; color: #4A4A4A; max-width: 680px">We price the whole route: where the job starts and where it ends. The right fare for the destination, set before the job is dispatched. Every time.</p>
+  <p style="margin: 28px 0 0; display: inline-flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; background: #F3F5F4; border-radius: 18px; padding: 14px 20px; font-size: 17px; line-height: 1.4; max-width: 100%; box-sizing: border-box"><strong style="color: #006B45">Friday, 11pm:</strong><span>a job into London, priced like a trip across town.</span></p>
+  <div style="margin-top: 56px; display: flex; flex-direction: column; gap: 16px">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 16px"><div style="background: #F3F5F4; color: #000; border: 1px solid #F3F5F4; border-radius: 24px; padding: clamp(22px, 2.6vw, 32px); display: flex; flex-direction: column; box-sizing: border-box">
+      <div style="display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #6B6B6B"><span aria-hidden="true" style="width: 26px; height: 26px; border-radius: 50%; border: 1px solid #6B6B6B; color: #6B6B6B; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800">✕</span>Other systems</div>
+      <h3 style="margin: 16px 0 0; font-size: clamp(22px, 2vw, 26px); line-height: 1.15; letter-spacing: -0.025em; font-weight: 800">Priced on the pickup only.</h3><div style="margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px"><span style="background: #fff; color: #3D3D3D; border: 1px solid #DCE3DF; border-radius: 999px; padding: 7px 14px; font-size: 14px; font-weight: 700; white-space: nowrap">Pickup zone</span><span aria-hidden="true" style="color: #6B6B6B; font-weight: 700">→</span><span style="background: #fff; color: #3D3D3D; border: 1px solid #DCE3DF; border-radius: 999px; padding: 7px 14px; font-size: 14px; font-weight: 700; white-space: nowrap">One rate</span><span aria-hidden="true" style="color: #6B6B6B; font-weight: 700">→</span><span style="background: #fff; color: #3D3D3D; border: 1px solid #DCE3DF; border-radius: 999px; padding: 7px 14px; font-size: 14px; font-weight: 700; white-space: nowrap">Manual top-up</span></div><p style="margin: auto 0 0; padding-top: 20px; font-size: 17px; line-height: 1.35; font-weight: 800; color: #9A5B00">Wrong fares, upset drivers and passengers.</p>
+    </div>
+    <div style="background: #000; color: #fff; border: 1px solid #000; border-radius: 24px; padding: clamp(22px, 2.6vw, 32px); display: flex; flex-direction: column; box-sizing: border-box">
+      <div style="display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #07E994"><span aria-hidden="true" style="width: 26px; height: 26px; border-radius: 50%; background: #07E994; color: #000; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 800">✓</span>Cordic</div>
+      <h3 style="margin: 16px 0 0; font-size: clamp(22px, 2vw, 26px); line-height: 1.15; letter-spacing: -0.025em; font-weight: 800">Priced on the whole route.</h3><div style="margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px"><span style="background: #07E994; color: #000; border: 1px solid #07E994; border-radius: 999px; padding: 7px 14px; font-size: 14px; font-weight: 700; white-space: nowrap">Pickup + destination</span><span aria-hidden="true" style="color: #07E994; font-weight: 700">→</span><span style="background: #07E994; color: #000; border: 1px solid #07E994; border-radius: 999px; padding: 7px 14px; font-size: 14px; font-weight: 700; white-space: nowrap">Right rate</span><span aria-hidden="true" style="color: #07E994; font-weight: 700">→</span><span style="background: #07E994; color: #000; border: 1px solid #07E994; border-radius: 999px; padding: 7px 14px; font-size: 14px; font-weight: 700; white-space: nowrap">Dispatched</span></div><p style="margin: auto 0 0; padding-top: 20px; font-size: 17px; line-height: 1.35; font-weight: 800; color: #07E994">Right before dispatch. Every time.</p>
+    </div></div>
+  </div>
+  <div style="margin-top: 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr)); gap: 16px">
+    <div style="background: #F3F5F4; border-radius: 28px; padding: clamp(24px, 3vw, 40px); display: flex; flex-direction: column; justify-content: center; overflow: hidden; position: relative">
+      <div style="width: 100%">
+        <div style="background: #fff; border-radius: 20px; box-shadow: 0 1px 2px rgba(0,0,0,0.06); position: relative; aspect-ratio: 40 / 27; overflow: hidden">
+          <svg role="img" aria-label="Three jobs from the same pickup, each priced for where it ends: across town, into London and to the airport" viewBox="0 0 400 270" preserveAspectRatio="xMidYMid slice" style="position: absolute; inset: 0; width: 100%; height: 100%">
+            <path d="M0 170 L120 150 L230 170 L400 120" stroke="#EEF1EF" stroke-width="16" fill="none"/>
+            <path d="M150 0 L140 270" stroke="#EEF1EF" stroke-width="12" fill="none"/>
+            <path d="M300 0 L290 270" stroke="#EEF1EF" stroke-width="10" fill="none"/>
+            <path d="M70 200 C120 200, 150 230, 190 238" stroke="#000" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <path d="M70 200 C140 150, 230 120, 330 60" stroke="#000" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <path d="M70 200 C150 190, 260 200, 350 175" stroke="#000" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <circle cx="70" cy="200" r="10" fill="#000"/><text x="70" y="205" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="800" fill="#fff">A</text>
+            <circle cx="190" cy="238" r="8" fill="#07E994" stroke="#000" stroke-width="3"/>
+            <circle cx="330" cy="60" r="8" fill="#07E994" stroke="#000" stroke-width="3"/>
+            <circle cx="350" cy="175" r="8" fill="#07E994" stroke="#000" stroke-width="3"/>
+          </svg>
+          <span style="position: absolute; left: 47.5%; top: 74%; background: #000; color: #fff; border-radius: 10px; padding: 6px 10px; font-size: 12px; font-weight: 700">Across town · local rate</span>
+          <span style="position: absolute; left: 34%; top: 6%; background: #000; color: #fff; border-radius: 10px; padding: 6px 10px; font-size: 12px; font-weight: 700">Into London · London rate + uplift</span>
+          <span style="position: absolute; right: 4%; top: 52%; background: #07E994; color: #000; border-radius: 10px; padding: 6px 10px; font-size: 12px; font-weight: 800">Airport · own rules</span>
+        </div>
+        <p style="margin: 16px 0 0; font-size: 15px; font-weight: 700">Same pickup. Three destinations. Three right fares, before dispatch.</p>
+      </div></div>
+    <div style="display: flex; flex-direction: column; gap: 16px"><div style="background: #F3F5F4; border-radius: 24px; padding: clamp(22px, 2.6vw, 30px); flex: 1">
+        <h3 style="margin: 0; font-size: 22px; line-height: 1.2; letter-spacing: -0.02em; font-weight: 800">Many rates, one area.</h3>
+        <p style="margin: 8px 0 0; font-size: 16px; line-height: 1.5; color: #4A4A4A">Different mileage and dead-leg rates for different directions and destinations.</p>
+      </div><div style="background: #F3F5F4; border-radius: 24px; padding: clamp(22px, 2.6vw, 30px); flex: 1">
+        <h3 style="margin: 0; font-size: 22px; line-height: 1.2; letter-spacing: -0.02em; font-weight: 800">Airport runs, own rules.</h3>
+        <p style="margin: 8px 0 0; font-size: 16px; line-height: 1.5; color: #4A4A4A">Airport jobs get their own pricing. No need to pick the right special address.</p>
+      </div><div style="background: #F3F5F4; border-radius: 24px; padding: clamp(22px, 2.6vw, 30px); flex: 1">
+        <h3 style="margin: 0; font-size: 22px; line-height: 1.2; letter-spacing: -0.02em; font-weight: 800">Stays right as you change.</h3>
+        <p style="margin: 8px 0 0; font-size: 16px; line-height: 1.5; color: #4A4A4A">Priced automatically up front, and stays right as your areas change.</p>
+      </div></div>
+  </div>
+  <div style="margin-top: 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 16px">
+    <div style="background: #000; color: #fff; border-radius: 28px; padding: clamp(24px, 3vw, 36px); display: flex; flex-direction: column; justify-content: flex-end; min-height: 220px; box-sizing: border-box">
+      <div style="font-size: clamp(56px, 6vw, 88px); line-height: 0.9; font-weight: 800; letter-spacing: -0.05em; color: #07E994">700K</div>
+      <p style="margin: 12px 0 0; font-size: 16px; line-height: 1.45; color: #CFCFCF">jobs auto-priced correctly by area, across all Cordic operators.</p>
+    </div>
+    <figure style="margin: 0; background: #F3F5F4; border-radius: 28px; padding: clamp(24px, 3vw, 36px); display: flex; flex-direction: column; justify-content: space-between; gap: 20px">
+      <blockquote style="margin: 0; font-size: clamp(20px, 1.8vw, 24px); line-height: 1.3; font-weight: 800; letter-spacing: -0.02em">“Jobs into London now auto-reprice at the correct mileage rate and uplift. No more manual top-ups per destination.”</blockquote>
+      <figcaption style="font-size: 14px; color: #4A4A4A">Muhmmad Qureshi, Herts Cars, Radlett</figcaption>
+    </figure>
+    <div style="background: #07E994; color: #000; border-radius: 28px; padding: clamp(24px, 3vw, 36px); display: flex; flex-direction: column; justify-content: center; gap: 22px"><div><strong style="display: block; font-size: 22px; letter-spacing: -0.02em">Earn more.</strong><p style="margin: 6px 0 0; font-size: 16px; line-height: 1.45; color: #1A1A1A">Price every area and route properly, not a few fixed fares because it’s too hard.</p></div><div><strong style="display: block; font-size: 22px; letter-spacing: -0.02em">Get your time back.</strong><p style="margin: 6px 0 0; font-size: 16px; line-height: 1.45; color: #1A1A1A">No manual repricing. No drivers or passengers upset by a wrong fare.</p></div></div>
+  </div>
+</section>
+</div>
+<div style="background: #fff; color: #000">
+<section id="paid" aria-labelledby="paid-h" style="scroll-margin-top: 72px; max-width: 1240px; margin: 0 auto; padding: clamp(104px, 11vw, 160px) clamp(20px, 4vw, 40px) 0">
+  <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 15px; font-weight: 800"><span style="background: #000; color: #07E994; border-radius: 999px; padding: 6px 12px">06</span><span style="color: #006B45">Account billing · Driver dashboard</span></div>
+  <h2 id="paid-h" style="margin: 20px 0 0; font-size: clamp(48px, 7vw, 104px); line-height: 0.95; font-weight: 800; letter-spacing: -0.045em; max-width: 1100px">Get paid first.</h2>
+  <p style="margin: 22px 0 0; font-size: clamp(18px, 1.6vw, 21px); line-height: 1.5; color: #4A4A4A; max-width: 680px">Bill big accounts their way, straight from Cordic. Collect rent or commission in the driver app before anyone logs on. The money’s in before the wheels turn.</p>
+  <p style="margin: 28px 0 0; display: inline-flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; background: #F3F5F4; border-radius: 18px; padding: 14px 20px; font-size: 17px; line-height: 1.4; max-width: 100%; box-sizing: border-box"><strong style="color: #006B45">Month end:</strong><span>“Can you split that by department and put our PO on it?”</span></p>
+  <div style="margin-top: 56px; display: flex; flex-direction: column; gap: 16px">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 16px"><div style="background: #F3F5F4; color: #000; border: 1px solid #F3F5F4; border-radius: 24px; padding: clamp(22px, 2.6vw, 32px); display: flex; flex-direction: column; box-sizing: border-box">
+      <div style="display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #6B6B6B"><span aria-hidden="true" style="width: 26px; height: 26px; border-radius: 50%; border: 1px solid #6B6B6B; color: #6B6B6B; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800">✕</span>Other systems · accounts</div>
+      <h3 style="margin: 16px 0 0; font-size: clamp(22px, 2vw, 26px); line-height: 1.15; letter-spacing: -0.025em; font-weight: 800">One invoice, rebuilt by hand.</h3><div style="margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px"><span style="background: #fff; color: #3D3D3D; border: 1px solid #DCE3DF; border-radius: 999px; padding: 7px 14px; font-size: 14px; font-weight: 700; white-space: nowrap">One invoice</span><span aria-hidden="true" style="color: #6B6B6B; font-weight: 700">→</span><span style="background: #fff; color: #3D3D3D; border: 1px solid #DCE3DF; border-radius: 999px; padding: 7px 14px; font-size: 14px; font-weight: 700; white-space: nowrap">Export</span><span aria-hidden="true" style="color: #6B6B6B; font-weight: 700">→</span><span style="background: #fff; color: #3D3D3D; border: 1px solid #DCE3DF; border-radius: 999px; padding: 7px 14px; font-size: 14px; font-weight: 700; white-space: nowrap">Split by hand</span><span aria-hidden="true" style="color: #6B6B6B; font-weight: 700">→</span><span style="background: #fff; color: #3D3D3D; border: 1px solid #DCE3DF; border-radius: 999px; padding: 7px 14px; font-size: 14px; font-weight: 700; white-space: nowrap">Re-issue</span></div><p style="margin: auto 0 0; padding-top: 20px; font-size: 17px; line-height: 1.35; font-weight: 800; color: #9A5B00">Hours of re-work, every billing run.</p>
+    </div>
+    <div style="background: #000; color: #fff; border: 1px solid #000; border-radius: 24px; padding: clamp(22px, 2.6vw, 32px); display: flex; flex-direction: column; box-sizing: border-box">
+      <div style="display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #07E994"><span aria-hidden="true" style="width: 26px; height: 26px; border-radius: 50%; background: #07E994; color: #000; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 800">✓</span>Cordic · accounts</div>
+      <h3 style="margin: 16px 0 0; font-size: clamp(22px, 2vw, 26px); line-height: 1.15; letter-spacing: -0.025em; font-weight: 800">Split at source, in their format.</h3><div style="margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px"><span style="background: #07E994; color: #000; border: 1px solid #07E994; border-radius: 999px; padding: 7px 14px; font-size: 14px; font-weight: 700; white-space: nowrap">Set up once</span><span aria-hidden="true" style="color: #07E994; font-weight: 700">→</span><span style="background: #07E994; color: #000; border: 1px solid #07E994; border-radius: 999px; padding: 7px 14px; font-size: 14px; font-weight: 700; white-space: nowrap">Auto-split</span><span aria-hidden="true" style="color: #07E994; font-weight: 700">→</span><span style="background: #07E994; color: #000; border: 1px solid #07E994; border-radius: 999px; padding: 7px 14px; font-size: 14px; font-weight: 700; white-space: nowrap">Sent their way</span></div><p style="margin: auto 0 0; padding-top: 20px; font-size: 17px; line-height: 1.35; font-weight: 800; color: #07E994">Right first time. Every billing run.</p>
+    </div></div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 16px"><div style="background: #F3F5F4; color: #000; border: 1px solid #F3F5F4; border-radius: 24px; padding: clamp(22px, 2.6vw, 32px); display: flex; flex-direction: column; box-sizing: border-box">
+      <div style="display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #6B6B6B"><span aria-hidden="true" style="width: 26px; height: 26px; border-radius: 50%; border: 1px solid #6B6B6B; color: #6B6B6B; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800">✕</span>Other systems · drivers</div>
+      <h3 style="margin: 16px 0 0; font-size: clamp(22px, 2vw, 26px); line-height: 1.15; letter-spacing: -0.025em; font-weight: 800">Owed money, logged on anyway.</h3><div style="margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px"><span style="background: #fff; color: #3D3D3D; border: 1px solid #DCE3DF; border-radius: 999px; padding: 7px 14px; font-size: 14px; font-weight: 700; white-space: nowrap">Balance owed</span><span aria-hidden="true" style="color: #6B6B6B; font-weight: 700">→</span><span style="background: #fff; color: #3D3D3D; border: 1px solid #DCE3DF; border-radius: 999px; padding: 7px 14px; font-size: 14px; font-weight: 700; white-space: nowrap">Logs on anyway</span><span aria-hidden="true" style="color: #6B6B6B; font-weight: 700">→</span><span style="background: #fff; color: #3D3D3D; border: 1px solid #DCE3DF; border-radius: 999px; padding: 7px 14px; font-size: 14px; font-weight: 700; white-space: nowrap">You chase</span><span aria-hidden="true" style="color: #6B6B6B; font-weight: 700">→</span><span style="background: #fff; color: #3D3D3D; border: 1px solid #DCE3DF; border-radius: 999px; padding: 7px 14px; font-size: 14px; font-weight: 700; white-space: nowrap">3rd-party fees</span></div><p style="margin: auto 0 0; padding-top: 20px; font-size: 17px; line-height: 1.35; font-weight: 800; color: #9A5B00">Money chased by hand, week after week.</p>
+    </div>
+    <div style="background: #000; color: #fff; border: 1px solid #000; border-radius: 24px; padding: clamp(22px, 2.6vw, 32px); display: flex; flex-direction: column; box-sizing: border-box">
+      <div style="display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #07E994"><span aria-hidden="true" style="width: 26px; height: 26px; border-radius: 50%; background: #07E994; color: #000; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 800">✓</span>Cordic · drivers</div>
+      <h3 style="margin: 16px 0 0; font-size: clamp(22px, 2vw, 26px); line-height: 1.15; letter-spacing: -0.025em; font-weight: 800">Pay in the app, then drive.</h3><div style="margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px"><span style="background: #07E994; color: #000; border: 1px solid #07E994; border-radius: 999px; padding: 7px 14px; font-size: 14px; font-weight: 700; white-space: nowrap">Balance owed</span><span aria-hidden="true" style="color: #07E994; font-weight: 700">→</span><span style="background: #07E994; color: #000; border: 1px solid #07E994; border-radius: 999px; padding: 7px 14px; font-size: 14px; font-weight: 700; white-space: nowrap">Pays in app</span><span aria-hidden="true" style="color: #07E994; font-weight: 700">→</span><span style="background: #07E994; color: #000; border: 1px solid #07E994; border-radius: 999px; padding: 7px 14px; font-size: 14px; font-weight: 700; white-space: nowrap">Logs on</span></div><p style="margin: auto 0 0; padding-top: 20px; font-size: 17px; line-height: 1.35; font-weight: 800; color: #07E994">Paid before the shift. Every shift.</p>
+    </div></div>
+  </div>
+  <div style="margin-top: 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr)); gap: 16px">
+    <div style="background: #F3F5F4; border-radius: 28px; padding: clamp(24px, 3vw, 40px); display: flex; flex-direction: column; justify-content: center; overflow: hidden; position: relative">
+      <div style="width: 100%; display: flex; flex-wrap: wrap; gap: 16px; align-items: stretch">
+        <div style="flex: 1 1 260px; background: #fff; border-radius: 20px; padding: 18px; box-shadow: 0 1px 2px rgba(0,0,0,0.06); font-size: 13px">
+          <p style="margin: 0; font-size: 14px; font-weight: 800">One account. Any split.</p>
+          <div style="margin-top: 12px; background: #000; color: #fff; border-radius: 12px; padding: 10px 12px; display: flex; justify-content: space-between"><span>Your biggest account · March</span><strong>412 jobs</strong></div>
+          <div aria-hidden="true" style="text-align: center; color: #006B45; font-weight: 800; padding: 4px 0">↓ auto-split</div>
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <div style="border: 1px solid #DCE3DF; border-radius: 10px; padding: 8px 12px; display: flex; justify-content: space-between"><span>Outpatients · PO 4471</span><span style="color: #006B45; font-weight: 800">Sent</span></div>
+            <div style="border: 1px solid #DCE3DF; border-radius: 10px; padding: 8px 12px; display: flex; justify-content: space-between"><span>Estates · PO 4472</span><span style="color: #006B45; font-weight: 800">Sent</span></div>
+            <div style="border: 1px solid #DCE3DF; border-radius: 10px; padding: 8px 12px; display: flex; justify-content: space-between"><span>Pharmacy · PO 4473</span><span style="color: #006B45; font-weight: 800">Sent</span></div>
+          </div>
+          <p style="margin: 10px 0 0; color: #4A4A4A">In their format, not one fixed template.</p>
+        </div>
+        <div style="flex: 0 1 200px; margin: 0 auto; height: 340px; background: #0E0E0E; border: 6px solid #1F1F1F; border-radius: 30px; padding: 16px 12px; box-sizing: border-box; color: #fff; display: flex; flex-direction: column; gap: 10px">
+          <div style="font-size: 11px; color: #A3A3A3">Monday · 06:52</div>
+          <div style="background: #1A1A1A; border-radius: 12px; padding: 12px">
+            <div style="font-size: 11px; color: #A3A3A3">Rent owed this week</div>
+            <div style="font-size: 26px; font-weight: 800">£85.00</div>
+          </div>
+          <div style="background: #1A1A1A; border-radius: 12px; padding: 12px; font-size: 11px; line-height: 1.45; color: #CFCFCF">Pay to log on. Your first job's waiting: 07:10 to Luton.</div>
+          <div style="margin-top: auto; background: #07E994; color: #000; border-radius: 999px; padding: 12px; text-align: center; font-size: 13px; font-weight: 800">Pay and log on</div>
+          <div style="font-size: 10px; color: #8F8F8F; text-align: center">Your rejection rate · 4%</div>
+        </div>
+      </div></div>
+    <div style="display: flex; flex-direction: column; gap: 16px"><div style="background: #F3F5F4; border-radius: 24px; padding: clamp(22px, 2.6vw, 30px); flex: 1">
+        <h3 style="margin: 0; font-size: 22px; line-height: 1.2; letter-spacing: -0.02em; font-weight: 800">Their format, not ours.</h3>
+        <p style="margin: 8px 0 0; font-size: 16px; line-height: 1.5; color: #4A4A4A">Split by passenger, department or reference, in the layout each account asks for. No exporting, re-keying or third-party billing software.</p>
+      </div><div style="background: #F3F5F4; border-radius: 24px; padding: clamp(22px, 2.6vw, 30px); flex: 1">
+        <h3 style="margin: 0; font-size: 22px; line-height: 1.2; letter-spacing: -0.02em; font-weight: 800">Paid before you pay drivers.</h3>
+        <p style="margin: 8px 0 0; font-size: 16px; line-height: 1.5; color: #4A4A4A">Choose when each account’s jobs land on driver statements, so you stop paying out on work you haven’t been paid for.</p>
+      </div><div style="background: #F3F5F4; border-radius: 24px; padding: clamp(22px, 2.6vw, 30px); flex: 1">
+        <h3 style="margin: 0; font-size: 22px; line-height: 1.2; letter-spacing: -0.02em; font-weight: 800">Your rules, driver by driver.</h3>
+        <p style="margin: 8px 0 0; font-size: 16px; line-height: 1.5; color: #4A4A4A">Choose what each driver sees and can do, like who can self-allocate, and block log-on until they’ve paid.</p>
+      </div></div>
+  </div>
+  <div style="margin-top: 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 16px">
+    <div style="background: #000; color: #fff; border-radius: 28px; padding: clamp(24px, 3vw, 36px); display: flex; flex-direction: column; justify-content: flex-end; min-height: 220px; box-sizing: border-box">
+      <div style="font-size: clamp(56px, 6vw, 88px); line-height: 0.9; font-weight: 800; letter-spacing: -0.05em; color: #07E994">[X] hours</div>
+      <p style="margin: 12px 0 0; font-size: 16px; line-height: 1.45; color: #CFCFCF">saved on billing every month at Herts Cars, Radlett.</p>
+    </div>
+    <figure style="margin: 0; background: #F3F5F4; border-radius: 28px; padding: clamp(24px, 3vw, 36px); display: flex; flex-direction: column; justify-content: space-between; gap: 20px">
+      <blockquote style="margin: 0; font-size: clamp(20px, 1.8vw, 24px); line-height: 1.3; font-weight: 800; letter-spacing: -0.02em">“[Operator quote, e.g. We haven’t chased a driver for money since they started paying in the app.]”</blockquote>
+      <figcaption style="font-size: 14px; color: #4A4A4A">[Name], [Fleet, town]</figcaption>
+    </figure>
+    <div style="background: #07E994; color: #000; border-radius: 28px; padding: clamp(24px, 3vw, 36px); display: flex; flex-direction: column; justify-content: center; gap: 22px"><div><strong style="display: block; font-size: 22px; letter-spacing: -0.02em">Healthy cashflow.</strong><p style="margin: 6px 0 0; font-size: 16px; line-height: 1.45; color: #1A1A1A">Stop paying out on account work you haven’t been paid for yet.</p></div><div><strong style="display: block; font-size: 22px; letter-spacing: -0.02em">Time back.</strong><p style="margin: 6px 0 0; font-size: 16px; line-height: 1.45; color: #1A1A1A">No invoices rebuilt by hand and no ringing round drivers, so staff hours go on passengers.</p></div></div>
+  </div>
+</section>
+</div>
+<div style="background: #fff; height: clamp(104px, 11vw, 160px)"></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 5900}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { active: 'drivers' }; }
+  componentDidMount() {
+    try {
+      const ids = ["drivers", "pricing", "paid"];
+      const els = ids.map((id) => document.getElementById(id)).filter(Boolean);
+      if (!els.length || typeof IntersectionObserver === 'undefined') return;
+      this.io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => { if (e.isIntersecting) this.setState({ active: e.target.id }); });
+      }, { rootMargin: '-40% 0px -55% 0px' });
+      els.forEach((el) => this.io.observe(el));
+    } catch (err) {}
+  }
+  componentWillUnmount() { if (this.io) this.io.disconnect(); }
+  renderVals() {
+    const here = 'Why-cordic-2.dc.html';
+    const C = [{"id": "miles", "num": "01", "label": "Ahead of problems", "file": "Why-cordic-1.dc.html"}, {"id": "superyes", "num": "02", "label": "Every booking covered", "file": "Why-cordic-1.dc.html"}, {"id": "multifleet", "num": "03", "label": "Phones always answered", "file": "Why-cordic-1.dc.html"}, {"id": "drivers", "num": "04", "label": "More drivers", "file": "Why-cordic-2.dc.html"}, {"id": "pricing", "num": "05", "label": "Routes priced right", "file": "Why-cordic-2.dc.html"}, {"id": "paid", "num": "06", "label": "Get paid first", "file": "Why-cordic-2.dc.html"}, {"id": "schools", "num": "07", "label": "School contracts", "file": "Why-cordic-3.dc.html"}, {"id": "corner", "num": "08", "label": "In your corner", "file": "Why-cordic-3.dc.html"}];
+    const chips = C.map((c) => {
+      const on = this.state.active === c.id;
+      return { num: c.num, label: c.label, href: c.file === here ? '#' + c.id : c.file, cur: on ? 'true' : 'false', bg: on ? '#07E994' : 'transparent', fg: on ? '#000' : '#E6E6E6', numFg: on ? '#000' : '#07E994', border: on ? '#07E994' : '#333' };
+    });
+    return { chips };
+  }
+}
+</script>
+</body>
+</html>
