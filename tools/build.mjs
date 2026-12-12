@@ -50,7 +50,6 @@ const PAGES = [
         ['#dispatch div[style*="border: 1px solid #222; border-radius: 10px; overflow: hidden; font-size: 13px"]', 'm-jobs'],
         ['#together div[style*="flex: 1 1 420px"]', 'm-shrink'],
         ['#together div[style*="font-size: clamp(64px, 8vw, 112px)"]', 'm-bignum'],
-        ['#together div[style*="transform: translateX(-50%)"]', 'm-pill'],
       ],
     },
   },
