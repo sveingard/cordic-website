@@ -351,10 +351,30 @@ function buildPage(page) {
       if (!sheet) return;
       var top = sheet.getBoundingClientRect().top;
       var p = Math.max(0, Math.min(1, (vh - top) / vh));
-      root.style.setProperty('--pin-' + el.getAttribute('data-pin') + '-d', (p * 0.55).toFixed(3));
+      var max = parseFloat(el.getAttribute('data-dim') || '0.55');
+      root.style.setProperty('--pin-' + el.getAttribute('data-pin') + '-d', (p * max).toFixed(3));
     });
   }
   function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(dim); } }
+  // In-page links: measure the target with nothing held, so a link back up lands on the right section.
+  function naturalTop(el) {
+    root.classList.add('pin-off');
+    var y = 0, n = el;
+    while (n) { y += n.offsetTop; n = n.offsetParent; }
+    root.classList.remove('pin-off');
+    return y;
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    var id = a.getAttribute('href').slice(1), t = id && document.getElementById(id);
+    if (!t) return;
+    e.preventDefault();
+    var m = parseFloat(getComputedStyle(t).scrollMarginTop) || 0;
+    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: naturalTop(t) - m, behavior: still ? 'auto' : 'smooth' });
+    if (history.replaceState) history.replaceState(null, '', '#' + id);
+  });
   measure(); dim();
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', function () { measure(); onScroll(); });
