@@ -50,8 +50,9 @@ STAGING=0 SITE_URL=https://www.cordic.com npm run build
 
 - **Demo form**: `src/forms.js` → `submitLead()` only logs to the console. Connect it to wherever leads
   should go (a Cloudflare Pages Function, the CRM's form endpoint, or email).
-- **Placeholders still in the design**: `[Pilot number]` and the pilot film slot on the homepage,
+- **Placeholders still in the design**: the pilot film slot on the homepage,
   `[Name], [Fleet, town]` on the "Such a joy to use" quote, `[fleet, town]`, `[X] hours`, and the
   bracketed beta and operator quotes on Why Cordic.
 - **"+15 / See all" partners link** points to `#partners`, which doesn't exist yet.
 - **Footer links** (Miles AI · Dispatch · SuperYes · Careers · Contact) are plain text in the design.
+- **Hero screenshot** (`miles-agents-screen.jpg`) still shows the old six agents; swap it for a current one.
