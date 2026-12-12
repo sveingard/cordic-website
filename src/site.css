@@ -58,7 +58,7 @@ img { max-width: 100%; }
 /* Phone menu (homepage header): the menu button opens the nav as a full-width list under the header row */
 @media (max-width: 720px) {
   header.menu-open .nv { display: flex !important; flex-direction: column; gap: 0; width: 100%; order: 3; padding: 6px 0 2px; border-top: 1px solid #222; }
-  header.menu-open .nv a { padding: 13px 2px; font-size: 17px; color: #fff !important; border-bottom: 1px solid #1A1A1A; }
+  header.menu-open .nv a, header.menu-open .nv span { padding: 13px 2px; font-size: 17px; color: #fff !important; border-bottom: 1px solid #1A1A1A; }
 }
 
 /* Hero outcome cards: wait until the product shot is on screen, then play one after another */
