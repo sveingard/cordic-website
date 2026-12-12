@@ -263,7 +263,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
     <div style="background: #111; border-radius: 28px; padding: clamp(24px, 3vw, 40px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 24px clamp(24px, 4vw, 56px); align-items: center">
       <div>
       <h3 style="margin: 0; font-size: clamp(26px, 2.6vw, 34px); letter-spacing: -0.025em">Skip the clicks. Just ask.</h3>
-      <p style="margin: 10px 0 0; font-size: 17px; line-height: 1.5; color: #BDBDBD">Ask Miles in plain English. He finds it, shows it, or does it.</p>
+      <p style="margin: 10px 0 0; font-size: 17px; line-height: 1.5; color: #BDBDBD">Ask your agents in plain English. They find it, show it, or do it.</p>
       <div style="margin-top: 24px; display: flex; flex-wrap: wrap; gap: 8px">
         <sc-for list="{{prompts}}" as="p" hint-placeholder-count="3">
           <button onClick="{{p.pick}}" aria-pressed="{{p.active}}" style="font: inherit; font-size: 14px; font-weight: 600; min-height: 44px; padding: 10px 14px; border-radius: 999px; cursor: pointer; border: 1px solid {{p.border}}; background: {{p.bg}}; color: {{p.fg}}">{{p.label}}</button>
