@@ -40,7 +40,7 @@ const PAGES = [
     title: 'Cordic: taxi dispatch with Miles AI',
     description: 'Powerful. Beautiful. Superhuman. Cordic Dispatch with Miles, your AI wingman, and a team of AI agents that spot trouble early, sort it fast, then run it for you.',
     parts: ['Superhuman-first-v8', 'Superhuman-first-v8b', 'Superhuman-first-v8c'],
-    merge: false, // the parts stack one after another
+    merge: true, // one root, so each held section stays in place while the next sheet slides over it
     // Layout fixes: tag elements with a class that src/site.css adjusts (mostly at phone widths).
     mobileFixes: {
       'Superhuman-first-v8': [['#top h1 > span:last-child', 'm-hero-word']],
@@ -332,6 +332,33 @@ function buildPage(page) {
     es.forEach(function (e) { if (e.isIntersecting) { box.classList.add('ocs-in'); io.disconnect(); } });
   }, { threshold: 0.2 });
   io.observe(box);
+})();
+</script>` : '',
+    body.includes('data-pin=') ? `<script>
+(function () {
+  var pins = [].slice.call(document.querySelectorAll('[data-pin]'));
+  if (!pins.length || !window.CSS || !CSS.supports('overflow', 'clip')) return;
+  var root = document.documentElement, ticking = false;
+  function measure() {
+    pins.forEach(function (el) { root.style.setProperty('--pin-' + el.getAttribute('data-pin') + '-h', el.offsetHeight + 'px'); });
+  }
+  function dim() {
+    ticking = false;
+    var vh = window.innerHeight;
+    pins.forEach(function (el) {
+      var sheet = el.nextElementSibling;
+      while (sheet && sheet.offsetHeight === 0) sheet = sheet.nextElementSibling;
+      if (!sheet) return;
+      var top = sheet.getBoundingClientRect().top;
+      var p = Math.max(0, Math.min(1, (vh - top) / vh));
+      root.style.setProperty('--pin-' + el.getAttribute('data-pin') + '-d', (p * 0.55).toFixed(3));
+    });
+  }
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(dim); } }
+  measure(); dim();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', function () { measure(); onScroll(); });
+  window.addEventListener('load', function () { measure(); onScroll(); });
 })();
 </script>` : '',
     body.includes('class="bg"') ? `<script>
