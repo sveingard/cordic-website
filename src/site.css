@@ -54,3 +54,9 @@ img { max-width: 100%; }
 
 /* Sign-off: give the green "Superhuman." block room so it doesn't overlap the lines above and below */
 .signoff-highlight { display: inline-block; line-height: 1.04; padding: 0.02em 0.14em 0.08em !important; margin: 0.12em 0 0.14em; border-radius: 0.16em !important; }
+
+/* Phone menu (homepage header): the menu button opens the nav as a full-width list under the header row */
+@media (max-width: 720px) {
+  header.menu-open .nv { display: flex !important; flex-direction: column; gap: 0; width: 100%; order: 3; padding: 6px 0 2px; border-top: 1px solid #222; }
+  header.menu-open .nv a { padding: 13px 2px; font-size: 17px; color: #fff !important; border-bottom: 1px solid #1A1A1A; }
+}
