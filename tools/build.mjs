@@ -376,6 +376,8 @@ function buildPage(page) {
     if (history.replaceState) history.replaceState(null, '', '#' + id);
   });
   measure(); dim();
+  // Sections grow as their images load: measure again whenever one changes size.
+  if ('ResizeObserver' in window) { var ro = new ResizeObserver(function () { measure(); onScroll(); }); pins.forEach(function (el) { ro.observe(el); }); }
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', function () { measure(); onScroll(); });
   window.addEventListener('load', function () { measure(); onScroll(); });
