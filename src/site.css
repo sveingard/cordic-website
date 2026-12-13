@@ -62,7 +62,7 @@ img { max-width: 100%; }
   /* Product becomes an accordion inside the phone menu */
   header.menu-open .nv .pm { border-bottom: 1px solid #1A1A1A; }
   header.menu-open .nv .pm-b { width: 100%; justify-content: space-between; padding: 13px 2px; font-size: 17px; color: #fff; }
-  header .nv .pm-p { position: static; padding: 0; transform: none; display: none; }
+  header .nv .pm-p { position: static; padding: 0; transform: none; display: none; width: auto; }
   header .nv .pm.open .pm-p { display: block; }
   header .nv .pm-in { background: none; border: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; padding: 2px 2px 14px; display: flex; flex-direction: column; gap: 16px; }
   header .nv .pm-l li { padding: 5px 0; }
