@@ -109,11 +109,22 @@ img { max-width: 100%; }
 }
 
 /* Persistent top bar (the script in build.mjs adds .site-hd and a spacer of the same height) */
-header.site-hd { position: fixed !important; top: 0; left: 0; right: 0; z-index: 200; }
+header.site-hd { position: fixed !important; top: 0; left: 0; right: 0; z-index: 200; transition: padding .25s ease, transform .3s ease; }
 header.site-hd::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%); z-index: -1; background: rgba(0,0,0,0); border-bottom: 1px solid transparent; transition: background .25s ease, border-color .25s ease; pointer-events: none; }
 header.site-hd.hd-solid::before, header.site-hd.menu-open::before { background: rgba(0,0,0,0.9); -webkit-backdrop-filter: saturate(160%) blur(18px); backdrop-filter: saturate(160%) blur(18px); border-bottom-color: #1A1A1A; }
+/* Shorter once scrolled */
+header.site-hd.hd-solid { padding-top: 10px !important; padding-bottom: 10px !important; }
+header.site-hd > a img { transition: height .25s ease; }
+header.site-hd.hd-solid > a img { height: 17px !important; }
+header.site-hd .hb { transition: padding .25s ease, font-size .25s ease; }
+header.site-hd.hd-solid .hb { padding: 8px 16px !important; font-size: 14px !important; }
+header.site-hd .bg { transition: width .25s ease, height .25s ease; }
+header.site-hd.hd-solid .bg { width: 36px !important; height: 36px !important; }
+header.site-hd.hd-measure, header.site-hd.hd-measure *, header.site-hd.hd-measure::before { transition: none !important; }
+/* Phones: hidden while scrolling down */
+header.site-hd.hd-hide { transform: translateY(-100%); }
 header.site-hd.menu-open { max-height: 100vh; max-height: 100dvh; overflow-y: auto; }
-section[id] { scroll-margin-top: var(--hd-h, 0px); }
-.has-sticky-bar section[id] { scroll-margin-top: calc(72px + var(--hd-h, 0px)); }
-nav[aria-label="Reasons to choose Cordic"] { top: var(--hd-h, 0px) !important; }
-@media (prefers-reduced-motion: reduce) { header.site-hd::before { transition: none; } }
+section[id] { scroll-margin-top: var(--hd-c, 0px); }
+.has-sticky-bar section[id] { scroll-margin-top: calc(72px + var(--hd-c, 0px)); }
+nav[aria-label="Reasons to choose Cordic"] { top: var(--hd-now, var(--hd-h, 0px)) !important; transition: top .3s ease; }
+@media (prefers-reduced-motion: reduce) { header.site-hd, header.site-hd::before, header.site-hd > a img, header.site-hd .hb, nav[aria-label="Reasons to choose Cordic"] { transition: none; } }
