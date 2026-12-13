@@ -339,8 +339,20 @@ function buildPage(page) {
   var pins = [].slice.call(document.querySelectorAll('[data-pin]'));
   if (!pins.length || !window.CSS || !CSS.supports('overflow', 'clip')) return;
   var root = document.documentElement, ticking = false;
+  // Where each section holds: if it fits on screen, with its headline a comfortable distance below the top
+  // (below any sticky bar); if it is taller than the screen, once its last row is three-quarters of the way down.
   function measure() {
-    pins.forEach(function (el) { root.style.setProperty('--pin-' + el.getAttribute('data-pin') + '-h', el.offsetHeight + 'px'); });
+    var vh = window.innerHeight;
+    var bar = document.querySelector('nav[aria-label="Reasons to choose Cordic"]');
+    var breathe = (bar ? bar.offsetHeight : 0) + Math.min(112, Math.max(64, vh * 0.1));
+    pins.forEach(function (el) {
+      var k = el.getAttribute('data-pin'), h = el.offsetHeight;
+      var cs = getComputedStyle(el), contentBottom = h - (parseFloat(cs.paddingBottom) || 0);
+      var head = el.querySelector('h1, h2'), headTop = head ? head.getBoundingClientRect().top - el.getBoundingClientRect().top : null;
+      var top = (headTop !== null && breathe - headTop + contentBottom <= vh - 48) ? breathe - headTop : vh * 0.75 - contentBottom;
+      root.style.setProperty('--pin-' + k + '-h', h + 'px');
+      root.style.setProperty('--pin-' + k + '-top', Math.round(top) + 'px');
+    });
   }
   function dim() {
     ticking = false;
