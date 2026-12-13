@@ -362,7 +362,8 @@ function buildPage(page) {
   function measure() {
     var vh = window.innerHeight;
     var bar = document.querySelector('nav[aria-label="Reasons to choose Cordic"]');
-    var breathe = (bar ? bar.offsetHeight : 0) + Math.min(112, Math.max(64, vh * 0.1));
+    var hd = document.querySelector('header.site-hd');
+    var breathe = (hd ? hd.offsetHeight : 0) + (bar ? bar.offsetHeight : 0) + Math.min(112, Math.max(64, vh * 0.1));
     pins.forEach(function (el) {
       var k = el.getAttribute('data-pin'), h = el.offsetHeight;
       var cs = getComputedStyle(el), contentBottom = h - (parseFloat(cs.paddingBottom) || 0);
@@ -414,6 +415,30 @@ function buildPage(page) {
 })();
 </script>` : '',
     body.includes('class="pm"') ? `<script>
+(function () {
+  // Persistent top bar: the header is fixed, and a spacer keeps its place in the page.
+  var h = document.querySelector('header');
+  if (h) {
+    var slot = document.createElement('div');
+    slot.className = 'hd-slot'; slot.setAttribute('aria-hidden', 'true');
+    h.parentNode.insertBefore(slot, h.nextSibling);
+    var size = function () {
+      if (h.classList.contains('menu-open')) return;
+      var x = h.offsetHeight;
+      slot.style.height = x + 'px';
+      document.documentElement.style.setProperty('--hd-h', x + 'px');
+    };
+    size();
+    h.classList.add('site-hd');
+    var solid = function () { h.classList.toggle('hd-solid', window.scrollY > 8); };
+    solid();
+    window.addEventListener('scroll', solid, { passive: true });
+    window.addEventListener('resize', size);
+    window.addEventListener('load', size);
+  }
+})();
+</script>
+<script>
 (function () {
   document.documentElement.classList.add('js');
   var wide = window.matchMedia('(min-width: 721px) and (hover: hover)');
