@@ -88,21 +88,35 @@ const PAGES = [
       'Talk-to-Miles': [['footer p > span[style*="background: #07E994"]', 'signoff-highlight']],
     },
   },
+  {
+    key: 'agents',
+    out: 'agents-and-skills.html', // served at /agents-and-skills
+    path: '/agents-and-skills',
+    title: 'Miles agents and skills | Cordic',
+    description: 'Miles and his AI agents act in your dispatch and talk to passengers and drivers for you. Switch on the skills you want, and choose how far each one goes.',
+    parts: ['Miles-agents'],
+    mobileFixes: {
+      'Miles-agents': [['footer p > span[style*="background: #07E994"]', 'signoff-highlight']],
+    },
+  },
 ];
 
 /* Where a link to another canvas file goes on the site. */
 function linkTarget(a, file) {
   const text = a.textContent.replace(/\s+/g, ' ').trim();
   switch (file) {
-    case 'Superhuman-first-v8': return text === 'Miles AI' ? '/#miles' : '/';
+    case 'Superhuman-first-v8': return text === 'Miles AI' ? '/agents-and-skills' : '/';
     case 'Superhuman-first-v8b': return text === 'Apps' ? '/#apps' : '/#dispatch';
     case 'Superhuman-first-v8c': return '/#demo';
     case 'Talk-to-Miles': return '/talk-to-miles';
+    case 'Miles-agents': return '/agents-and-skills';
     case 'Why-cordic-1':
     case 'Why-cordic-2':
     case 'Why-cordic-3': {
       const num = [...a.querySelectorAll('span')].map((s) => s.textContent.trim()).find((t) => /^0[1-8]$/.test(t));
       if (num) return '/why-cordic#' + WHY_IDS[Number(num) - 1];
+      const hash = (a.getAttribute('href') || '').split('#')[1];
+      if (hash && WHY_IDS.includes(hash)) return '/why-cordic#' + hash;
       if (/book a demo/i.test(text)) return '/why-cordic#demo';
       return '/why-cordic';
     }
