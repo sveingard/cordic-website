@@ -107,3 +107,13 @@ img { max-width: 100%; }
   [data-pin] { position: relative !important; top: auto !important; }
   [data-pin]::after { opacity: 0 !important; }
 }
+
+/* Persistent top bar (the script in build.mjs adds .site-hd and a spacer of the same height) */
+header.site-hd { position: fixed !important; top: 0; left: 0; right: 0; z-index: 200; }
+header.site-hd::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%); z-index: -1; background: rgba(0,0,0,0); border-bottom: 1px solid transparent; transition: background .25s ease, border-color .25s ease; pointer-events: none; }
+header.site-hd.hd-solid::before, header.site-hd.menu-open::before { background: rgba(0,0,0,0.9); -webkit-backdrop-filter: saturate(160%) blur(18px); backdrop-filter: saturate(160%) blur(18px); border-bottom-color: #1A1A1A; }
+header.site-hd.menu-open { max-height: 100vh; max-height: 100dvh; overflow-y: auto; }
+section[id] { scroll-margin-top: var(--hd-h, 0px); }
+.has-sticky-bar section[id] { scroll-margin-top: calc(72px + var(--hd-h, 0px)); }
+nav[aria-label="Reasons to choose Cordic"] { top: var(--hd-h, 0px) !important; }
+@media (prefers-reduced-motion: reduce) { header.site-hd::before { transition: none; } }
