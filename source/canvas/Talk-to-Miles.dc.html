@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Talk to Miles (coming soon)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+<style>
+.soc a:hover{color:#fff !important}
+body{margin:0;background:#04130D}
+a{color:inherit}a:hover{color:#07E994}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #07E994;outline-offset:3px}
+.u{animation:un 9s infinite}.al{animation:al 9s infinite}
+@keyframes un{0%,35%{opacity:1}42%,92%{opacity:0}100%{opacity:1}}@keyframes al{0%,35%{opacity:0}42%,92%{opacity:1}100%{opacity:0}}
+.w{transform-origin:center;animation:wv 1.1s ease-in-out infinite}@keyframes wv{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+.pop{animation:pop 8s infinite}@keyframes pop{0%,5%{opacity:0;transform:translateY(16px) scale(.98)}12%,88%{opacity:1;transform:none}95%,100%{opacity:0}}
+.mq{animation:mq 40s linear infinite}@keyframes mq{to{transform:translateX(-50%)}}
+.rain{background:repeating-linear-gradient(105deg,rgba(190,220,255,.16) 0 1px,transparent 1px 13px);animation:rn .5s linear infinite}@keyframes rn{to{background-position:-26px 120px}}
+.ring{transform-box:fill-box;transform-origin:center;animation:rg 1.8s ease-out infinite}@keyframes rg{from{transform:scale(.4);opacity:.9}to{transform:scale(2.6);opacity:0}}
+.c1{animation:c1 14s linear infinite}@keyframes c1{0%{transform:translate(0,330px)}33%{transform:translate(160px,290px)}66%{transform:translate(330px,300px)}100%{transform:translate(520px,230px)}}
+.c2{animation:c2 12s linear infinite}@keyframes c2{0%{transform:translate(800px,60px)}50%{transform:translate(560px,110px)}100%{transform:translate(380px,120px)}}
+.hop{animation:hop 6s ease-in-out infinite}@keyframes hop{0%,15%{transform:translate(200px,130px)}45%,60%{transform:translate(335px,55px)}90%,100%{transform:translate(200px,130px)}}
+.fade{transition:opacity .8s ease}
+@media (max-width:720px){.sb,.ph{display:none !important}}
+@media (prefers-reduced-motion: reduce){.u,.al,.w,.pop,.mq,.rain,.ring,.c1,.c2,.hop{animation:none}.al{opacity:0}}
+.bg{display:none}
+@media (max-width:720px){.nv{display:none !important}.bg{display:inline-flex !important}.hb{font-size:14px !important;padding:10px 16px !important}}
+.pl:hover .pi{border-color:#07E994}
+.pm-b{font:inherit;color:#CFCFCF;background:none;border:0;padding:0;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.pm-b svg{transition:transform .2s ease}
+.pm-p::before{content:"";position:absolute;left:0;right:0;top:-14px;height:16px}
+.pm-b:hover,.pm.open .pm-b{color:#fff}
+.pm.open .pm-b svg{transform:rotate(180deg)}
+.pm-p{position:absolute;left:clamp(20px,4vw,40px);right:clamp(20px,4vw,40px);top:calc(100% - 8px);z-index:60;padding-top:8px;opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .16s ease,transform .16s ease,visibility 0s linear .16s}
+.pm.open .pm-p,html:not(.js) .pm:hover .pm-p,html:not(.js) .pm:focus-within .pm-p{opacity:1;visibility:visible;transform:none;transition:opacity .16s ease,transform .16s ease}
+.pm-in{background:rgba(14,14,14,.97);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid #242424;border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.6);padding:28px 28px 24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.1fr);gap:8px 32px;text-align:left}
+.pm-h{margin:0 0 8px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#07E994}
+.pm-l{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0}
+.pm-l li{padding:8px 12px;margin:0 -12px;border-radius:12px;cursor:default;transition:background .15s ease}
+.pm-l li:hover{background:rgba(255,255,255,.05)}
+.pm-l li:hover span{font-size:0}
+.pm-l li:hover span::after{content:"Page coming soon";font-size:13px;color:#07E994}
+.pm-l strong{display:block;font-size:15px;font-weight:700;color:#fff}
+.pm-l span{display:block;margin-top:2px;font-size:13px;line-height:1.4;color:#9A9A9A}
+.pm-f{display:flex;flex-direction:column;justify-content:flex-end;min-height:220px;gap:0;padding:22px;border-radius:16px;text-decoration:none;color:#fff;background:radial-gradient(120% 90% at 20% 0%,rgba(7,233,148,.30),rgba(7,233,148,0) 60%),#0B1F18;border:1px solid #1F5C44;transition:border-color .2s ease}
+.pm-f:hover{color:#fff;border-color:#07E994}
+.pm-av{display:flex;margin-bottom:auto}.pm-av img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid #0B1F18;margin-left:-10px}.pm-av img:first-child{margin-left:0}
+.pm-f b{font-size:22px;line-height:1.15;letter-spacing:-.02em;margin-top:24px}
+.pm-f em{font-style:normal;margin-top:8px;font-size:14px;line-height:1.45;color:#B8C9C1}
+.pm-f i{font-style:normal;margin-top:8px;font-size:14px;color:#07E994;font-weight:700}
+@media (max-width:1100px){.pm-in{grid-template-columns:repeat(2,minmax(0,1fr))}.pm-f{display:none}}
+.pm-s{position:relative}
+.pm-s .pm-p{left:-24px;right:auto;width:340px;top:calc(100% + 14px)}
+.pm-s .pm-in{grid-template-columns:1fr;padding:16px 24px 14px}.pm-s .pm-h{display:none}
+@media (prefers-reduced-motion: reduce){.pm-p,.pm-b svg,.pm-f{transition:none}}
+@media (max-width:560px){.hw{font-size:calc((100vw - 40px) / 6.6) !important}}
+@keyframes cin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.ocs{position:absolute;inset:0;pointer-events:none}
+.oc{position:absolute;width:320px;box-sizing:border-box;background:#fff;color:#000;border-radius:16px;padding:14px 16px;box-shadow:0 30px 70px rgba(0,0,0,0.55);animation:cin 1s cubic-bezier(.2,.7,.2,1) both}
+@media (max-width:960px){.ocs{position:static;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:16px}.oc{position:static !important;width:auto !important;box-shadow:none}}
+@media (prefers-reduced-motion: reduce){.oc{animation:none}}
+</style>
+</helmet>
+<div style="background: #000; color: #fff; font-family: 'Plus Jakarta Sans', sans-serif; min-width: 320px; overflow: hidden">
+  <header style="position: relative; max-width: 1240px; margin: 0 auto; padding: 22px clamp(20px, 4vw, 40px); display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap">
+    <a href="Superhuman-first-v8.dc.html" style="text-decoration: none; font-weight: 800; font-size: 21px; letter-spacing: 0.05em">CORDIC</a>
+    <nav class="nv" aria-label="Main" style="display: flex; align-items: center; gap: 28px; flex-wrap: wrap; font-size: 15px; font-weight: 500"><div class="pm"><button class="pm-b" type="button" aria-expanded="false" aria-controls="pm-product">Product <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.5 6 7.5 9 4.5"></path></svg></button><div class="pm-p" id="pm-product" role="region" aria-label="Product"><div class="pm-in"><div class="pm-col"><p class="pm-h">Dispatch</p><ul class="pm-l"><li><strong>Dispatch</strong><span>Every job, in the right car.</span></li><li><strong>Passenger app</strong><span>Your brand, the best booking experience.</span></li><li><strong>Driver app</strong><span>Your logo in the App Store.</span></li><li><strong>Customer portal</strong><span>Bookings and invoices for account customers.</span></li><li><strong>Multi-fleet</strong><span>Another fleet answers your phones as you.</span></li><li><strong>Fleet Grow Pro</strong><span>More drivers, signed up from their phone.</span></li><li><strong>Route pricing</strong><span>Every route priced right.</span></li><li><strong>Billing</strong><span>Get paid first.</span></li></ul></div><div class="pm-col"><p class="pm-h">Miles</p><ul class="pm-l"><li><strong>Assistant</strong><span>Ask in plain English. It finds it, shows it or does it.</span></li><li><strong>Agents and skills</strong><span>A team of AI agents, ready to work.</span></li><li><strong>Voice AI</strong><span>Answers the phone and makes the calls.</span></li><li><strong>Email</strong><span>Turns emails into bookings.</span></li></ul></div><a class="pm-f" href="Superhuman-first-v8.dc.html#night"><span class="pm-av" aria-hidden="true"><img src="/_blob/644c1dfedef63d4d72a3866014a53713" alt="" loading="lazy"><img src="/_blob/19d00df9d3934dc77e6e9a8d93fd8475" alt="" loading="lazy"><img src="/_blob/a8f9f69981d7d466a6f765294ec3602a" alt="" loading="lazy"><img src="/_blob/9c98593649dfe0f81db19c7a32873aba" alt="" loading="lazy"></span><b>See Miles run a Friday night.</b><em>Rain, a delayed flight and 22 calls in 10 minutes. All covered while you sleep.</em><i>Watch the night shift →</i></a></div></div></div><div class="pm pm-s"><button class="pm-b" type="button" aria-expanded="false" aria-controls="pm-market">Marketplace <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.5 6 7.5 9 4.5"></path></svg></button><div class="pm-p" id="pm-market" role="region" aria-label="Marketplace"><div class="pm-in"><div class="pm-col"><p class="pm-h">Marketplace</p><ul class="pm-l"><li><strong>SuperYes</strong><span>Share work with independent fleets.</span></li><li><strong>Regular work</strong><span>Contract work, ready for your fleet.</span></li><li><strong>Partners</strong><span>Apps and services that plug into Cordic.</span></li></ul></div></div></div></div><div class="pm pm-s"><button class="pm-b" type="button" aria-expanded="false" aria-controls="pm-res">Resources <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.5 6 7.5 9 4.5"></path></svg></button><div class="pm-p" id="pm-res" role="region" aria-label="Resources"><div class="pm-in"><div class="pm-col"><p class="pm-h">Resources</p><ul class="pm-l"><li><strong>Blog</strong><span>News and ideas from Cordic.</span></li><li><strong>Careers</strong><span>Join the team.</span></li><li><strong>Contact</strong><span>Talk to a real person.</span></li></ul></div></div></div></div><a href="Why-cordic-1.dc.html" style="text-decoration: none; color: #CFCFCF">Why Cordic</a></nav>
+    <div style="display: flex; align-items: center; gap: 10px"><a class="hb" href="Superhuman-first-v8c.dc.html" style="background: #fff; color: #000; text-decoration: none; font-weight: 700; font-size: 15px; padding: 12px 20px; border-radius: 999px">Book a demo</a><button class="bg" type="button" aria-label="Open menu" style="width: 42px; height: 42px; border-radius: 50%; border: 1px solid #3A3A3A; background: transparent; color: #fff; align-items: center; justify-content: center; cursor: pointer; padding: 0"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 5h14M2 9h14M2 13h14"></path></svg></button></div>
+  </header>
+<main id="talk" style="position: relative; overflow: hidden">
+  <div aria-hidden="true" style="position: absolute; left: 50%; top: -420px; width: 1400px; height: 900px; margin-left: -700px; border-radius: 50%; background: radial-gradient(closest-side, rgba(7,233,148,0.30), rgba(7,233,148,0.08) 55%, rgba(7,233,148,0) 100%); pointer-events: none"></div>
+  <div style="position: relative; max-width: 860px; margin: 0 auto; padding: clamp(72px, 10vw, 140px) clamp(20px, 4vw, 40px) clamp(40px, 6vw, 80px); text-align: center">
+    <div aria-hidden="true" style="display: flex; justify-content: center"><img src="/_blob/644c1dfedef63d4d72a3866014a53713" alt="" style="width: 56px; height: 56px; border-radius: 50%; object-fit: cover; border: 3px solid #000; margin-left: 0px"><img src="/_blob/19d00df9d3934dc77e6e9a8d93fd8475" alt="" style="width: 56px; height: 56px; border-radius: 50%; object-fit: cover; border: 3px solid #000; margin-left: -14px"><img src="/_blob/a8f9f69981d7d466a6f765294ec3602a" alt="" style="width: 56px; height: 56px; border-radius: 50%; object-fit: cover; border: 3px solid #000; margin-left: -14px"><img src="/_blob/9c98593649dfe0f81db19c7a32873aba" alt="" style="width: 56px; height: 56px; border-radius: 50%; object-fit: cover; border: 3px solid #000; margin-left: -14px"></div>
+    <p style="margin: 28px 0 0"><span style="display: inline-block; padding: 6px 14px; border-radius: 999px; background: rgba(7,233,148,0.12); color: #07E994; font-size: 13px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase">Coming soon</span></p>
+    <h1 style="margin: 18px 0 0; font-size: clamp(48px, 7vw, 96px); line-height: 0.95; letter-spacing: -0.05em; font-weight: 800">Talk to Miles.</h1>
+    <p style="margin: 20px auto 0; max-width: 620px; font-size: clamp(18px, 1.6vw, 21px); line-height: 1.5; color: #BDBDBD">Soon you can try a Miles agent right here. Book a car, check an ETA or chase a lost item, in your own words.</p>
+    <div style="margin-top: 36px; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap">
+      <a href="Superhuman-first-v8c.dc.html" style="display: inline-flex; align-items: center; min-height: 48px; padding: 12px 24px; box-sizing: border-box; border-radius: 999px; background: #07E994; color: #000; text-decoration: none; font-size: 16px; font-weight: 700">Book a demo</a>
+      <a href="Superhuman-first-v8.dc.html" style="display: inline-flex; align-items: center; min-height: 48px; padding: 12px 24px; box-sizing: border-box; border-radius: 999px; border: 1px solid #333; color: #fff; text-decoration: none; font-size: 16px; font-weight: 700">Back to the homepage</a>
+    </div>
+  </div>
+</main>
+<footer style="max-width: 1240px; margin: 0 auto; padding: clamp(96px, 11vw, 160px) clamp(20px, 4vw, 40px) 40px">
+  <p style="margin: 0; font-size: clamp(40px, 6.4vw, 96px); line-height: 0.95; font-weight: 800; letter-spacing: -0.045em">Powerful. Beautiful.<br><span style="background: #07E994; color: #000; padding: 0 12px; border-radius: 14px">Superhuman.</span><br><span style="color: #8F8F8F">And on your side.</span></p>
+  <div style="margin-top: 56px; padding-top: 24px; border-top: 1px solid #262626; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; font-size: 14px; color: #A3A3A3">
+    <span><strong style="color: #fff; letter-spacing: 0.05em">CORDIC</strong> · © 2027 · LDH House, Parsons Green, St Ives</span>
+    <nav aria-label="Cordic on social media" class="soc" style="display: flex; align-items: center; gap: 20px; flex-wrap: wrap"><a href="https://www.linkedin.com/company/cordic" aria-label="LinkedIn" title="LinkedIn" style="display: inline-flex; align-items: center; color: #8F8F8F"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.3 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4z"/></svg></a><a href="https://www.facebook.com/CordicTech" aria-label="Facebook" title="Facebook" style="display: inline-flex; align-items: center; color: #8F8F8F"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5H16l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21z"/></svg></a><a href="https://www.instagram.com/cordic_marketing/" aria-label="Instagram" title="Instagram" style="display: inline-flex; align-items: center; color: #8F8F8F"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 7.2a4.8 4.8 0 1 0 0 9.6 4.8 4.8 0 0 0 0-9.6zm0 7.9a3.1 3.1 0 1 1 0-6.2 3.1 3.1 0 0 1 0 6.2zm5-9.2a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2zM12 3c-2.4 0-2.7 0-3.7.1C5.2 3.2 3.3 5.1 3.1 8.3 3 9.3 3 9.6 3 12s0 2.7.1 3.7c.2 3.2 2.1 5.1 5.2 5.2 1 .1 1.3.1 3.7.1s2.7 0 3.7-.1c3.2-.2 5.1-2.1 5.2-5.2.1-1 .1-1.3.1-3.7s0-2.7-.1-3.7c-.2-3.2-2.1-5.1-5.2-5.2C14.7 3 14.4 3 12 3zm0 1.6c2.4 0 2.6 0 3.6.1 2.3.1 3.5 1.2 3.6 3.6.1.9.1 1.2.1 3.6s0 2.7-.1 3.6c-.1 2.3-1.2 3.5-3.6 3.6-.9.1-1.2.1-3.6.1s-2.7 0-3.6-.1c-2.4-.1-3.5-1.3-3.6-3.6-.1-.9-.1-1.2-.1-3.6s0-2.7.1-3.6c.1-2.3 1.2-3.5 3.6-3.6.9-.1 1.2-.1 3.6-.1z"/></svg></a><a href="https://twitter.com/cordic_uk" aria-label="X" title="X" style="display: inline-flex; align-items: center; color: #8F8F8F"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L1.8 3h6.4l4.4 5.9zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></a><a href="https://www.youtube.com/@CordicDispatch" aria-label="YouTube: Cordic Dispatch" title="YouTube: Cordic Dispatch" style="display: inline-flex; align-items: center; color: #8F8F8F"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.5 2.5 0 0 0-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3z"/></svg></a><a href="https://www.youtube.com/@superyesnetwork" aria-label="YouTube: SuperYes" title="YouTube: SuperYes" style="display: inline-flex; align-items: center; gap: 6px; color: #8F8F8F; text-decoration: none; font-size: 13px; font-weight: 600"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.5 2.5 0 0 0-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3z"/></svg>SuperYes</a></nav>
+  </div>
+  <div style="margin-top: 20px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; font-size: 14px; color: #A3A3A3">
+    <span style="display: flex; gap: 20px; flex-wrap: wrap"><a href="https://www.cordic.com/privacy" style="color: #A3A3A3; text-decoration: none">Privacy policy</a><a href="https://www.cordic.com/legal" style="color: #A3A3A3; text-decoration: none">Legal</a><a href="https://www.cordic.com/disclaimer" style="color: #A3A3A3; text-decoration: none">Disclaimer</a></span>
+  </div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1500}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
