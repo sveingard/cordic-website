@@ -28,8 +28,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .pm.open .pm-p,html:not(.js) .pm:hover .pm-p,html:not(.js) .pm:focus-within .pm-p{opacity:1;visibility:visible;transform:none;transition:opacity .16s ease,transform .16s ease}
 .pm-in{background:rgba(14,14,14,.97);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid #242424;border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.6);padding:28px 28px 24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.1fr);gap:8px 32px;text-align:left}
 .pm-h{margin:0 0 8px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#07E994}
-.pm-l{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
-.pm-l li{padding:8px 0}
+.pm-l{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0}
+.pm-l li{padding:8px 12px;margin:0 -12px;border-radius:12px;cursor:default;transition:background .15s ease}
+.pm-l li:hover{background:rgba(255,255,255,.05)}
+.pm-l li:hover span{font-size:0}
+.pm-l li:hover span::after{content:"Page coming soon";font-size:13px;color:#07E994}
 .pm-l strong{display:block;font-size:15px;font-weight:700;color:#fff}
 .pm-l span{display:block;margin-top:2px;font-size:13px;line-height:1.4;color:#9A9A9A}
 .pm-f{display:flex;flex-direction:column;justify-content:flex-end;min-height:220px;gap:0;padding:22px;border-radius:16px;text-decoration:none;color:#fff;background:radial-gradient(120% 90% at 20% 0%,rgba(7,233,148,.30),rgba(7,233,148,0) 60%),#0B1F18;border:1px solid #1F5C44;transition:border-color .2s ease}
