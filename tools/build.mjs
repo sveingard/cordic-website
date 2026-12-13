@@ -425,7 +425,7 @@ function buildPage(page) {
   // scrolling down and comes back on the way up.
   var h = document.querySelector('header');
   if (h) {
-    var root = document.documentElement, H = 0, C = 0, lastY = window.scrollY;
+    var root = document.documentElement, H = 0, C = 0, S = 0, lastY = window.scrollY;
     var phone = window.matchMedia('(max-width: 720px)');
     var slot = document.createElement('div');
     slot.className = 'hd-slot'; slot.setAttribute('aria-hidden', 'true');
@@ -445,7 +445,10 @@ function buildPage(page) {
       slot.style.height = H + 'px';
       root.style.setProperty('--hd-h', H + 'px');
       root.style.setProperty('--hd-c', C + 'px');
-      window.__hdC = document.querySelector('nav[aria-label="Reasons to choose Cordic"]') ? 0 : C;
+      var strap = document.querySelector('.demo-strap');
+      S = strap ? strap.offsetHeight : 0;
+      root.style.setProperty('--strap-h', S + 'px');
+      window.__hdC = (document.querySelector('nav[aria-label="Reasons to choose Cordic"]') ? 0 : C) + S;
       now();
     };
     // Why Cordic: once the strip of reasons reaches the top bar, it takes over as the only bar.
@@ -470,7 +473,7 @@ function buildPage(page) {
     }
     var away = function () {
       if (!mark || h.classList.contains('menu-open')) return false;
-      return mark.getBoundingClientRect().top <= (C || h.offsetHeight);
+      return mark.getBoundingClientRect().top <= (C || h.offsetHeight) + S;
     };
     var onScroll = function () {
       var y = window.scrollY;
