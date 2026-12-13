@@ -38,7 +38,7 @@ const PAGES = [
     out: 'index.html',
     path: '/',
     title: 'Cordic: taxi dispatch with Miles AI',
-    description: 'Powerful. Beautiful. Superhuman. Cordic Dispatch with Miles, your AI wingman, and a team of AI agents that spot trouble early, sort it fast, then run it for you.',
+    description: 'Powerful. Beautiful. Superhuman. Cordic Dispatch with Miles, your AI wingman, and a team of agents that spot trouble early, sort it fast, then run it for you.',
     parts: ['Superhuman-first-v8', 'Superhuman-first-v8b', 'Superhuman-first-v8c'],
     merge: true, // one root, so each held section stays in place while the next sheet slides over it
     // Layout fixes: tag elements with a class that src/site.css adjusts (mostly at phone widths).
@@ -77,6 +77,17 @@ const PAGES = [
       ],
     },
   },
+  {
+    key: 'talk',
+    out: 'talk-to-miles.html', // served at /talk-to-miles
+    path: '/talk-to-miles',
+    title: 'Talk to Miles (coming soon) | Cordic',
+    description: 'Soon you can try a Miles agent yourself: book a car, check an ETA or chase a lost item, in your own words.',
+    parts: ['Talk-to-Miles'],
+    mobileFixes: {
+      'Talk-to-Miles': [['footer p > span[style*="background: #07E994"]', 'signoff-highlight']],
+    },
+  },
 ];
 
 /* Where a link to another canvas file goes on the site. */
@@ -86,6 +97,7 @@ function linkTarget(a, file) {
     case 'Superhuman-first-v8': return text === 'Miles AI' ? '/#miles' : '/';
     case 'Superhuman-first-v8b': return text === 'Apps' ? '/#apps' : '/#dispatch';
     case 'Superhuman-first-v8c': return '/#demo';
+    case 'Talk-to-Miles': return '/talk-to-miles';
     case 'Why-cordic-1':
     case 'Why-cordic-2':
     case 'Why-cordic-3': {
