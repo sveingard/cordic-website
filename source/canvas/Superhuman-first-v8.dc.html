@@ -28,6 +28,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 @media (max-width:720px){.sb,.ph{display:none !important}}
 @media (prefers-reduced-motion: reduce){.u,.al,.w,.pop,.mq,.rain,.ring,.c1,.c2,.hop{animation:none}.al{opacity:0}}
 .bg{display:none}
+.nf{min-height:600px;box-sizing:border-box}@media (max-width:920px){.nf{min-height:500px}}@media (max-width:420px){.nf{min-height:600px}}
 @media (max-width:720px){.nv{display:none !important}.bg{display:inline-flex !important}.hb{font-size:14px !important;padding:10px 16px !important}}
 .pl:hover .pi{border-color:#07E994}
 .pm-b{font:inherit;color:#CFCFCF;background:none;border:0;padding:0;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
@@ -143,7 +144,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
     <div style="flex: 1.7 1 520px; min-width: 0; position: relative; aspect-ratio: 800 / 520; min-height: 320px">
       <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, #06121F 0%, #050A10 100%)"></div>
       <div aria-hidden="true" class="fade" style="position: absolute; inset: 0; background: linear-gradient(180deg, #F7C98B 0%, #FBE3C2 35%, #EAF2EE 100%); opacity: {{scene.dawn}}"></div>
-      <svg role="img" aria-label="{{scene.label}}" viewBox="0 0 800 520" preserveAspectRatio="xMidYMid slice" style="position: absolute; inset: 0; width: 100%; height: 100%">
+      <svg role="img" aria-label="{{scene.label}}" viewBox="0 0 800 520" preserveAspectRatio="xMaxYMid slice" style="position: absolute; inset: 0; width: 100%; height: 100%">
         <path d="M0 440 C 200 400, 380 470, 560 420 S 760 370, 800 380" stroke="#0E2236" stroke-width="22" fill="none" style="opacity: {{scene.night}}"></path>
         <g fill="none" stroke-linejoin="round" stroke="{{scene.road}}">
           <polyline points="0,330 160,290 330,300 520,230 800,170" stroke-width="14"></polyline>
@@ -153,7 +154,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
           <polyline points="0,470 300,300" stroke-width="7"></polyline>
         </g>
         <g font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="600" fill="{{scene.label2}}">
-          <text x="398" y="100">East Finchley</text><text x="120" y="270">Barnet</text><text x="672" y="132">Airport</text><text x="470" y="370">Muswell Hill</text>
+          <text x="398" y="100">East Finchley</text><text x="186" y="262">Barnet</text><text x="672" y="132">Airport</text><text x="470" y="370">Muswell Hill</text>
         </g>
         <!-- airport -->
         <circle cx="700" cy="90" r="22" fill="{{scene.airportFill}}" class="fade"></circle>
@@ -176,14 +177,18 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
       <div style="position: absolute; left: 22px; top: clamp(70px, 8vw, 96px); font-size: 14px; font-weight: 600; color: {{scene.clockSub}}">{{cur.weather}}</div>
     </div>
     <!-- Miles feed -->
-    <div style="flex: 1 1 320px; min-width: 0; padding: clamp(24px, 3vw, 36px); display: flex; flex-direction: column; gap: 18px; border-left: 1px solid #1F1F1F">
+    <div class="nf" style="flex: 1 1 320px; min-width: 0; padding: clamp(24px, 3vw, 36px); display: flex; flex-direction: column; gap: 18px; border-left: 1px solid #1F1F1F">
       <div style="display: flex; align-items: center; gap: 14px">
         <img src="{{cur.img}}" alt="" style="width: 56px; height: 56px; border-radius: 50%">
         <div><div style="font-size: 19px; font-weight: 800">{{cur.agent}}</div><div style="font-size: 14px; color: #A3A3A3">{{cur.role}}</div></div>
       </div>
       <div aria-live="polite" style="display: flex; flex-direction: column; gap: 10px">
-        <div style="background: #161616; border-radius: 14px; padding: 16px"><div style="font-size: 13px; font-weight: 700; color: #A3A3A3">Spotted</div><p style="margin: 6px 0 0; font-size: 17px; line-height: 1.45">{{cur.spot}}</p></div>
-        <div style="background: #161616; border-radius: 14px; padding: 16px"><div style="display: flex; justify-content: space-between; align-items: center; gap: 10px"><span style="font-size: 13px; font-weight: 700; color: #A3A3A3">Sorted</span><span style="font-size: 12px; font-weight: 700; color: #07E994; border: 1px solid #2E5C48; background: #0B2A1E; border-radius: 999px; padding: 3px 10px">{{cur.via}}</span></div><p style="margin: 6px 0 0; font-size: 17px; line-height: 1.45">{{cur.did}}</p></div>
+        <sc-if value="{{cur.isAsk}}" hint-placeholder-val="{{ false }}"><div style="display: flex; justify-content: flex-end"><span style="background: #262626; padding: 10px 14px; border-radius: 14px 14px 4px 14px; font-size: 16px; line-height: 1.4"><span style="display: block; font-size: 12px; font-weight: 700; color: #A3A3A3; margin-bottom: 2px">You, from the sofa</span>{{cur.ask}}</span></div></sc-if>
+        <sc-if value="{{cur.isSpot}}" hint-placeholder-val="{{ true }}"><div style="background: #161616; border-radius: 14px; padding: 16px"><div style="font-size: 13px; font-weight: 700; color: #A3A3A3">Spotted</div><p style="margin: 6px 0 0; font-size: 17px; line-height: 1.45">{{cur.spot}}</p></div></sc-if>
+        <div style="background: #161616; border-radius: 14px; padding: 16px"><div style="display: flex; justify-content: space-between; align-items: center; gap: 10px"><span style="font-size: 13px; font-weight: 700; color: #A3A3A3">{{cur.sortedLabel}}</span><span style="font-size: 12px; font-weight: 700; color: #07E994; border: 1px solid #2E5C48; background: #0B2A1E; border-radius: 999px; padding: 3px 10px">{{cur.via}}</span></div><sc-if value="{{cur.noCall}}" hint-placeholder-val="{{ true }}"><p style="margin: 6px 0 0; font-size: 17px; line-height: 1.45">{{cur.did}}</p></sc-if>
+          <sc-if value="{{cur.hasCall}}" hint-placeholder-val="{{ false }}"><div style="margin-top: 8px; background: #0E0E0E; border-radius: 12px; padding: 12px 14px"><div aria-hidden="true" style="display: flex; align-items: center; gap: 3px; height: 18px"><span class="w" style="width: 3px; height: 16px; background: #07E994; border-radius: 2px; animation-delay: 0s"></span><span class="w" style="width: 3px; height: 16px; background: #07E994; border-radius: 2px; animation-delay: 0.2s"></span><span class="w" style="width: 3px; height: 16px; background: #07E994; border-radius: 2px; animation-delay: 0.4s"></span><span class="w" style="width: 3px; height: 16px; background: #07E994; border-radius: 2px; animation-delay: 0.1s"></span><span class="w" style="width: 3px; height: 16px; background: #07E994; border-radius: 2px; animation-delay: 0.3s"></span></div><p style="margin: 8px 0 0; font-size: 15px; line-height: 1.45"><strong style="color: {{cur.c1}}">{{cur.w1}}</strong> {{cur.l1}}</p><p style="margin: 4px 0 0; font-size: 15px; line-height: 1.45"><strong style="color: {{cur.c2}}">{{cur.w2}}</strong> {{cur.l2}}</p></div></sc-if>
+          <sc-if value="{{cur.hasRows}}" hint-placeholder-val="{{ false }}"><div style="margin-top: 10px; display: flex; flex-direction: column; gap: 6px"><sc-for list="{{cur.rows}}" as="r" hint-placeholder-count="3"><div style="display: flex; justify-content: space-between; gap: 10px; background: #262626; border-radius: 8px; padding: 6px 10px; font-size: 13px"><span>{{r.l}}</span><span style="color: #FFB547; font-weight: 700">{{r.r}}</span></div></sc-for></div></sc-if>
+        </div>
         <div style="background: #07E994; color: #000; border-radius: 14px; padding: 16px; font-size: 17px; font-weight: 700; line-height: 1.4">{{cur.result}}</div>
       </div>
       <p style="margin: auto 0 0; font-size: 13px; color: #8F8F8F">An example shift.</p>
@@ -275,66 +280,18 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 
   <h3 style="margin: clamp(64px, 7vw, 96px) 0 0; text-align: center; font-size: clamp(28px, 2.8vw, 40px); letter-spacing: -0.03em; font-weight: 800">They talk to you. And for you.</h3>
 
-  <div style="margin-top: 24px; display: flex; flex-direction: column; gap: 16px">
+  <div style="margin-top: 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 16px">
     <!-- Ask Miles -->
-    <div style="background: #111; border-radius: 28px; padding: clamp(24px, 3vw, 40px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 24px clamp(24px, 4vw, 56px); align-items: center">
-      <div>
-      <h3 style="margin: 0; font-size: clamp(26px, 2.6vw, 34px); letter-spacing: -0.025em">Skip the clicks. Just ask.</h3>
-      <p style="margin: 10px 0 0; font-size: 17px; line-height: 1.5; color: #BDBDBD">Ask your agents in plain English. They find it, show it, or do it.</p>
-      <div style="margin-top: 24px; display: flex; flex-wrap: wrap; gap: 8px">
-        <sc-for list="{{prompts}}" as="p" hint-placeholder-count="3">
-          <button onClick="{{p.pick}}" aria-pressed="{{p.active}}" style="font: inherit; font-size: 14px; font-weight: 600; min-height: 44px; padding: 10px 14px; border-radius: 999px; cursor: pointer; border: 1px solid {{p.border}}; background: {{p.bg}}; color: {{p.fg}}">{{p.label}}</button>
-        </sc-for>
-      </div>
-      </div>
-      <div>
-      <div style="display: flex; justify-content: flex-end"><span style="background: #262626; padding: 10px 14px; border-radius: 14px 14px 4px 14px; font-size: 15px">{{ask.q}}</span></div>
-      <div aria-live="polite" style="margin-top: 12px; background: #1A1A1A; border-radius: 14px; padding: 16px; font-size: 15px; line-height: 1.5; min-height: 156px">
-        <div style="font-weight: 700; font-size: 13px; color: #07E994; margin-bottom: 6px">{{ask.who}}</div>
-        {{ask.a}}
-        <div style="margin-top: 10px; display: flex; flex-direction: column; gap: 6px">
-          <sc-for list="{{ask.rows}}" as="r" hint-placeholder-count="3">
-            <div style="display: flex; justify-content: space-between; gap: 10px; background: #262626; border-radius: 8px; padding: 8px 10px; font-size: 13px"><span>{{r.l}}</span><span style="color: {{r.c}}; font-weight: 700">{{r.r}}</span></div>
-          </sc-for>
-        </div>
-      </div>
-      </div>
+    <div style="background: #111; border-radius: 28px; padding: clamp(24px, 3vw, 40px)">
+      <h3 style="margin: 0; font-size: clamp(28px, 2.6vw, 36px); line-height: 1.05; letter-spacing: -0.03em; font-weight: 800">Skip the clicks.<br><span style="color: #07E994">Just ask.</span></h3>
+      <p style="margin: 14px 0 0; font-size: clamp(17px, 1.4vw, 18px); line-height: 1.5; color: #BDBDBD">Ask your agents in plain English. They find it, show it, or do it.</p>
+      <div style="margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px"><span style="font-size: 14px; font-weight: 600; padding: 10px 14px; border-radius: 999px; border: 1px solid #3A3A3A">@Callum, what’s running late?</span><span style="font-size: 14px; font-weight: 600; padding: 10px 14px; border-radius: 999px; border: 1px solid #3A3A3A">Cover tomorrow’s airport runs</span><span style="font-size: 14px; font-weight: 600; padding: 10px 14px; border-radius: 999px; border: 1px solid #3A3A3A">Book Mrs Patel every Tuesday</span></div>
     </div>
     <!-- Voice: in and out -->
     <div style="background: #111; border-radius: 28px; padding: clamp(24px, 3vw, 40px)">
-      <h3 style="margin: 0; font-size: clamp(28px, 3.2vw, 44px); line-height: 1.05; letter-spacing: -0.035em; font-weight: 800">They answer the phone.<br><span style="color: #07E994">And they make the calls.</span></h3>
-      <p style="margin: 14px 0 0; max-width: 1060px; font-size: clamp(17px, 1.5vw, 19px); line-height: 1.5; color: #BDBDBD">Most voice AI only takes bookings. Miles agents make and take any call, with passengers and drivers, naturally and in multiple languages.</p>
+      <h3 style="margin: 0; font-size: clamp(28px, 2.6vw, 36px); line-height: 1.05; letter-spacing: -0.03em; font-weight: 800">They answer the phone.<br><span style="color: #07E994">And they make the calls.</span></h3>
+      <p style="margin: 14px 0 0; font-size: clamp(17px, 1.4vw, 18px); line-height: 1.5; color: #BDBDBD">Most voice AI only takes bookings. Miles agents make and take any call, with passengers and drivers, naturally and in multiple languages.</p>
       <a href="Talk-to-Miles.dc.html" style="margin-top: 20px; display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 12px 22px; box-sizing: border-box; border-radius: 999px; background: #07E994; color: #000; text-decoration: none; font-size: 16px; font-weight: 700"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"></path><path d="M19 11a7 7 0 0 1-14 0M12 18v3"></path></svg>Talk to Miles</a>
-      <div style="margin-top: clamp(24px, 3vw, 36px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 16px; text-align: left">
-      <div style="background: #1A1A1A; border-radius: 22px; padding: clamp(18px, 2.4vw, 26px); display: flex; flex-direction: column">
-        <div style="display: flex; align-items: center; gap: 10px"><span aria-hidden="true" style="width: 32px; height: 32px; border-radius: 50%; background: #07E994; color: #000; display: inline-flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 L4 12 M4 6 V12 H10"></path></svg></span><span style="font-size: 20px; font-weight: 800; letter-spacing: -0.02em">Inbound</span></div>
-        <div role="tablist" aria-label="Inbound call examples" style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 6px">
-          <sc-for list="{{inCalls}}" as="c" hint-placeholder-count="3">
-            <button role="tab" aria-selected="{{c.active}}" onClick="{{c.pick}}" style="font: inherit; font-size: 13px; font-weight: 700; min-height: 40px; padding: 8px 14px; border-radius: 999px; cursor: pointer; border: 1px solid {{c.border}}; background: {{c.bg}}; color: {{c.fg}}">{{c.label}}</button>
-          </sc-for>
-        </div>
-        <div aria-live="polite" style="margin-top: 14px; background: #0E0E0E; border-radius: 16px; padding: 18px; flex: 1; min-height: 210px; box-sizing: border-box; display: flex; flex-direction: column">
-          <div aria-hidden="true" style="display: flex; align-items: center; gap: 4px; height: 30px"><span class="w" style="width: 4px; height: 26px; background: #07E994; border-radius: 2px; animation-delay: 0s"></span><span class="w" style="width: 4px; height: 26px; background: #07E994; border-radius: 2px; animation-delay: 0.2s"></span><span class="w" style="width: 4px; height: 26px; background: #07E994; border-radius: 2px; animation-delay: 0.4s"></span><span class="w" style="width: 4px; height: 26px; background: #07E994; border-radius: 2px; animation-delay: 0.6s"></span><span class="w" style="width: 4px; height: 26px; background: #07E994; border-radius: 2px; animation-delay: 0.8s"></span><span class="w" style="width: 4px; height: 26px; background: #07E994; border-radius: 2px; animation-delay: 0.3s"></span><span style="margin-left: 10px; font-size: 13px; color: #A3A3A3">{{inCall.meta}}</span></div>
-          <p style="margin: 12px 0 0; font-size: 16px; line-height: 1.5"><strong style="color: {{inCall.c1}}">{{inCall.w1}}</strong> {{inCall.l1}}</p>
-          <p style="margin: 8px 0 0; font-size: 16px; line-height: 1.5"><strong style="color: {{inCall.c2}}">{{inCall.w2}}</strong> {{inCall.l2}}</p>
-          <div style="margin-top: auto; padding-top: 14px"><span style="display: inline-flex; align-items: center; gap: 6px; background: #0B3B2A; color: #07E994; border: 1px solid #0F5C40; border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 700">✓ {{inCall.done}}</span></div>
-        </div>
-      </div>
-      <div style="background: #1A1A1A; border-radius: 22px; padding: clamp(18px, 2.4vw, 26px); display: flex; flex-direction: column">
-        <div style="display: flex; align-items: center; gap: 10px"><span aria-hidden="true" style="width: 32px; height: 32px; border-radius: 50%; background: #07E994; color: #000; display: inline-flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 L12 4 M6 4 H12 V10"></path></svg></span><span style="font-size: 20px; font-weight: 800; letter-spacing: -0.02em">Outbound</span></div>
-        <div role="tablist" aria-label="Outbound call examples" style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 6px">
-          <sc-for list="{{outCalls}}" as="c" hint-placeholder-count="3">
-            <button role="tab" aria-selected="{{c.active}}" onClick="{{c.pick}}" style="font: inherit; font-size: 13px; font-weight: 700; min-height: 40px; padding: 8px 14px; border-radius: 999px; cursor: pointer; border: 1px solid {{c.border}}; background: {{c.bg}}; color: {{c.fg}}">{{c.label}}</button>
-          </sc-for>
-        </div>
-        <div aria-live="polite" style="margin-top: 14px; background: #0E0E0E; border-radius: 16px; padding: 18px; flex: 1; min-height: 210px; box-sizing: border-box; display: flex; flex-direction: column">
-          <div aria-hidden="true" style="display: flex; align-items: center; gap: 4px; height: 30px"><span class="w" style="width: 4px; height: 26px; background: #07E994; border-radius: 2px; animation-delay: 0s"></span><span class="w" style="width: 4px; height: 26px; background: #07E994; border-radius: 2px; animation-delay: 0.2s"></span><span class="w" style="width: 4px; height: 26px; background: #07E994; border-radius: 2px; animation-delay: 0.4s"></span><span class="w" style="width: 4px; height: 26px; background: #07E994; border-radius: 2px; animation-delay: 0.6s"></span><span class="w" style="width: 4px; height: 26px; background: #07E994; border-radius: 2px; animation-delay: 0.8s"></span><span class="w" style="width: 4px; height: 26px; background: #07E994; border-radius: 2px; animation-delay: 0.3s"></span><span style="margin-left: 10px; font-size: 13px; color: #A3A3A3">{{outCall.meta}}</span></div>
-          <p style="margin: 12px 0 0; font-size: 16px; line-height: 1.5"><strong style="color: {{outCall.c1}}">{{outCall.w1}}</strong> {{outCall.l1}}</p>
-          <p style="margin: 8px 0 0; font-size: 16px; line-height: 1.5"><strong style="color: {{outCall.c2}}">{{outCall.w2}}</strong> {{outCall.l2}}</p>
-          <div style="margin-top: auto; padding-top: 14px"><span style="display: inline-flex; align-items: center; gap: 6px; background: #0B3B2A; color: #07E994; border: 1px solid #0F5C40; border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 700">✓ {{outCall.done}}</span></div>
-        </div>
-      </div>
-      </div>
     </div>
   </div>
 
@@ -343,7 +300,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":6950}}'>
 class Component extends DCLogic {
-  constructor(props) { super(props); this.state = { sk: { late: true, unconf: true, airport: false, rain: false }, n: 0, playing: true, q: 0, l: 2, v: 0, ci: 0, co: 0, on: { Callum: true, Ruby: true, Priya: true, Kofi: false, Hamish: false, Penny: true } }; }
+  constructor(props) { super(props); this.state = { sk: { late: true, unconf: true, airport: false, rain: false }, n: 0, playing: true, l: 2, on: { Callum: true, Ruby: true, Priya: true, Kofi: false, Hamish: false, Penny: true } }; }
   componentDidMount() {
     const reduce = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduce) { this.setState({ playing: false }); }
@@ -355,10 +312,10 @@ class Component extends DCLogic {
     const IMG = { Callum: '/_blob/644c1dfedef63d4d72a3866014a53713', Ruby: '/_blob/586bf0286833c2acb2cf5245cd37a506', Priya: '/_blob/19d00df9d3934dc77e6e9a8d93fd8475', Kofi: '/_blob/a8f9f69981d7d466a6f765294ec3602a', Hamish: '/_blob/ff17ce3290c15558257e96ffd77038bd', Penny: '/_blob/9c98593649dfe0f81db19c7a32873aba', Miles: '/_blob/a5fe410cdee33565d6d9c6754f1c6776' };
     const N = [
       { time: '19:00', via: 'via WhatsApp', short: 'Airport runs', weather: 'Clear · busy evening', agent: 'Callum', role: 'Dispatch specialist', spot: '4 of tomorrow’s 05:00 airport runs have no driver.', did: 'Offered them to 6 drivers who like early starts.', result: 'All covered by 19:20.', s: { rain: 0, extra: 0, queue: 0, flight: 0, calls: 0, dawn: 0 } },
-      { time: '21:40', via: 'by SMS', short: 'Rain coming', weather: 'Rain from 22:15', agent: 'Callum', role: 'Dispatch specialist', spot: 'Rain due at 22:15. Wet Fridays used to cost you 1 in 8 bookings.', did: 'Messaged 9 off-shift drivers nearby.', result: '6 drivers logging on before the first drops.', s: { rain: 0.5, extra: 1, queue: 0, flight: 0, calls: 0, dawn: 0 } },
-      { time: '22:30', via: 'in Cordic', short: 'Queue building', weather: 'Heavy rain', agent: 'Callum', role: 'Dispatch specialist', spot: 'Jobs stacking up in East Finchley. Pickups heading past 15 minutes.', did: 'Moved 5 jobs to closer drivers and sent 2 more into the area.', result: 'Pickups back under 8 minutes.', s: { rain: 1, extra: 1, queue: 1, flight: 0, calls: 0, dawn: 0 } },
+      { time: '21:40', via: 'by phone', short: 'Rain coming', weather: 'Rain from 22:15', agent: 'Callum', role: 'Dispatch specialist', spot: 'Rain due at 22:15. Wet Fridays used to cost you 1 in 8 bookings.', did: 'Called 9 off-shift drivers nearby.', call: { w1: 'Callum:', c1: '#07E994', l1: 'Hi Dave, rain’s due at 10:15 and East Finchley will be busy. Can you log on by 10?', w2: 'Dave:', c2: '#fff', l2: 'Go on, I’ll be on in 20.' }, result: 'Called 9 drivers. 6 logging on before the first drops.', s: { rain: 0.5, extra: 1, queue: 0, flight: 0, calls: 0, dawn: 0 } },
+      { time: '22:30', via: 'in Cordic', short: 'Queue building', weather: 'Heavy rain', agent: 'Callum', role: 'Dispatch specialist', spot: 'Jobs stacking up in East Finchley. Pickups heading past 15 minutes.', ask: '@Callum, what’s running late?', did: '3 pickups are past 15 minutes. Moving 5 jobs to closer drivers now.', rows: [{ l: '22:31 · High Rd, N2', r: '17 min' }, { l: '22:33 · East End Rd', r: '16 min' }, { l: '22:35 · Church Ln', r: '15 min' }], result: 'Pickups back under 8 minutes.', s: { rain: 1, extra: 1, queue: 1, flight: 0, calls: 0, dawn: 0 } },
       { time: '23:20', via: 'in Cordic + SMS', short: 'Flight delayed', weather: 'Rain easing', agent: 'Priya', role: 'Passenger care specialist', spot: 'BA2491 is landing 50 minutes late. 3 of your pickups are on it.', did: 'Moved all 3 pickups and texted each passenger their new time.', result: 'No wasted trips. No angry calls.', s: { rain: 0.4, extra: 1, queue: 0, flight: 1, calls: 0, dawn: 0 } },
-      { time: '01:05', via: 'by voice', short: 'Phones go mad', weather: 'Dry · bars closing', agent: 'Priya', role: 'Passenger care specialist', spot: '22 calls in 10 minutes. 9 callers waiting.', did: 'Answered 14 by voice and took 11 bookings. Passed 3 to your team.', result: 'Nobody rang off to book a ride-hail app.', s: { rain: 0, extra: 1, queue: 0, flight: 0, calls: 1, dawn: 0 } },
+      { time: '01:05', via: 'by voice', short: 'Phones go mad', weather: 'Dry · bars closing', agent: 'Priya', role: 'Passenger care specialist', spot: '22 calls in 10 minutes. 9 callers waiting.', did: 'Answered 14 calls and took 11 bookings. Passed 3 to your team.', call: { w1: 'Caller:', c1: '#fff', l1: 'Two of us, The Spires to King’s Cross, now please.', w2: 'Priya:', c2: '#07E994', l2: 'Booked. Your driver’s 6 minutes away. I’ll text you when he’s close.' }, result: '11 booked by voice. Nobody rang off for a ride-hail app.', s: { rain: 0, extra: 1, queue: 0, flight: 0, calls: 1, dawn: 0 } },
       { time: '07:30', via: 'by email', short: 'Morning summary', weather: 'Sunrise', agent: 'Miles', role: 'Team lead', spot: 'The night’s done. You’re just waking up.', did: 'Pulled together jobs, cover, complaints and what needs you.', result: 'A wet Friday, fully covered. Two decisions waiting on your phone.', s: { rain: 0, extra: 0, queue: 0, flight: 0, calls: 0, dawn: 1 } }
     ];
     const n = this.state.n, c = N[n], s = c.s;
@@ -371,7 +328,7 @@ class Component extends DCLogic {
       label: 'Map of a fleet’s area at ' + c.time + '. ' + c.weather + '.'
     };
     const moments = N.map((x, i) => ({ time: x.time, short: x.short, active: i === n ? 'true' : 'false', bar: i < n ? '#3A3A3A' : (i === n ? G : '#222'), fg: i === n ? G : '#fff', pick: () => this.setState({ n: i, playing: false }) }));
-    const cur = { ...c, img: IMG[c.agent] };
+    const cur = { ...c, img: IMG[c.agent], isAsk: !!c.ask, isSpot: !c.ask, sortedLabel: c.ask ? c.agent : 'Sorted', hasCall: !!c.call, noCall: !c.call, ...(c.call || {}), hasRows: !!c.rows, rows: c.rows || [] };
 
     const AG = [
       { name: 'Callum', role: 'Dispatch specialist', job: 'Keeps tonight’s work and tomorrow’s early runs covered.' },
@@ -384,12 +341,6 @@ class Component extends DCLogic {
     const on = this.state.on;
     const agents = AG.map((a) => ({ ...a, img: IMG[a.name], checked: on[a.name] ? 'true' : 'false', switchLabel: 'Switch ' + a.name + ' on or off', track: on[a.name] ? G : '#3A3A3A', side: on[a.name] ? 'flex-end' : 'flex-start', dim: on[a.name] ? '1' : '0.45', border: on[a.name] ? '#1F5C44' : '#1F1F1F', toggle: () => this.setState({ on: { ...on, [a.name]: !on[a.name] } }) }));
 
-    const Q = [
-      { label: '@Callum, what’s running late?', who: 'Callum · Dispatch specialist', q: '@Callum tell me what bookings are running late', a: '3 are late, all around Finchley. I’ve texted each passenger an update.', rows: [{ l: '21:52 · High Rd, N2', r: '9 min', c: A }, { l: '21:55 · East End Rd', r: '6 min', c: A }, { l: '21:58 · Church Ln', r: '4 min', c: A }] },
-      { label: 'Cover tomorrow’s airport runs', who: 'Miles', q: 'Cover tomorrow’s airport runs', a: '4 of 11 had no driver. I’ve offered them to drivers who like early starts.', rows: [{ l: '05:00 · Heathrow T5', r: 'Covered', c: G }, { l: '05:30 · Stansted', r: 'Covered', c: G }, { l: '06:15 · Gatwick N', r: 'Offered', c: A }] },
-      { label: 'Book Mrs Patel every Tuesday', who: 'Miles', q: 'Book Mrs Patel every Tuesday at 9, for three weeks', a: 'Done. Home to Barnet Hospital, same driver where possible.', rows: [{ l: 'Tue 5 Jan · 09:00', r: 'Booked', c: G }, { l: 'Tue 12 Jan · 09:00', r: 'Booked', c: G }, { l: 'Tue 19 Jan · 09:00', r: 'Booked', c: G }] }
-    ];
-    const prompts = Q.map((x, i) => { const sel = this.state.q === i; return { label: x.label, active: sel ? 'true' : 'false', bg: sel ? G : 'transparent', fg: sel ? '#000' : '#fff', border: sel ? G : '#3A3A3A', pick: () => this.setState({ q: i }) }; });
 
     const L = [
       { label: 'Tell me', t: 'Callum spots a late booking and tells you. You decide what to do.',
@@ -403,24 +354,6 @@ class Component extends DCLogic {
     ];
     const levels = L.map((x, i) => { const sel = this.state.l === i; return { label: x.label, active: sel ? 'true' : 'false', bg: sel ? '#000' : 'transparent', fg: sel ? '#fff' : '#000', pick: () => this.setState({ l: i }) }; });
 
-    const S = [
-      { label: 'Answer', meta: 'Inbound · 01:06 · Priya', who: 'Priya:', whoColor: G, line: 'Hi, you’re through to Your Fleet. Where are you heading tonight?' },
-      { label: 'Understand', meta: 'Caller · 01:06', who: 'Caller:', whoColor: '#fff', line: 'The Spires to King’s Cross, about half eleven, two of us.' },
-      { label: 'Book', meta: 'Booking made · 41s', who: 'Priya:', whoColor: G, line: 'Booked for 23:30 from The Spires. That’s £24. I’ll text you when your driver’s close.' },
-      { label: 'Call back', meta: 'Outbound · 23:22 · Priya', who: 'Priya:', whoColor: G, line: 'Your driver is running 5 minutes late. Ali will be with you at 23:35.' }
-    ];
-    const IN = [
-      { label: 'Booking', meta: 'Inbound · 22:48 · Priya', w1: 'Caller:', c1: '#fff', l1: 'The Spires to King’s Cross, about half eleven, two of us.', w2: 'Priya:', c2: G, l2: 'Booked for 23:30. That’s £24. I’ll text you when your driver’s close.', done: 'Booked in 41 seconds' },
-      { label: 'Complaint', meta: 'Inbound · 09:12 · Priya', w1: 'Caller:', c1: '#fff', l1: 'I left my bag in the car last night.', w2: 'Priya:', c2: G, l2: 'Sorry about that. I’ve found your trip and messaged Ali, your driver. We’ll call you back within the hour.', done: 'Logged, driver contacted' },
-      { label: 'Driver query', meta: 'Inbound · 21:05 · Kofi', w1: 'Driver:', c1: '#fff', l1: 'Quiet here. Where should I head?', w2: 'Kofi:', c2: G, l2: 'East Finchley’s short of cars. Head there and you’re first in the queue.', done: 'Driver moved to demand' }
-    ];
-    const OUT = [
-      { label: 'Running late', meta: 'Outbound · 23:22 · Priya', w1: 'Priya:', c1: G, l1: 'Hi, it’s Your Fleet. Your driver’s running 5 minutes late. Ali will be with you at 23:35.', w2: 'Passenger:', c2: '#fff', l2: 'Thanks for letting me know.', done: 'Told before they had to ask' },
-      { label: 'Confirm a pre-book', meta: 'Outbound · 18:00 · Priya', w1: 'Priya:', c1: G, l1: 'Calling to confirm your 06:15 to Heathrow tomorrow. Still on?', w2: 'Passenger:', c2: '#fff', l2: 'Yes, see you then.', done: 'Pre-book confirmed' },
-      { label: 'Cover a shift', meta: 'Outbound · 16:30 · Kofi', w1: 'Kofi:', c1: G, l1: 'Rain’s due tonight and we’re short. Can you do 8 till midnight?', w2: 'Driver:', c2: '#fff', l2: 'Yeah, I’ll log on at 8.', done: 'Shift covered' }
-    ];
-    const tab = (arr, key) => arr.map((x, i) => { const sel = this.state[key] === i; return { label: x.label, active: sel ? 'true' : 'false', bg: sel ? G : 'transparent', fg: sel ? '#000' : '#fff', border: sel ? G : '#3A3A3A', pick: () => this.setState({ [key]: i }) }; });
-    const steps = S.map((x, i) => { const sel = this.state.v === i; return { label: x.label, active: sel ? 'true' : 'false', bg: sel ? G : 'transparent', fg: sel ? '#000' : '#fff', border: sel ? G : '#3A3A3A', pick: () => this.setState({ v: i }) }; });
 
     const SK = [
       { id: 'late', name: 'Late Booking Monitor', desc: 'Spots bookings at risk of running late.' },
@@ -437,8 +370,7 @@ class Component extends DCLogic {
       scene, cur, moments, playing: this.state.playing, paused: !this.state.playing,
       playLabel: this.state.playing ? 'Pause the night shift' : 'Play the night shift',
       togglePlay: () => this.setState({ playing: !this.state.playing }),
-      agents, prompts, ask: Q[this.state.q], levels, levelText: L[this.state.l].t, lvl: L[this.state.l], steps, step: S[this.state.v],
-      inCalls: tab(IN, 'ci'), inCall: IN[this.state.ci], outCalls: tab(OUT, 'co'), outCall: OUT[this.state.co]
+      agents, levels, levelText: L[this.state.l].t, lvl: L[this.state.l]
     };
   }
 }
