@@ -214,6 +214,10 @@ function loadPart(page, file, idx, isLast) {
   for (const el of root.querySelectorAll('a.lb-logo')) {
     el.innerHTML = '<img src="/assets/img/cordic-logo-white.png" alt="Cordic" width="93" height="16" style="display: block; height: 16px; width: auto">';
   }
+  // A typed "CORDIC" mark inside page content (class cd-mark) becomes the wordmark.
+  for (const el of root.querySelectorAll('.cd-mark')) {
+    el.outerHTML = '<img src="/assets/img/cordic-logo-white.png" alt="Cordic" width="105" height="18" style="display: inline-block; height: 18px; width: auto; vertical-align: middle">';
+  }
   // The typed "CORDIC" in the footer becomes the real wordmark too.
   for (const el of root.querySelectorAll('footer strong')) {
     if (el.textContent.trim() !== 'CORDIC') continue;
