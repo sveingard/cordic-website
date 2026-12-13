@@ -196,6 +196,10 @@ function loadPart(page, file, idx, isLast) {
     a.setAttribute('style', style.replace(/;?\s*$/, '') + '; display: inline-flex; align-items: center; padding: 4px 0');
   }
 
+  // The local bar on Why Cordic gets the real wordmark as well.
+  for (const el of root.querySelectorAll('a.lb-logo')) {
+    el.innerHTML = '<img src="/assets/img/cordic-logo-white.png" alt="Cordic" width="93" height="16" style="display: block; height: 16px; width: auto">';
+  }
   // The typed "CORDIC" in the footer becomes the real wordmark too.
   for (const el of root.querySelectorAll('footer strong')) {
     if (el.textContent.trim() !== 'CORDIC') continue;
@@ -427,7 +431,7 @@ function buildPage(page) {
     slot.className = 'hd-slot'; slot.setAttribute('aria-hidden', 'true');
     h.parentNode.insertBefore(slot, h.nextSibling);
     var now = function () {
-      var x = h.classList.contains('hd-hide') ? 0 : (h.classList.contains('hd-solid') ? C : H);
+      var x = (h.classList.contains('hd-hide') || h.classList.contains('hd-away')) ? 0 : (h.classList.contains('hd-solid') ? C : H);
       root.style.setProperty('--hd-now', x + 'px');
     };
     var size = function () {
@@ -441,13 +445,45 @@ function buildPage(page) {
       slot.style.height = H + 'px';
       root.style.setProperty('--hd-h', H + 'px');
       root.style.setProperty('--hd-c', C + 'px');
-      window.__hdC = C;
+      window.__hdC = document.querySelector('nav[aria-label="Reasons to choose Cordic"]') ? 0 : C;
       now();
+    };
+    // Why Cordic: once the strip of reasons reaches the top bar, it takes over as the only bar.
+    var lb = document.querySelector('nav[aria-label="Reasons to choose Cordic"]'), mark = null;
+    if (lb) {
+      mark = document.createElement('div'); mark.setAttribute('aria-hidden', 'true');
+      lb.parentNode.insertBefore(mark, lb);
+      var chips = null;
+      var centre = function () {
+        chips = document.querySelector('nav[aria-label="Reasons to choose Cordic"] .chips');
+        var cur = chips && chips.querySelector('[aria-current="true"]');
+        if (!cur || chips.scrollWidth <= chips.clientWidth + 2) return;
+        var left = chips.scrollLeft + (cur.getBoundingClientRect().left - chips.getBoundingClientRect().left) - (chips.clientWidth - cur.offsetWidth) / 2;
+        chips.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
+      };
+      var lastCur = null;
+      setInterval(function () {
+        var cur = document.querySelector('nav[aria-label="Reasons to choose Cordic"] .chips [aria-current="true"]');
+        var key = cur ? cur.getAttribute('href') : null;
+        if (key !== lastCur) { lastCur = key; centre(); }
+      }, 250);
+    }
+    var away = function () {
+      if (!mark || h.classList.contains('menu-open')) return false;
+      return mark.getBoundingClientRect().top <= (C || h.offsetHeight);
     };
     var onScroll = function () {
       var y = window.scrollY;
       h.classList.toggle('hd-solid', y > 8);
-      if (phone.matches && !h.classList.contains('menu-open')) {
+      var off = away();
+      if (off && !h.classList.contains('hd-away')) {
+        document.querySelectorAll('.pm.open').forEach(function (m) { m.classList.remove('open'); var bt = m.querySelector('.pm-b'); if (bt) bt.setAttribute('aria-expanded', 'false'); });
+      }
+      h.classList.toggle('hd-away', off);
+      root.classList.toggle('lb-on', off);
+      if (off) {
+        h.classList.remove('hd-hide');
+      } else if (phone.matches && !h.classList.contains('menu-open')) {
         if (y > lastY + 6 && y > 160) h.classList.add('hd-hide');
         else if (y < lastY - 6 || y <= 160) h.classList.remove('hd-hide');
       } else {
@@ -462,7 +498,7 @@ function buildPage(page) {
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', function () { size(); onScroll(); });
     window.addEventListener('load', size);
-    h.addEventListener('focusin', function () { if (h.classList.contains('hd-hide')) { h.classList.remove('hd-hide'); now(); } });
+    h.addEventListener('focusin', function () { if (h.classList.contains('hd-hide') || h.classList.contains('hd-away')) { h.classList.remove('hd-hide'); h.classList.remove('hd-away'); now(); } });
   }
 })();
 </script>
