@@ -184,6 +184,12 @@ function loadPart(page, file, idx, isLast) {
     a.setAttribute('style', style.replace(/;?\s*$/, '') + '; display: inline-flex; align-items: center; padding: 4px 0');
   }
 
+  // The typed "CORDIC" in the footer becomes the real wordmark too.
+  for (const el of root.querySelectorAll('footer strong')) {
+    if (el.textContent.trim() !== 'CORDIC') continue;
+    el.outerHTML = '<img src="/assets/img/cordic-logo-white.png" alt="Cordic" width="93" height="16" style="display: inline-block; height: 16px; width: auto; vertical-align: -2px; margin-right: 6px">';
+  }
+
   // Repeated blocks and the end-of-artboard spacer.
   if (idx > 0) for (const sel of page.dropRepeated || []) for (const el of root.querySelectorAll(sel)) el.remove();
   const last = root.lastElementChild;
