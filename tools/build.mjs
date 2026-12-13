@@ -30,7 +30,7 @@ const SITE_URL = (process.env.SITE_URL || '').replace(/\/$/, '');
 
 /* ---------- configuration ---------- */
 
-const WHY_IDS = ['miles', 'superyes', 'multifleet', 'drivers', 'pricing', 'paid', 'schools', 'corner'];
+const WHY_IDS = ['miles', 'superyes', 'multifleet', 'drivers', 'pricing', 'paid', 'schools', 'pace', 'corner'];
 
 const PAGES = [
   {
@@ -57,7 +57,7 @@ const PAGES = [
     key: 'why',
     out: 'why-cordic.html', // served at /why-cordic
     path: '/why-cordic',
-    title: 'Why Cordic: eight reasons fleets run better on Cordic',
+    title: 'Why Cordic: nine reasons fleets run better on Cordic',
     description: 'In two minutes, see where Cordic makes fleets more money, gives them time back and keeps them ahead of trouble.',
     parts: ['Why-cordic-1', 'Why-cordic-2', 'Why-cordic-3'],
     merge: true, // one root, so the sticky chip bar sticks for the whole page
@@ -113,8 +113,8 @@ function linkTarget(a, file) {
     case 'Why-cordic-1':
     case 'Why-cordic-2':
     case 'Why-cordic-3': {
-      const num = [...a.querySelectorAll('span')].map((s) => s.textContent.trim()).find((t) => /^0[1-8]$/.test(t));
-      if (num) return '/why-cordic#' + WHY_IDS[Number(num) - 1];
+      const num = [...a.querySelectorAll('span')].map((s) => s.textContent.trim()).find((t) => /^0[1-9]$/.test(t));
+      if (num && /^0[1-9]$/.test(num)) return '/why-cordic#' + WHY_IDS[Number(num) - 1];
       const hash = (a.getAttribute('href') || '').split('#')[1];
       if (hash && WHY_IDS.includes(hash)) return '/why-cordic#' + hash;
       if (/book a demo/i.test(text)) return '/why-cordic#demo';
