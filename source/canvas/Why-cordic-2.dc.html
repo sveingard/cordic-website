@@ -17,7 +17,8 @@ html{scroll-behavior:smooth}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #07E994;outline-offset:3px}
 .pop{animation:pop 8s infinite}@keyframes pop{0%,5%{opacity:0;transform:translateY(16px) scale(.98)}12%,88%{opacity:1;transform:none}95%,100%{opacity:0}}
 .chips{scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
-.lb-c{position:relative}.lb-c[aria-current="true"]::after{content:"";position:absolute;left:10px;right:10px;bottom:5px;height:2px;border-radius:1px;background:#07E994}.lb-l{display:inline-block;max-width:0;opacity:0;overflow:hidden;white-space:nowrap;vertical-align:bottom;transition:max-width .35s ease,opacity .25s ease,margin .35s ease}.lb-c[aria-current="true"] .lb-l{max-width:260px;opacity:1;margin-left:8px}.lb-x{display:none}@media (min-width:721px){.chips{justify-content:safe center}}@media (prefers-reduced-motion: reduce){.lb-l{transition:none}}
+.lb-c{position:relative}.lb-c[aria-current="true"]::after{content:"";position:absolute;left:10px;right:10px;bottom:5px;height:2px;border-radius:1px;background:#07E994}.lb-x{display:none}@media (min-width:961px){.chips{justify-content:safe center}}.lb-dd,.lb-prog,.lb-list{display:none !important}.lb-chev{flex:none;color:#A3A3A3;transition:transform .2s ease}button[aria-expanded="true"] .lb-chev{transform:rotate(180deg)}@media (max-width:960px){.chips{display:none !important}.lb-dd{display:block !important}.lb-prog,.lb-list{display:block !important}}
+@media (prefers-reduced-motion: reduce){.lb-chev{transition:none}}
 @media (prefers-reduced-motion: reduce){.pop{animation:none}html{scroll-behavior:auto}}
 </style>
 </helmet>
@@ -28,11 +29,18 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
     <a class="lb-x lb-logo" href="Superhuman-first-v8.dc.html" style="flex: none; color: #fff; text-decoration: none; font-weight: 800; letter-spacing: 0.05em; font-size: 16px">CORDIC</a>
     <div class="chips" style="flex: 1 1 auto; min-width: 0; display: flex; gap: 2px; overflow-x: auto; white-space: nowrap">
       <sc-for list="{{chips}}" as="c" hint-placeholder-count="8">
-        <a class="lb-c" href="{{c.href}}" aria-current="{{c.cur}}" title="{{c.num}} {{c.label}}" style="flex: none; display: inline-flex; align-items: center; height: 40px; padding: 0 10px; color: {{c.fg}}; text-decoration: none; font-size: 14px; font-weight: 600"><span style="color: {{c.numFg}}; font-weight: 800">{{c.num}}</span><span class="lb-l">{{c.label}}</span></a>
+        <a class="lb-c" href="{{c.href}}" aria-current="{{c.cur}}" title="{{c.num}} {{c.label}}" style="flex: none; display: inline-flex; align-items: center; height: 40px; padding: 0 10px; color: {{c.fg}}; text-decoration: none; font-size: 14px; font-weight: 600">{{c.short}}</a>
       </sc-for>
+    </div>
+    <div class="lb-dd" style="flex: 1 1 auto; min-width: 0">
+      <button type="button" onClick="{{toggle}}" aria-expanded="{{openStr}}" aria-controls="lb-list" style="font: inherit; width: 100%; display: flex; align-items: center; gap: 10px; height: 40px; background: none; border: 0; color: #fff; padding: 0; cursor: pointer; text-align: left"><span style="color: #07E994; font-weight: 800; font-size: 14px">{{curNum}}</span><span style="flex: 1; min-width: 0; font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{curLabel}}</span><span style="font-size: 13px; color: #8F8F8F; white-space: nowrap">{{curOf}}</span><svg aria-hidden="true" class="lb-chev" width="14" height="14" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.5 6 7.5 9 4.5"></path></svg></button>
     </div>
     <a class="lb-x lb-cta" href="Why-cordic-3.dc.html" style="flex: none; background: #fff; color: #000; text-decoration: none; font-weight: 700; font-size: 14px; padding: 8px 16px; border-radius: 999px">Book a demo</a>
   </div>
+  <div class="lb-prog" aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: #262626"><div style="height: 100%; width: {{progress}}; background: #07E994; transition: width .3s ease"></div></div>
+  <sc-if value="{{open}}" hint-placeholder-val="{{ false }}"><div id="lb-list" class="lb-list" style="position: absolute; left: 0; right: 0; top: 100%; background: #050505; box-shadow: 0 24px 48px rgba(0,0,0,0.5); border-bottom: 1px solid #1A1A1A; padding: 4px clamp(20px, 4vw, 40px) 12px; max-height: 70vh; overflow-y: auto">
+    <sc-for list="{{chips}}" as="c" hint-placeholder-count="8"><a href="{{c.href}}" onClick="{{c.close}}" aria-current="{{c.cur}}" style="display: flex; align-items: baseline; gap: 12px; padding: 13px 0; border-bottom: 1px solid #1A1A1A; color: {{c.fgList}}; text-decoration: none; font-size: 16px; font-weight: 600"><span style="color: #07E994; font-weight: 800; font-size: 14px">{{c.num}}</span>{{c.label}}</a></sc-for>
+  </div></sc-if>
 </nav>
 <div data-pin="f" data-dim="0.12" style="margin-top: calc(-1 * clamp(28px, 4vw, 56px)); position: relative; z-index: 3; background: #fff; color: #000; border-radius: clamp(28px, 4vw, 56px) clamp(28px, 4vw, 56px) 0 0; box-shadow: 0 -24px 60px rgba(0,0,0,0.10); padding-bottom: calc(clamp(96px, 10vw, 144px) + clamp(28px, 4vw, 56px))">
 <section id="drivers" aria-labelledby="drivers-h" style="scroll-margin-top: 72px; max-width: 1240px; margin: 0 auto; padding: clamp(104px, 11vw, 160px) clamp(20px, 4vw, 40px) 0">
@@ -237,6 +245,12 @@ class Component extends DCLogic {
   constructor(props) { super(props); this.state = { active: 'drivers' }; }
   componentDidMount() {
     try {
+      this.onDoc = (e) => { if (this.state.open && !(e.target.closest && e.target.closest('nav[aria-label="Reasons to choose Cordic"]'))) this.setState({ open: false }); };
+      this.onKey = (e) => { if (e.key === 'Escape' && this.state.open) this.setState({ open: false }); };
+      document.addEventListener('click', this.onDoc);
+      document.addEventListener('keydown', this.onKey);
+    } catch (err) {}
+    try {
       const ids = ["drivers", "pricing", "paid"];
       const els = ids.map((id) => document.getElementById(id)).filter(Boolean);
       if (!els.length || typeof IntersectionObserver === 'undefined') return;
@@ -246,15 +260,23 @@ class Component extends DCLogic {
       els.forEach((el) => this.io.observe(el));
     } catch (err) {}
   }
-  componentWillUnmount() { if (this.io) this.io.disconnect(); }
+  componentWillUnmount() { if (this.io) this.io.disconnect(); if (this.onDoc) { document.removeEventListener('click', this.onDoc); document.removeEventListener('keydown', this.onKey); } }
   renderVals() {
     const here = 'Why-cordic-2.dc.html';
-    const C = [{"id": "miles", "num": "01", "label": "Ahead of problems", "file": "Why-cordic-1.dc.html"}, {"id": "superyes", "num": "02", "label": "Every booking covered", "file": "Why-cordic-1.dc.html"}, {"id": "multifleet", "num": "03", "label": "Phones always answered", "file": "Why-cordic-1.dc.html"}, {"id": "drivers", "num": "04", "label": "More drivers", "file": "Why-cordic-2.dc.html"}, {"id": "pricing", "num": "05", "label": "Routes priced right", "file": "Why-cordic-2.dc.html"}, {"id": "paid", "num": "06", "label": "Get paid first", "file": "Why-cordic-2.dc.html"}, {"id": "schools", "num": "07", "label": "School contracts", "file": "Why-cordic-3.dc.html"}, {"id": "corner", "num": "08", "label": "In your corner", "file": "Why-cordic-3.dc.html"}];
+    const C = [{"id": "miles", "short": "Ahead", "num": "01", "label": "Ahead of problems", "file": "Why-cordic-1.dc.html"}, {"id": "superyes", "short": "Covered", "num": "02", "label": "Every booking covered", "file": "Why-cordic-1.dc.html"}, {"id": "multifleet", "short": "Answered", "num": "03", "label": "Phones always answered", "file": "Why-cordic-1.dc.html"}, {"id": "drivers", "short": "Drivers", "num": "04", "label": "More drivers", "file": "Why-cordic-2.dc.html"}, {"id": "pricing", "short": "Pricing", "num": "05", "label": "Routes priced right", "file": "Why-cordic-2.dc.html"}, {"id": "paid", "short": "Paid first", "num": "06", "label": "Get paid first", "file": "Why-cordic-2.dc.html"}, {"id": "schools", "short": "Schools", "num": "07", "label": "School contracts", "file": "Why-cordic-3.dc.html"}, {"id": "corner", "short": "Your corner", "num": "08", "label": "In your corner", "file": "Why-cordic-3.dc.html"}];
+    const close = () => this.setState({ open: false });
     const chips = C.map((c) => {
       const on = this.state.active === c.id;
-      return { num: c.num, label: c.label, href: c.file === here ? '#' + c.id : c.file, cur: on ? 'true' : 'false', fg: on ? '#fff' : '#A3A3A3', numFg: on ? '#07E994' : '#8F8F8F' };
+      return { num: c.num, label: c.label, short: c.short, href: c.file === here ? '#' + c.id : c.file, cur: on ? 'true' : 'false', fg: on ? '#fff' : '#A3A3A3', fgList: on ? '#fff' : '#BDBDBD', close };
     });
-    return { chips };
+    const i = Math.max(0, C.findIndex((c) => c.id === this.state.active));
+    const open = !!this.state.open;
+    return {
+      chips, open, openStr: open ? 'true' : 'false',
+      toggle: () => this.setState({ open: !this.state.open }),
+      curNum: C[i].num, curLabel: C[i].label, curOf: (i + 1) + ' of ' + C.length,
+      progress: Math.round(((i + 1) / C.length) * 100) + '%'
+    };
   }
 }
 </script>
