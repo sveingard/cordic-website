@@ -109,7 +109,7 @@ img { max-width: 100%; }
 }
 
 /* Persistent top bar (the script in build.mjs adds .site-hd and a spacer of the same height) */
-header.site-hd { position: fixed !important; top: 0; left: 0; right: 0; z-index: 200; transition: padding .25s ease, transform .3s ease; }
+header.site-hd { position: fixed !important; top: var(--strap-h, 0px); left: 0; right: 0; z-index: 200; transition: padding .25s ease, transform .3s ease; }
 header.site-hd::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%); z-index: -1; background: rgba(0,0,0,0); border-bottom: 1px solid transparent; transition: background .25s ease, border-color .25s ease; pointer-events: none; }
 header.site-hd.hd-solid::before, header.site-hd.menu-open::before { background: rgba(0,0,0,0.9); -webkit-backdrop-filter: saturate(160%) blur(18px); backdrop-filter: saturate(160%) blur(18px); border-bottom-color: #1A1A1A; }
 /* Shorter once scrolled */
@@ -123,11 +123,11 @@ header.site-hd.hd-solid .bg { width: 36px !important; height: 36px !important; }
 header.site-hd.hd-measure, header.site-hd.hd-measure *, header.site-hd.hd-measure::before { transition: none !important; }
 /* Phones: hidden while scrolling down */
 header.site-hd.hd-hide { transform: translateY(-100%); }
-header.site-hd.menu-open { max-height: 100vh; max-height: 100dvh; overflow-y: auto; }
-section[id] { scroll-margin-top: var(--hd-c, 0px); }
+header.site-hd.menu-open { max-height: calc(100vh - var(--strap-h, 0px)); max-height: calc(100dvh - var(--strap-h, 0px)); overflow-y: auto; }
+section[id] { scroll-margin-top: calc(var(--hd-c, 0px) + var(--strap-h, 0px)); }
 /* Why Cordic: the strip of reasons takes over as the only bar once it reaches the top */
 header.site-hd.hd-away { transform: translateY(-100%); }
-nav[aria-label="Reasons to choose Cordic"] { top: 0 !important; z-index: 150 !important; }
+nav[aria-label="Reasons to choose Cordic"] { top: var(--strap-h, 0px) !important; z-index: 150 !important; }
 html.lb-on nav[aria-label="Reasons to choose Cordic"] { border-top-color: transparent !important; }
 html.lb-on nav[aria-label="Reasons to choose Cordic"] .lb-x { display: inline-flex !important; align-items: center; }
 @media (max-width: 720px) {
