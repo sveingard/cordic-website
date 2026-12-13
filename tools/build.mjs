@@ -363,7 +363,7 @@ function buildPage(page) {
     var vh = window.innerHeight;
     var bar = document.querySelector('nav[aria-label="Reasons to choose Cordic"]');
     var hd = document.querySelector('header.site-hd');
-    var breathe = (hd ? hd.offsetHeight : 0) + (bar ? bar.offsetHeight : 0) + Math.min(112, Math.max(64, vh * 0.1));
+    var breathe = (window.__hdC || (hd ? hd.offsetHeight : 0)) + (bar ? bar.offsetHeight : 0) + Math.min(112, Math.max(64, vh * 0.1));
     pins.forEach(function (el) {
       var k = el.getAttribute('data-pin'), h = el.offsetHeight;
       var cs = getComputedStyle(el), contentBottom = h - (parseFloat(cs.paddingBottom) || 0);
@@ -417,24 +417,52 @@ function buildPage(page) {
     body.includes('class="pm"') ? `<script>
 (function () {
   // Persistent top bar: the header is fixed, and a spacer keeps its place in the page.
+  // Once scrolled it gets a solid background and a shorter height; on phones it hides while
+  // scrolling down and comes back on the way up.
   var h = document.querySelector('header');
   if (h) {
+    var root = document.documentElement, H = 0, C = 0, lastY = window.scrollY;
+    var phone = window.matchMedia('(max-width: 720px)');
     var slot = document.createElement('div');
     slot.className = 'hd-slot'; slot.setAttribute('aria-hidden', 'true');
     h.parentNode.insertBefore(slot, h.nextSibling);
+    var now = function () {
+      var x = h.classList.contains('hd-hide') ? 0 : (h.classList.contains('hd-solid') ? C : H);
+      root.style.setProperty('--hd-now', x + 'px');
+    };
     var size = function () {
       if (h.classList.contains('menu-open')) return;
-      var x = h.offsetHeight;
-      slot.style.height = x + 'px';
-      document.documentElement.style.setProperty('--hd-h', x + 'px');
+      var had = h.classList.contains('hd-solid');
+      h.classList.add('hd-measure');
+      h.classList.remove('hd-solid'); H = h.offsetHeight;
+      h.classList.add('hd-solid'); C = h.offsetHeight;
+      h.classList.toggle('hd-solid', had);
+      void h.offsetHeight; h.classList.remove('hd-measure');
+      slot.style.height = H + 'px';
+      root.style.setProperty('--hd-h', H + 'px');
+      root.style.setProperty('--hd-c', C + 'px');
+      window.__hdC = C;
+      now();
+    };
+    var onScroll = function () {
+      var y = window.scrollY;
+      h.classList.toggle('hd-solid', y > 8);
+      if (phone.matches && !h.classList.contains('menu-open')) {
+        if (y > lastY + 6 && y > 160) h.classList.add('hd-hide');
+        else if (y < lastY - 6 || y <= 160) h.classList.remove('hd-hide');
+      } else {
+        h.classList.remove('hd-hide');
+      }
+      lastY = y;
+      now();
     };
     size();
     h.classList.add('site-hd');
-    var solid = function () { h.classList.toggle('hd-solid', window.scrollY > 8); };
-    solid();
-    window.addEventListener('scroll', solid, { passive: true });
-    window.addEventListener('resize', size);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', function () { size(); onScroll(); });
     window.addEventListener('load', size);
+    h.addEventListener('focusin', function () { if (h.classList.contains('hd-hide')) { h.classList.remove('hd-hide'); now(); } });
   }
 })();
 </script>
